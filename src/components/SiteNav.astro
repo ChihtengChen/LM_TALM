@@ -1,0 +1,107 @@
+---
+// 導覽列：沿用二部曲 AI_WMS_TMS 的「五個入口＋下拉」設計（原生 <details>，無 JS 也展得開）
+import { withBase, partHref } from '../lib/paths';
+import { PARTS, PART_NUM } from '../lib/book';
+const mode = import.meta.env.PUBLIC_APP_MODE || 'local';
+
+type Link = { href: string; label: string; note?: string; divider?: boolean };
+// adminSlot：AuthGuard 確認登入者是管理老師（is_admin()）後，把「使用狀況」連結補進這個下拉。
+// 連結顯隱只是體驗，不是防護——資料由 lm_access_log 的 RLS 把關。
+type Item = { href: string; label: string } | { label: string; items: Link[]; adminSlot?: boolean };
+
+const chapterRange = (p: (typeof PARTS)[number]) =>
+  p.chapters.length ? `CH${String(p.chapters[0].ch).padStart(2, '0')}–${String(p.chapters.at(-1)!.ch).padStart(2, '0')}` : '';
+
+const items: Item[] = [
+  { href: withBase(''), label: '首頁' },
+  {
+    label: '課本章節',
+    items: [
+      ...PARTS.filter((p) => p.chapters.length).map((p) => ({
+        href: partHref(p.part), label: `${PART_NUM[p.part]}　${p.name}`, note: chapterRange(p),
+      })),
+      { href: withBase('errata/'), label: '勘誤與補充', divider: true },
+    ],
+  },
+  { href: withBase('cases/'), label: '第五篇 案例篇' },
+  {
+    label: '職能與證照',
+    adminSlot: true,
+    items: [
+      { href: withBase('cert/'), label: 'TALM 證照' },
+      { href: withBase('quiz/'), label: '題庫測驗' },
+    ],
+  },
+];
+
+const here = Astro.url.pathname.replace(/\/+$/, '/') || '/';
+const home = withBase('');
+const isCurrent = (href: string) => (href === home ? here === home : here.startsWith(href));
+const groupCurrent = (it: { label: string; items: Link[] }) =>
+  it.items.some((l) => isCurrent(l.href))
+  || (it.label === '課本章節' && here.startsWith(withBase('ch/')))
+  || (it.label === '職能與證照' && here.startsWith(withBase('usage/')));
+---
+<nav class="site-nav" aria-label="主選單">
+  <div class="container inner">
+    <a class="brand" href={withBase('')}>
+      物流運籌管理<span class="brand-sub">第三版　授權使用網頁</span>
+    </a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-links">
+      <span class="bars" aria-hidden="true"></span>選單
+    </button>
+    <div class="links" id="site-links">
+      {items.map((it) =>
+        'items' in it ? (
+          <details class:list={['menu', { current: groupCurrent(it) }]}>
+            <summary>{it.label}</summary>
+            <div class="menu-panel" data-admin-slot={it.adminSlot ? '' : undefined}>
+              {it.items.map((l) => (
+                <>
+                  {l.divider && <hr />}
+                  <a href={l.href} class={isCurrent(l.href) ? 'current' : undefined}
+                     aria-current={isCurrent(l.href) ? 'page' : undefined}>
+                    {l.label}{l.note && <small>{l.note}</small>}
+                  </a>
+                </>
+              ))}
+            </div>
+          </details>
+        ) : (
+          <a href={it.href} class={isCurrent(it.href) ? 'current' : undefined}
+             aria-current={isCurrent(it.href) ? 'page' : undefined}>{it.label}</a>
+        )
+      )}
+    </div>
+    {mode === 'public' && <span class="auth" id="auth-status"><a href={withBase('login/')}>教師登入</a></span>}
+  </div>
+</nav>
+
+<script>
+  // 下拉：同時只開一個、點外面或按 Esc 收起。小螢幕：漢堡按鈕開合整份選單，群組一律展開。
+  const nav = document.querySelector<HTMLElement>('.site-nav')!;
+  const menus = [...nav.querySelectorAll<HTMLDetailsElement>('details.menu')];
+  const toggle = nav.querySelector<HTMLButtonElement>('.nav-toggle')!;
+  const small = window.matchMedia('(max-width: 1080px)');
+
+  menus.forEach((d) =>
+    d.addEventListener('toggle', () => {
+      if (d.open && !small.matches) menus.forEach((o) => o !== d && (o.open = false));
+    })
+  );
+  const closeAll = () => { if (!small.matches) menus.forEach((d) => (d.open = false)); };
+  document.addEventListener('click', (e) => { if (!nav.contains(e.target as Node)) closeAll(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    closeAll();
+    if (nav.classList.contains('open')) setOpen(false);
+  });
+
+  function setOpen(open: boolean) {
+    nav.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) menus.forEach((d) => (d.open = true));
+  }
+  toggle.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+  small.addEventListener('change', () => { setOpen(false); menus.forEach((d) => (d.open = false)); });
+</script>

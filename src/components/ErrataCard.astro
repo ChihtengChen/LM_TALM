@@ -1,0 +1,19 @@
+---
+// 習題勘誤表（公開）：線上開啟與下載。登入頁與「勘誤與補充」頁共用；版面沿用二部曲登入頁的勘誤卡。
+// 檔案：public/errata/lm3-exercise-errata.pdf ＝ 2026/08/16 v1.0 ＋ 2026/12/01 精簡版 v2.0 合併（作者定案完整公開）。
+import { withBase } from '../lib/paths';
+const pdf = withBase('errata/lm3-exercise-errata.pdf');
+const filename = '物流運籌管理第三版_習題勘誤表_20261201.pdf';
+---
+<div class="card lm-errata-card">
+  <p class="eyebrow">ERRATA · <span class="zh">習題勘誤表</span></p>
+  <p>第一階段（2026.08.16）：題目勘誤 9 題、頁碼勘誤 38 筆；第二階段（2026.12.01）：題目修訂 4 題、解析補強 312 題。合併為一份 PDF。</p>
+  <p class="lm-errata-actions">
+    <a class="btn primary" href={pdf} target="_blank" rel="noopener">開啟勘誤表 PDF ↗</a>
+    <a class="btn" href={pdf} download={filename}>下載</a>
+  </p>
+</div>
+
+<style>
+  .lm-errata-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+</style>

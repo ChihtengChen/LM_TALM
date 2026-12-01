@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1280 620" font-family='"Noto Sans CJK TC","Noto Sans TC","微軟正黑體","Microsoft JhengHei",sans-serif'>
+<defs><marker id="ar07" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#587D80"/></marker><marker id="arP07" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#E76F51"/></marker><marker id="arS07" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#2A9D8F"/></marker></defs>
+<rect x="0" y="0" width="1280" height="620" fill="#FFFFFF"/>
+<rect x="40" y="32" width="6" height="28" fill="#E76F51" rx="3"/>
+<text x="56" y="46" font-size="26" fill="#264653" text-anchor="start" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">3-2　物流系統的七大功能要素總覽</text>
+<rect x="40" y="96" width="286" height="194" rx="12" ry="12" fill="#FFFFFF" fill-opacity="1.0" stroke="#E76F51" stroke-width="2.5"/>
+<rect x="40" y="96" width="286" height="9" rx="4" fill="#E76F51"/>
+<text x="183" y="138" font-size="23" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">一、包裝</text>
+<text x="183" y="164" font-size="13" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">package</text>
+<line x1="64" y1="184" x2="302" y2="184" stroke="#D9D9D9" stroke-width="1"/>
+<text x="183" y="208" font-size="15" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">保護商品、方便搬運與儲存</text>
+<rect x="66" y="230" width="234" height="42" rx="8" ry="8" fill="#FDFAF6" fill-opacity="1.0" stroke="#D9D9D9" stroke-width="1.5"/>
+<text x="183.0" y="251.0" font-size="15" fill="#E76F51" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">工業包裝≠商業包裝</text>
+<rect x="346" y="96" width="286" height="194" rx="12" ry="12" fill="#FFFFFF" fill-opacity="1.0" stroke="#2A9D8F" stroke-width="2.5"/>
+<rect x="346" y="96" width="286" height="9" rx="4" fill="#2A9D8F"/>
+<text x="489" y="138" font-size="23" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">二、裝卸搬運</text>
+<text x="489" y="164" font-size="13" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">material handling</text>
+<line x1="370" y1="184" x2="608" y2="184" stroke="#D9D9D9" stroke-width="1"/>
+<text x="489" y="208" font-size="15" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">裝入／卸下與場所內的移動</text>
+<rect x="372" y="230" width="234" height="42" rx="8" ry="8" fill="#FDFAF6" fill-opacity="1.0" stroke="#D9D9D9" stroke-width="1.5"/>
+<text x="489.0" y="251.0" font-size="15" fill="#2A9D8F" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">物品損壞主因之一</text>
+<rect x="652" y="96" width="286" height="194" rx="12" ry="12" fill="#FFFFFF" fill-opacity="1.0" stroke="#E9C46A" stroke-width="2.5"/>
+<rect x="652" y="96" width="286" height="9" rx="4" fill="#E9C46A"/>
+<text x="795" y="138" font-size="23" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">三、運輸</text>
+<text x="795" y="164" font-size="13" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">transportation</text>
+<line x1="676" y1="184" x2="914" y2="184" stroke="#D9D9D9" stroke-width="1"/>
+<text x="795" y="208" font-size="15" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">改變物品的「空間狀態」</text>
+<rect x="678" y="230" width="234" height="42" rx="8" ry="8" fill="#FDFAF6" fill-opacity="1.0" stroke="#D9D9D9" stroke-width="1.5"/>
+<text x="795.0" y="251.0" font-size="15" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">創造「地點」的效用</text>
+<rect x="958" y="96" width="286" height="194" rx="12" ry="12" fill="#FFFFFF" fill-opacity="1.0" stroke="#F4A261" stroke-width="2.5"/>
+<rect x="958" y="96" width="286" height="9" rx="4" fill="#F4A261"/>
+<text x="1101" y="138" font-size="23" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">四、儲存保管</text>
+<text x="1101" y="164" font-size="13" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">storage</text>
+<line x1="982" y1="184" x2="1220" y2="184" stroke="#D9D9D9" stroke-width="1"/>
+<text x="1101" y="208" font-size="15" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">保護、管理、儲藏物品</text>
+<rect x="984" y="230" width="234" height="42" rx="8" ry="8" fill="#FDFAF6" fill-opacity="1.0" stroke="#D9D9D9" stroke-width="1.5"/>
+<text x="1101.0" y="251.0" font-size="15" fill="#F4A261" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">創造「時間」的價值</text>
+<rect x="40" y="310" width="286" height="194" rx="12" ry="12" fill="#FFFFFF" fill-opacity="1.0" stroke="#E76F51" stroke-width="2.5"/>
+<rect x="40" y="310" width="286" height="9" rx="4" fill="#E76F51"/>
+<text x="183" y="352" font-size="23" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">五、流通加工</text>
+<text x="183" y="378" font-size="13" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">value added processing</text>
+<line x1="64" y1="398" x2="302" y2="398" stroke="#D9D9D9" stroke-width="1"/>
+<text x="183" y="422" font-size="15" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">貼標籤、分割、組合包裝、裝配</text>
+<rect x="66" y="444" width="234" height="42" rx="8" ry="8" fill="#FDFAF6" fill-opacity="1.0" stroke="#D9D9D9" stroke-width="1.5"/>
+<text x="183.0" y="465.0" font-size="15" fill="#E76F51" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">延遲策略 postponement</text>
+<rect x="346" y="310" width="286" height="194" rx="12" ry="12" fill="#FFFFFF" fill-opacity="1.0" stroke="#2A9D8F" stroke-width="2.5"/>
+<rect x="346" y="310" width="286" height="9" rx="4" fill="#2A9D8F"/>
+<text x="489" y="352" font-size="23" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">六、配送</text>
+<text x="489" y="378" font-size="13" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">delivery / distribution</text>
+<line x1="370" y1="398" x2="608" y2="398" stroke="#D9D9D9" stroke-width="1"/>
+<text x="489" y="422" font-size="15" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">數量分配並按需求送達指定地點</text>
+<rect x="372" y="444" width="234" height="42" rx="8" ry="8" fill="#FDFAF6" fill-opacity="1.0" stroke="#D9D9D9" stroke-width="1.5"/>
+<text x="489.0" y="465.0" font-size="15" fill="#2A9D8F" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">物流進入最終階段</text>
+<rect x="652" y="310" width="286" height="194" rx="12" ry="12" fill="#FFFFFF" fill-opacity="1.0" stroke="#E9C46A" stroke-width="2.5"/>
+<rect x="652" y="310" width="286" height="9" rx="4" fill="#E9C46A"/>
+<text x="795" y="352" font-size="23" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">七、物流資訊</text>
+<text x="795" y="378" font-size="13" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">information</text>
+<line x1="676" y1="398" x2="914" y2="398" stroke="#D9D9D9" stroke-width="1"/>
+<text x="795" y="422" font-size="15" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">各項物流活動的資料與數據總稱</text>
+<rect x="678" y="444" width="234" height="42" rx="8" ry="8" fill="#FDFAF6" fill-opacity="1.0" stroke="#D9D9D9" stroke-width="1.5"/>
+<text x="795.0" y="465.0" font-size="15" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">確保可靠性與即時性</text>
+<rect x="958" y="310" width="282" height="194" rx="12" ry="12" fill="#264653" fill-opacity="1.0" stroke="#264653" stroke-width="0"/>
+<text x="1099" y="348" font-size="20" fill="#E9C46A" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">七大功能的關係</text>
+<line x1="984" y1="368" x2="1214" y2="368" stroke="#4A7280" stroke-width="1.5"/>
+<text x="1099" y="394" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">「這些功能是相互作用</text>
+<text x="1099" y="420" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">與相互依賴的」</text>
+<text x="1099" y="456" font-size="14" fill="#9FB6BB" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">一項功能的設計會牽動其他</text>
+<text x="1099" y="478" font-size="14" fill="#9FB6BB" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">功能的成本與服務水準</text>
+<rect x="40" y="524" width="1200" height="66" rx="10" ry="10" fill="#FBE7E0" fill-opacity="1.0" stroke="#E76F51" stroke-width="0"/>
+<rect x="40" y="524" width="7" height="66" rx="3" fill="#E76F51"/>
+<text x="66" y="546" font-size="19" fill="#E76F51" text-anchor="start" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">口訣：包 · 裝 · 運 · 儲 · 加 · 配 · 訊 —— 包裝、裝卸搬運、運輸、儲存保管、流通加工、配送、物流資訊。</text>
+<text x="66" y="574" font-size="16" fill="#264653" text-anchor="start" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">運輸創造「地點效用」、儲存創造「時間價值」、流通加工創造「形式加值」—— 三種效用是效益分析的基礎。</text>
+</svg>

@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TeachingViewer from '../../components/TeachingViewer.astro';
+import ProtectedFile from '../../components/ProtectedFile.astro';
+import { withBase, chapterHref, partHref } from '../../lib/paths';
+import { CHAPTERS, PART_NUM, EXAM_CLASS, protectedFor } from '../../lib/book';
+
+export function getStaticPaths() {
+  return CHAPTERS.map((c, i) => ({
+    params: { no: c.code.slice(2) },
+    props: { c, prev: CHAPTERS[i - 1], next: CHAPTERS[i + 1] },
+  }));
+}
+const { c, prev, next } = Astro.props;
+const mode = import.meta.env.PUBLIC_APP_MODE || 'local';
+const teaching = protectedFor(c.code, 'teaching');
+const slides = protectedFor(c.code, 'slides');
+const figSrc = c.figure ? withBase(c.figure.file) : '';
+---
+<BaseLayout title={`${c.code} ${c.title}｜物流運籌管理 第三版`}>
+  <section class="page-head lm-chhead">
+    <div class="container">
+      <p class="eyebrow"><a href={partHref(c.part)}>{PART_NUM[c.part]} {c.partName}</a> · <span class="zh">{c.code}</span></p>
+      <h1>{c.title}</h1>
+      <div class="meta">
+        <span class={`lm-exam ${EXAM_CLASS[c.exam]}`}>TALM {c.exam}</span>
+        {c.special && <span class="lm-new">{c.special}</span>}
+        {c.pages && <span style="color:var(--muted)">課本 {c.pages}</span>}
+      </div>
+      {c.subtitle && <p class="lead">{c.subtitle}</p>}
+    </div>
+  </section>
+
+  <section class="band container">
+    {c.figure && (
+      <figure class="lm-fig">
+        <a href={figSrc} target="_blank" rel="noopener" aria-label={`開啟大圖：${c.figure.caption}`}>
+          <img src={figSrc} alt={c.figure.caption} loading="lazy" />
+        </a>
+        <figcaption>{c.figure.caption}<span>{c.figure.ref}（重繪圖，點圖開大圖）</span></figcaption>
+      </figure>
+    )}
+
+    <div class="lm-twocol" style="margin-top:26px">
+      <div>
+        <h2>本章大綱</h2>
+        <ol class="lm-secs">
+          {(c.sections ?? []).map((s) => (
+            <li><span class="no">{s.no}</span><b>{s.title}</b>{s.keywords.length > 0 && <span class="kw">{s.keywords.join(' · ')}</span>}</li>
+          ))}
+        </ol>
+      </div>
+      <div>
+        <h2>學習目標</h2>
+        <ul>{(c.objectives ?? []).map((o) => <li>{o}</li>)}</ul>
+        {c.core_question && <div class="lm-q"><b>核心問題</b>{c.core_question}</div>}
+        {c.case && (
+          <div class="lm-case"><b>思考案例</b>{c.case}
+            {c.case_link && <p style="margin:6px 0 0"><a href={c.case_link.url} target="_blank" rel="noopener">▶ {c.case_link.label} ↗</a></p>}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="container">
+      <h2>教學素材 <span class="lm-lock">授權教師</span></h2>
+      {mode === 'public' ? (
+        <>
+          {teaching && <TeachingViewer item={teaching} />}
+          <div class="lm-files" style="margin-top:16px">
+            {slides && <ProtectedFile item={slides} note="可依授課需要自行修改" />}
+          </div>
+        </>
+      ) : (
+        <p class="lm-local-note">本機版不含受保護素材。教學網頁與 PPTX 請登入線上版取用。</p>
+      )}
+    </div>
+  </section>
+
+  <section class="band container">
+    <nav class="lm-chnav" aria-label="章節前後頁">
+      {prev ? <a class="btn" href={chapterHref(prev.code)}>← {prev.code} {prev.title}</a> : <span />}
+      {next ? <a class="btn" href={chapterHref(next.code)}>{next.code} {next.title} →</a> : <a class="btn" href={withBase('cases/')}>第五篇 案例篇 →</a>}
+    </nav>
+  </section>
+</BaseLayout>

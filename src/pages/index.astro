@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase, partHref } from '../lib/paths';
+import { PARTS, PART_NUM, PART_TAGLINES, CHAPTERS } from '../lib/book';
+const mode = import.meta.env.PUBLIC_APP_MODE || 'local';
+const ch13 = CHAPTERS.find((c) => c.code === 'CH13');
+---
+<BaseLayout title="物流運籌管理 第三版｜授權使用網頁" description="《物流運籌管理》第三版（全華圖書，TALM 證照適用教材）授權使用網頁：各章教學網頁、投影片、題庫與第五篇案例篇。">
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">LOGISTICS MANAGEMENT · <span class="zh">第三版 授權使用網頁</span></p>
+      <h1>物流運籌管理 <span class="accent">第三版</span></h1>
+      <p class="lead">TALM「物流運籌人才－物流管理」證照適用教材。這裡提供授權教師各章教學網頁、投影片與題庫；第五篇案例篇與勘誤公開瀏覽。</p>
+    </div>
+  </section>
+
+  <section class="band container">
+    <h2>全書五篇</h2>
+    <div class="lm-parts">
+      {PARTS.map((p) => (
+        <a class:list={['lm-part', { 'is-public': p.public }]} href={p.public ? withBase('cases/') : partHref(p.part)}>
+          <small>{PART_NUM[p.part]}{p.public && <> · <span class="lm-public">公開</span></>}</small>
+          <b>{p.name}</b>
+          <span>{PART_TAGLINES[p.part]}</span>
+        </a>
+      ))}
+    </div>
+    {ch13 && (
+      <p style="margin-top:16px">
+        <span class="lm-new">第三版新增專章</span>
+        <a href={withBase('ch/13/')}>CH13　{ch13.title}</a>
+      </p>
+    )}
+  </section>
+
+  <section class="band alt">
+    <div class="container">
+      <h2>使用說明</h2>
+      <div class="grid cols-3">
+        <div class="card">
+          <p class="eyebrow">STEP 1</p>
+          <h3>教師登入</h3>
+          <p>輸入已授權的 email，系統寄送一次性登入連結，點信中連結即完成登入。</p>
+          {mode === 'public' && <p><a class="btn primary" href={withBase('login/')}>前往登入</a></p>}
+        </div>
+        <div class="card">
+          <p class="eyebrow">STEP 2</p>
+          <h3>依章備課</h3>
+          <p>每章有代表圖、大綱、學習目標、核心問題與思考案例；登入後可開啟教學網頁（含投影模式）並下載 PPTX。</p>
+          <p><a class="btn" href={partHref(1)}>從第一篇開始</a></p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">STEP 3</p>
+          <h3>證照與題庫測驗</h3>
+          <p>TALM 考試範圍、題庫下載，以及一鍵產生自動評分的 Google 隨堂測驗表單，集中在「職能與證照」。</p>
+          <p><a class="btn" href={withBase('quiz/')}>題庫測驗</a> <a class="btn" href={withBase('cert/')}>TALM 證照</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band container">
+    <h2>公開內容（免登入）</h2>
+    <div class="grid cols-2">
+      <a class="card" href={withBase('cases/')}>
+        <p class="eyebrow">PART FIVE · <span class="zh">線上教材</span></p>
+        <h3>第五篇　案例篇</h3>
+        <p>2 篇競爭力專文＋7 家物流服務案例，2026.11 完成時效更新。</p>
+      </a>
+      <a class="card" href={withBase('errata/')}>
+        <p class="eyebrow">ERRATA · <span class="zh">勘誤與補充</span></p>
+        <h3>勘誤與補充</h3>
+        <p>課本勘誤、時效註記與第五篇案例更新對照。</p>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

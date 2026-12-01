@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { chapterHref } from '../../lib/paths';
+import { PARTS, PART_NUM, PART_TAGLINES, EXAM_CLASS } from '../../lib/book';
+
+export function getStaticPaths() {
+  // 第五篇（案例篇）沒有章，入口直接連 /cases/
+  return PARTS.filter((p) => p.chapters.length).map((p) => ({ params: { part: String(p.part) }, props: { p } }));
+}
+const { p } = Astro.props;
+---
+<BaseLayout title={`${PART_NUM[p.part]} ${p.name}｜物流運籌管理 第三版`}>
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">{PART_NUM[p.part]} · <span class="zh">{p.chapters.length} 章</span></p>
+      <h1>{p.name}</h1>
+      <p class="lead">{PART_TAGLINES[p.part]}</p>
+    </div>
+  </section>
+  <section class="band container">
+    <div class="lm-chlist">
+      {p.chapters.map((c) => (
+        <a class:list={['lm-chrow', { 'is-new': c.special }]} href={chapterHref(c.code)}>
+          <span class="code">{c.code}</span>
+          <span class="t">{c.title}{c.special && <> <span class="lm-new">{c.special}</span></>}
+            {c.subtitle && <span class="s">{c.subtitle}</span>}</span>
+          <span class={`lm-exam ${EXAM_CLASS[c.exam]}`}>{c.exam}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

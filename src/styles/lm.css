@@ -1,0 +1,91 @@
+/* ============================================================
+ * 首部曲專用樣式（global.css 沿用二部曲，本檔只補本書需要的元件）
+ * 顏色一律取自 tokens.css 變數，不另立色票（設計規範第 6 節第 1 條）
+ * 類別一律加 lm- 前綴，避免與二部曲／課程站類別相撞（第 8 條）
+ * ============================================================ */
+
+.skip-link { position: absolute; left: 12px; top: -48px; z-index: 300; background: var(--accent); color: var(--ink); padding: 8px 14px; border-radius: 9px; font-weight: 800; }
+.skip-link:focus { top: 12px; }
+
+/* 考試徽章 */
+.lm-exam { display: inline-block; font-size: .78rem; font-weight: 800; padding: 1px 10px; border-radius: 999px; line-height: 1.7; white-space: nowrap; }
+.lm-exam.must { background: var(--primary); color: #fff; }
+.lm-exam.opt { background: var(--accent); color: var(--ink); }
+.lm-exam.ext { background: var(--bg-soft); color: var(--muted); border: 1px solid var(--line); }
+.lm-new { display: inline-block; font-size: .78rem; font-weight: 800; padding: 1px 10px; border-radius: 999px; background: var(--accent); color: var(--ink); }
+.lm-public { display: inline-block; font-size: .78rem; font-weight: 800; padding: 1px 10px; border-radius: 999px; background: var(--color-sx-dark); color: #fff; }
+
+/* 篇卡片（首頁） */
+.lm-parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.lm-part { display: block; background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--primary); border-radius: 11px; padding: 16px 18px; color: var(--ink); box-shadow: var(--shadow); transition: transform .15s, box-shadow .15s; }
+.lm-part:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); text-decoration: none; }
+.lm-part.is-public { border-top-color: var(--secondary); }
+.lm-part small { display: block; color: var(--muted); font-weight: 700; letter-spacing: .08em; }
+.lm-part b { display: block; font-size: 1.1rem; margin: 2px 0 6px; }
+.lm-part span { font-size: .9rem; color: var(--ink-soft); }
+
+/* 章列表（篇頁） */
+.lm-chlist { display: grid; gap: 12px; }
+.lm-chrow { display: grid; grid-template-columns: 74px 1fr auto; gap: 14px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 11px; padding: 14px 18px; color: var(--ink); box-shadow: var(--shadow); }
+.lm-chrow:hover { box-shadow: var(--shadow-lift); text-decoration: none; }
+.lm-chrow.is-new { border: 2px solid var(--accent); background: #FFF8EC; }
+.lm-chrow .code { font-weight: 800; color: var(--color-dx); letter-spacing: .06em; }
+.lm-chrow .t { font-weight: 800; }
+.lm-chrow .s { display: block; font-size: .88rem; color: var(--muted); font-weight: 400; }
+@media (max-width: 640px) {
+  .lm-chrow { grid-template-columns: 56px 1fr; }
+  .lm-chrow > .lm-exam { grid-column: 2; justify-self: start; }
+}
+
+/* 章頁 */
+.lm-chhead .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.lm-twocol { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; }
+@media (max-width: 860px) { .lm-twocol { grid-template-columns: 1fr; } }
+.lm-secs { list-style: none; padding: 0; margin: 0; }
+.lm-secs li { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+.lm-secs li:last-child { border-bottom: 0; }
+.lm-secs .no { grid-row: span 2; align-self: start; min-width: 52px; text-align: center; font-size: .85rem; font-weight: 800; color: #fff; background: var(--primary); border-radius: 5px; padding: 1px 6px; }
+.lm-secs .kw { font-size: .88rem; color: var(--muted); }
+.lm-q { background: var(--primary-light); border-left: 6px solid var(--primary); border-radius: 0 10px 10px 0; padding: 12px 16px; margin: 14px 0 0; }
+.lm-case { background: #FFF8EC; border: 1px solid var(--accent); border-radius: 10px; padding: 12px 16px; margin-top: 12px; }
+.lm-q b, .lm-case b { display: block; font-size: .85rem; margin-bottom: 2px; }
+.lm-q b { color: var(--color-dx); }
+.lm-case b { color: var(--accent-ink); }
+.lm-fig { margin: 0; }
+.lm-fig a { display: block; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+.lm-fig figcaption { margin-top: 6px; font-size: .9rem; font-weight: 700; }
+.lm-fig figcaption span { margin-left: 8px; font-weight: 400; color: var(--muted); font-size: .82rem; }
+.lm-chnav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* 受保護素材 */
+.lm-lock { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; font-weight: 800; color: var(--color-dx); }
+.lm-lock::before { content: "🔒"; font-size: .9em; }
+.lm-files { display: grid; gap: 10px; }
+.lm-file { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.lm-file-meta strong { display: block; }
+.lm-file-meta span { font-size: .85rem; color: var(--muted); }
+.lm-file-msg { grid-column: 1 / -1; margin: 0; font-size: .85rem; color: var(--muted); }
+.lm-file-msg:empty { display: none; }
+.lm-file .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+.lm-viewer-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.lm-viewer-msg { color: var(--muted); font-size: .9rem; }
+.lm-viewer-frame { margin-top: 12px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+.lm-viewer-frame iframe { display: block; width: 100%; height: min(80vh, 760px); border: 0; }
+.lm-viewer-frame:fullscreen iframe { height: 100vh; }
+.lm-viewer-tip { margin: 8px 0 0; font-size: .85rem; color: var(--muted); }
+.lm-local-note { background: var(--bg-soft); border: 1px dashed var(--line); border-radius: 10px; padding: 12px 16px; color: var(--muted); }
+
+/* 案例篇文章（Pandoc 輸出的 HTML 表格與圖） */
+.lm-article { max-width: 52em; }
+.lm-article img { display: block; margin: 12px auto; border-radius: 8px; }
+.lm-article table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: .95rem; display: block; overflow-x: auto; }
+.lm-article th, .lm-article td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+.lm-article thead th { background: var(--ink); color: #fff; }
+.lm-article tbody tr:nth-child(even) td { background: var(--bg-soft); }
+.lm-article blockquote { margin: 12px 0; padding: 10px 16px; background: var(--primary-light); border-left: 4px solid var(--primary); border-radius: 0 9px 9px 0; }
+.lm-article th blockquote, .lm-article td blockquote { margin: 0; padding: 0; background: none; border: 0; }
+.lm-article h2, .lm-article h3, .lm-article h4 { color: var(--ink); scroll-margin-top: 80px; }
+.lm-caselist { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.lm-caselist a { display: flex; gap: 12px; align-items: baseline; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; color: var(--ink); }
+.lm-caselist a:hover { box-shadow: var(--shadow-lift); text-decoration: none; }
+.lm-caselist .n { font-weight: 800; color: var(--color-sx-dark); min-width: 2.2em; }

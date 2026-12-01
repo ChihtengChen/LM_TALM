@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase, caseHref } from '../../lib/paths';
+import { CASES } from '../../lib/book';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('cases');
+  return entries.map((entry) => ({ params: { id: entry.slug }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+const idx = CASES.findIndex((c) => c.id === entry.slug);
+const meta = CASES[idx];
+const prev = CASES[idx - 1];
+const next = CASES[idx + 1];
+---
+<BaseLayout title={`${meta?.title ?? '案例'}｜第五篇 案例篇`}>
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow"><a href={withBase('cases/')}>第五篇 案例篇</a> · <span class="zh">{meta?.section}</span></p>
+      <h1>{meta?.title}</h1>
+    </div>
+  </section>
+  <section class="band container">
+    <article class="lm-article"><Content /></article>
+    <nav class="lm-chnav" style="margin-top:28px" aria-label="案例前後頁">
+      {prev ? <a class="btn" href={caseHref(prev.id)}>← {prev.id} {prev.title.split('—').pop()}</a> : <span />}
+      {next ? <a class="btn" href={caseHref(next.id)}>{next.id} {next.title.split('—').pop()} →</a> : <span />}
+    </nav>
+  </section>
+</BaseLayout>

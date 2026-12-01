@@ -1,0 +1,53 @@
+---
+// 本章教學網頁（種子教師包，含投影模式）。
+// 內含課本原圖擷取 → 只放私有 bucket；按下按鈕才以登入者身分取回，在本分頁以 blob 顯示。
+// 不預先載入：每章 0.3–2.7 MB，教師點了才下載。
+import type { ProtectedItem } from '../lib/book';
+interface Props { item: ProtectedItem }
+const { item } = Astro.props;
+---
+<div class="lm-viewer" data-key={item.key}>
+  <div class="lm-viewer-bar">
+    <button type="button" class="btn primary" data-act="load">開啟本章教學網頁</button>
+    <button type="button" class="btn" data-act="full" hidden>全螢幕</button>
+    <button type="button" class="btn" data-act="tab" hidden>在新分頁開啟</button>
+    <span class="lm-viewer-msg" aria-live="polite"></span>
+  </div>
+  <div class="lm-viewer-frame" hidden>
+    <iframe title={`${item.ch} 教學網頁`} allowfullscreen></iframe>
+  </div>
+  <p class="lm-viewer-tip">教學網頁內含投影模式：方向鍵或空白鍵翻頁，Esc 離開；也可列印或存成 PDF。</p>
+</div>
+
+<script>
+  import { protectedHtmlUrl } from '../lib/protected';
+  document.querySelectorAll<HTMLElement>('.lm-viewer').forEach((box) => {
+    const key = box.dataset.key!;
+    const frameBox = box.querySelector<HTMLElement>('.lm-viewer-frame')!;
+    const iframe = frameBox.querySelector('iframe')!;
+    const msg = box.querySelector<HTMLElement>('.lm-viewer-msg')!;
+    const btn = (a: string) => box.querySelector<HTMLButtonElement>(`[data-act="${a}"]`)!;
+    let url = '';
+
+    btn('load').addEventListener('click', async () => {
+      if (url) return;
+      btn('load').disabled = true;
+      msg.textContent = '載入中…';
+      try {
+        url = await protectedHtmlUrl(key);
+        iframe.src = url;
+        frameBox.hidden = false;
+        btn('load').hidden = true;
+        btn('full').hidden = false;
+        btn('tab').hidden = false;
+        msg.textContent = '';
+      } catch (e) {
+        msg.textContent = (e as Error).message;
+        btn('load').disabled = false;
+      }
+    });
+    btn('full').addEventListener('click', () => frameBox.requestFullscreen?.());
+    btn('tab').addEventListener('click', () => url && window.open(url, '_blank', 'noopener'));
+    window.addEventListener('pagehide', () => url && URL.revokeObjectURL(url));
+  });
+</script>

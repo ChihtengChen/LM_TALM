@@ -1,0 +1,111 @@
+---
+// 公開版路由守衛（改寫自二部曲 AI_WMS_TMS）
+//
+// - 公開頁（首頁、第五篇案例篇、勘誤與補充、登入）：不需登入；已登入時顯示帳號與登出
+// - 其餘頁面：未登入導向 /login/?next=原頁
+// - 授權期間外：頁面頂端插一條提示橫幅
+//
+// ⚠ 這些都是「體驗」不是防護：靜態頁面本身仍在 GitHub Pages 上。
+//   真正的把關在 Supabase：受保護素材（bucket lm-protected）的 RLS 判斷 is_lm_teacher()。
+//   章頁上的文字（學習目標、大綱等）本來就公開在廣宣頁，不屬受保護內容。
+---
+<script>
+  import { supabase, APP_MODE } from '../lib/supabase';
+  import { windowStatus, windowNotice } from '../lib/accessWindow';
+  import { PUBLIC_PATHS } from '../lib/paths';
+
+  (async () => {
+    if (APP_MODE !== 'public' || !supabase) return;
+    const BASE = import.meta.env.BASE_URL.replace(/\/$/, '/');
+    const rel = location.pathname.startsWith(BASE) ? location.pathname.slice(BASE.length) : location.pathname.replace(/^\//, '');
+    const isPublic = PUBLIC_PATHS.some((p) => (p === '' ? rel === '' || rel === 'index.html' : rel.startsWith(p)));
+    const { data } = await supabase.auth.getSession();
+
+    if (!data.session) {
+      if (!isPublic) location.href = BASE + 'login/?next=' + encodeURIComponent(location.pathname);
+      return;
+    }
+
+    const email = data.session.user.email;
+    const el = document.getElementById('auth-status');
+    if (el) {
+      el.textContent = '';
+      const who = document.createElement('span');
+      who.className = 'who';
+      who.title = email;
+      who.textContent = email;
+      const out = document.createElement('a');
+      out.href = '#';
+      out.textContent = '登出';
+      out.addEventListener('click', async (e) => {
+        e.preventDefault();
+        await supabase.auth.signOut();
+        location.href = BASE;
+      });
+      el.append(who, ' · ', out);
+    }
+    document.documentElement.dataset.auth = 'in';
+
+    const banner = (text: string) => {
+      const bar = document.createElement('div');
+      bar.className = 'access-banner';
+      bar.setAttribute('role', 'status');
+      bar.textContent = text;
+      document.body.querySelector('main')?.before(bar);
+    };
+
+    // 與二部曲共用 Supabase Auth：二部曲教師也登得進來，但不一定有首部曲授權。
+    // 讀自己在首部曲名單（lm_allowed_teachers）的那一列：
+    //   - 沒有這一列 → 明講「此帳號尚未取得本書授權」，免得以為下載壞掉
+    //   - 有 → 依授權期間顯示提示（讀取失敗不可以當成「到期」或「沒授權」）
+    try {
+      const { data: row, error } = await supabase
+        .from('lm_allowed_teachers')
+        .select('active,access_from,access_until,can_download')
+        .eq('email', String(email).toLowerCase())
+        .maybeSingle();
+      if (error) {
+        console.debug('讀不到首部曲授權資料（不影響閱讀）:', error.message);
+      } else if (!row || row.active === false) {
+        banner('此帳號目前沒有《物流運籌管理》第三版的授權，可瀏覽頁面，但無法開啟教學網頁與下載檔案。如需授權請洽 AIBILA 研究室。');
+      } else {
+        const notice = windowNotice(windowStatus(row));
+        if (notice) banner(notice);
+        // can_download=false：只能線上開教學網頁。下載鈕據此改顯示說明（見 ProtectedFile）。
+        // 這只是體驗；真正擋下載的是 Storage 政策（supabase/lm_can_download.sql）。
+        if (row.can_download === false) {
+          document.documentElement.dataset.download = 'off';
+          document.dispatchEvent(new CustomEvent('lm:download-off'));
+        }
+      }
+    } catch (e) {
+      console.debug('讀不到首部曲授權資料（不影響閱讀）:', e);
+    }
+
+    // ---- 管理老師的導覽列入口（移植自二部曲）----
+    // is_admin() 是 security definer 且只看 JWT 的 email，回 true／false 不丟錯。
+    // 失敗時不補連結（管理老師仍可直接輸入網址，/usage/ 頁自己會再問一次）。
+    // **入口顯隱不是防護**：資料由 lm_access_log 的 lm_al_read_admin 政策把關。
+    try {
+      const { data: isAdmin, error } = await supabase.rpc('is_admin');
+      if (error) {
+        console.debug('is_admin 查詢失敗:', error.message);
+      } else if (isAdmin === true) {
+        const slot = document.querySelector('.site-nav [data-admin-slot]') || document.querySelector('.site-nav .links');
+        const href = BASE + 'usage/';
+        if (slot && !slot.querySelector(`a[href="${href}"]`)) {
+          const a = document.createElement('a');
+          a.href = href;
+          a.textContent = '使用狀況';
+          if (location.pathname.replace(/\/+$/, '/') === href) {
+            a.classList.add('current');
+            a.setAttribute('aria-current', 'page');
+          }
+          slot.append(a);
+        }
+      }
+    } catch (e) {
+      console.debug('is_admin 查詢失敗:', e);
+    }
+  })();
+</script>

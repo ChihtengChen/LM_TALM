@@ -1,0 +1,17 @@
+# 維運腳本的本機機密。複製本檔為 .dev.vars 後填入實際值。
+#   PowerShell：Copy-Item .dev.vars.example .dev.vars
+# .dev.vars 已被 .gitignore 排除；本範例檔（不含任何實際金鑰）才進版控。
+#
+# 用到這些值的腳本：
+#   scripts/invite_teachers.mjs   種子教師名單雙向同步（teachers.csv → Supabase）
+#   scripts/protected.mjs         受保護素材上傳到私有 bucket（教學網頁、PPTX、題庫、考卷）
+
+# Supabase：與二部曲共用專案 AI_WMS_TMS（Project Settings → API）
+SUPABASE_URL=https://xxxxxxxxxxxx.supabase.co
+
+# service_role 金鑰：可繞過所有 RLS，等同資料庫最高權限。
+# 只放這裡，不要放進 .env、不要貼進雲端對話、不要進版控。
+SUPABASE_SERVICE_ROLE_KEY=
+
+# 受保護素材的本機來源資料夾（protected.mjs push 依 src/data/protected.json 的 src 相對於此）
+LM_SOURCE_DIR=G:/我的雲端硬碟/3.TALM/TALM_物流運籌管理/全華版_第三版/TALM物流運籌管理第三版改版專案

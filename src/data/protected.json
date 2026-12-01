@@ -1,0 +1,248 @@
+{
+  "bucket": "lm-protected",
+  "items": [
+    {
+      "key": "chapters/ch01/teaching.html",
+      "kind": "teaching",
+      "ch": "CH01",
+      "label": "教學網頁（含投影模式）",
+      "filename": "CH01_物流運籌導論_教學網頁_v3.html",
+      "src": "TO宇柏_種子教師_大字版/CH01_物流運籌導論_教學網頁_v3.html"
+    },
+    {
+      "key": "chapters/ch01/slides.pptx",
+      "kind": "slides",
+      "ch": "CH01",
+      "label": "教學投影片 PPTX",
+      "filename": "CH01_物流運籌導論_教學投影片_v3.pptx",
+      "src": "TO宇柏_種子教師/CH01_物流運籌導論_教學投影片_v3.pptx"
+    },
+    {
+      "key": "chapters/ch02/teaching.html",
+      "kind": "teaching",
+      "ch": "CH02",
+      "label": "教學網頁（含投影模式）",
+      "filename": "CH02_物流業現況與發展_教學網頁_v3.html",
+      "src": "TO宇柏_種子教師_大字版/CH02_物流業現況與發展_教學網頁_v3.html"
+    },
+    {
+      "key": "chapters/ch02/slides.pptx",
+      "kind": "slides",
+      "ch": "CH02",
+      "label": "教學投影片 PPTX",
+      "filename": "CH02_物流業現況與發展_教學投影片_v3.pptx",
+      "src": "TO宇柏_種子教師/CH02_物流業現況與發展_教學投影片_v3.pptx"
+    },
+    {
+      "key": "chapters/ch03/teaching.html",
+      "kind": "teaching",
+      "ch": "CH03",
+      "label": "教學網頁（含投影模式）",
+      "filename": "CH03_物流系統與功能_教學網頁_v3.html",
+      "src": "TO宇柏_種子教師_大字版/CH03_物流系統與功能_教學網頁_v3.html"
+    },
+    {
+      "key": "chapters/ch03/slides.pptx",
+      "kind": "slides",
+      "ch": "CH03",
+      "label": "教學投影片 PPTX",
+      "filename": "CH03_物流系統與功能_教學投影片_v3.pptx",
+      "src": "TO宇柏_種子教師/CH03_物流系統與功能_教學投影片_v3.pptx"
+    },
+    {
+      "key": "chapters/ch04/teaching.html",
+      "kind": "teaching",
+      "ch": "CH04",
+      "label": "教學網頁（含投影模式）",
+      "filename": "CH04_物流中心運作_教學網頁_v3.html",
+      "src": "TO宇柏_種子教師_大字版/CH04_物流中心運作_教學網頁_v3.html"
+    },
+    {
+      "key": "chapters/ch04/slides.pptx",
+      "kind": "slides",
+      "ch": "CH04",
+      "label": "教學投影片 PPTX",
+      "filename": "CH04_物流中心運作_教學投影片_v3.pptx",
+      "src": "TO宇柏_種子教師/CH04_物流中心運作_教學投影片_v3.pptx"
+    },
+    {
+      "key": "chapters/ch05/teaching.html",
+      "kind": "teaching",
+      "ch": "CH05",
+      "label": "教學網頁（含投影模式）",
+      "filename": "CH05_倉儲作業_教學網頁_v3.html",
+      "src": "TO宇柏_種子教師_大字版/CH05_倉儲作業_教學網頁_v3.html"
+    },
+    {
+      "key": "chapters/ch05/slides.pptx",
+      "kind": "slides",
+      "ch": "CH05",
+      "label": "教學投影片 PPTX",
+      "filename": "CH05_倉儲作業_教學投影片_v3.pptx",
+      "src": "TO宇柏_種子教師/CH05_倉儲作業_教學投影片_v3.pptx"
+    },
+    {
+      "key": "chapters/ch06/teaching.html",
+      "kind": "teaching",
+      "ch": "CH06",
+      "label": "教學網頁（含投影模式）",
+      "filename": "CH06_配送作業_教學網頁_v3.html",
+      "src": "TO宇柏_種子教師_大字版/CH06_配送作業_教學網頁_v3.html"
+    },
+    {
+      "key": "chapters/ch06/slides.pptx",
+      "kind": "slides",
+      "ch": "CH06",
+      "label": "教學投影片 PPTX",
+      "filename": "CH06_配送作業_教學投影片_v3.pptx",
+      "src": "TO宇柏_種子教師/CH06_配送作業_教學投影片_v3.pptx"
+    },
+    {
+      "key": "chapters/ch07/teaching.html",
+      "kind": "teaching",
+      "ch": "CH07",
+      "label": "教學網頁（含投影模式）",
+      "filename": "CH07_物流資訊與相關技術_教學網頁_v3.html",
+      "src": "TO宇柏_種子教師_大字版/CH07_物流資訊與相關技術_教學網頁_v3.html"
+    },
+    {
+      "key": "chapters/ch07/slides.pptx",
+      "kind": "slides",
+      "ch": "CH07",
+      "label": "教學投影片 PPTX",
+      "filename": "CH07_物流資訊與相關技術_教學投影片_v3.pptx",
+      "src": "TO宇柏_種子教師/CH07_物流資訊與相關技術_教學投影片_v3.pptx"
+    },
+    {
+      "key": "chapters/ch08/teaching.html",
+      "kind": "teaching",
+      "ch": "CH08",
+      "label": "教學網頁（含投影模式）",
+      "filename": "CH08_物流相關設備_教學網頁_v3.html",
+      "src": "TO宇柏_種子教師_大字版/CH08_物流相關設備_教學網頁_v3.html"
+    },
+    {
+      "key": "chapters/ch08/slides.pptx",
+      "kind": "slides",
+      "ch": "CH08",
+      "label": "教學投影片 PPTX",
+      "filename": "CH08_物流相關設備_教學投影片_v3.pptx",
+      "src": "TO宇柏_種子教師/CH08_物流相關設備_教學投影片_v3.pptx"
+    },
+    {
+      "key": "chapters/ch09/teaching.html",
+      "kind": "teaching",
+      "ch": "CH09",
+      "label": "教學網頁（含投影模式）",
+      "filename": "CH09_物流綜合管理_教學網頁_v3.html",
+      "src": "TO宇柏_種子教師_大字版/CH09_物流綜合管理_教學網頁_v3.html"
+    },
+    {
+      "key": "chapters/ch09/slides.pptx",
+      "kind": "slides",
+      "ch": "CH09",
+      "label": "教學投影片 PPTX",
+      "filename": "CH09_物流綜合管理_教學投影片_v3.pptx",
+      "src": "TO宇柏_種子教師/CH09_物流綜合管理_教學投影片_v3.pptx"
+    },
+    {
+      "key": "chapters/ch10/teaching.html",
+      "kind": "teaching",
+      "ch": "CH10",
+      "label": "教學網頁（含投影模式）",
+      "filename": "CH10_物流中心規劃與設計_教學網頁_v3.html",
+      "src": "TO宇柏_種子教師_大字版/CH10_物流中心規劃與設計_教學網頁_v3.html"
+    },
+    {
+      "key": "chapters/ch10/slides.pptx",
+      "kind": "slides",
+      "ch": "CH10",
+      "label": "教學投影片 PPTX",
+      "filename": "CH10_物流中心規劃與設計_教學投影片_v3.pptx",
+      "src": "TO宇柏_種子教師/CH10_物流中心規劃與設計_教學投影片_v3.pptx"
+    },
+    {
+      "key": "chapters/ch11/teaching.html",
+      "kind": "teaching",
+      "ch": "CH11",
+      "label": "教學網頁（含投影模式）",
+      "filename": "CH11_全球運籌_教學網頁_v3.html",
+      "src": "TO宇柏_種子教師_大字版/CH11_全球運籌_教學網頁_v3.html"
+    },
+    {
+      "key": "chapters/ch11/slides.pptx",
+      "kind": "slides",
+      "ch": "CH11",
+      "label": "教學投影片 PPTX",
+      "filename": "CH11_全球運籌_教學投影片_v3.pptx",
+      "src": "TO宇柏_種子教師/CH11_全球運籌_教學投影片_v3.pptx"
+    },
+    {
+      "key": "chapters/ch12/teaching.html",
+      "kind": "teaching",
+      "ch": "CH12",
+      "label": "教學網頁（含投影模式）",
+      "filename": "CH12_物流運籌職能與職涯發展_教學網頁_v3.html",
+      "src": "TO宇柏_種子教師_大字版/CH12_物流運籌職能與職涯發展_教學網頁_v3.html"
+    },
+    {
+      "key": "chapters/ch12/slides.pptx",
+      "kind": "slides",
+      "ch": "CH12",
+      "label": "教學投影片 PPTX",
+      "filename": "CH12_物流運籌職能與職涯發展_教學投影片_v3.pptx",
+      "src": "TO宇柏_種子教師/CH12_物流運籌職能與職涯發展_教學投影片_v3.pptx"
+    },
+    {
+      "key": "chapters/ch13/teaching.html",
+      "kind": "teaching",
+      "ch": "CH13",
+      "label": "教學網頁（含投影模式）",
+      "filename": "CH13_雙軸轉型_邁向智慧永續物流發展_教學網頁_v3.html",
+      "src": "TO宇柏_種子教師_大字版/CH13_雙軸轉型_邁向智慧永續物流發展_教學網頁_v3.html"
+    },
+    {
+      "key": "chapters/ch13/slides.pptx",
+      "kind": "slides",
+      "ch": "CH13",
+      "label": "教學投影片 PPTX",
+      "filename": "CH13_雙軸轉型_邁向智慧永續物流發展_教學投影片_v3.pptx",
+      "src": "TO宇柏_種子教師/CH13_雙軸轉型_邁向智慧永續物流發展_教學投影片_v3.pptx"
+    },
+    {
+      "key": "quiz/qb-student.xlsx",
+      "kind": "quiz",
+      "label": "題庫（學生版，無解答）",
+      "filename": "物流運籌管理第三版_題庫_學生版_20261201.xlsx",
+      "src": "TO宇柏_種子教師/習題詳解_第三版_題庫正式版_學生_20261201.xlsx"
+    },
+    {
+      "key": "quiz/qb-teacher.xlsx",
+      "kind": "quiz",
+      "label": "題庫（教師版，含解答）",
+      "filename": "物流運籌管理第三版_題庫_教師版_20261201.xlsx",
+      "src": "TO宇柏_種子教師/習題詳解_第三版_題庫正式版_教師_20261201.xlsx"
+    },
+    {
+      "key": "quiz/practice-answers.docx",
+      "kind": "quiz",
+      "label": "練習題解答",
+      "filename": "物流運籌管理第三版_練習題解答_20261201.docx",
+      "src": "TO宇柏_種子教師/物流運籌管理第三版_練習題解答_20261201.docx"
+    },
+    {
+      "key": "quiz/exercise-solutions.xlsx",
+      "kind": "quiz",
+      "label": "習題詳解（完整版，含校訂紀錄）",
+      "filename": "物流運籌管理第三版_習題詳解_完整版_20261201.xlsx",
+      "src": "習題詳解_第三版_題庫正式版_20261201.xlsx"
+    },
+    {
+      "key": "errata/exercise-errata.docx",
+      "kind": "errata",
+      "label": "習題勘誤表",
+      "filename": "物流運籌管理第三版_習題勘誤表.docx",
+      "src": "TO宇柏_種子教師/認證考題/第三版改版考題/物流運籌管理第三版_習題勘誤表.docx"
+    }
+  ]
+}

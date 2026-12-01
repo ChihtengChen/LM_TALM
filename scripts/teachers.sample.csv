@@ -1,0 +1,4 @@
+email,name,org,access_from,access_until,can_download
+teacher1@example.edu.tw,王小明,某科技大學,2026-09-01,2027-12-31,1
+teacher2@example.edu.tw,李美華,某商業職校,2026-09-01,2027-12-31,1
+teacher3@example.edu.tw,張永續,某大學,,,0

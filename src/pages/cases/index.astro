@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { caseHref } from '../../lib/paths';
+import { CASES, PARTS } from '../../lib/book';
+const p5 = PARTS.find((p) => p.cases)!;
+const groups: Record<string, typeof CASES> = {};
+for (const c of CASES) (groups[c.section] ||= []).push(c);
+const LABEL: Record<string, string> = { 第二部分: '競爭力專文', 第三部分: '物流服務案例' };
+---
+<BaseLayout title="第五篇 案例篇｜物流運籌管理 第三版" description="《物流運籌管理》第三版第五篇案例篇（線上教材）：2 篇競爭力專文與 7 家物流服務案例，2026.11 時效更新版。">
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">PART FIVE · <span class="zh">線上教材 · 公開瀏覽</span></p>
+      <h1>第五篇　案例篇</h1>
+      <p class="lead">{p5.note}。2026.11 完成時效更新，公司資料保留「資料查詢日期」。</p>
+    </div>
+  </section>
+  <section class="band container">
+    {Object.entries(groups).map(([sec, list]) => (
+      <>
+        <h2>{sec}　{LABEL[sec]}</h2>
+        <ol class="lm-caselist">
+          {list.map((c) => (
+            <li><a href={caseHref(c.id)}><span class="n">{c.id}</span><span>{c.title}</span></a></li>
+          ))}
+        </ol>
+      </>
+    ))}
+  </section>
+</BaseLayout>

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1280 620" font-family='"Noto Sans CJK TC","Noto Sans TC","微軟正黑體","Microsoft JhengHei",sans-serif'>
+<defs><marker id="ar03" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#587D80"/></marker><marker id="arP03" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#E76F51"/></marker><marker id="arS03" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#2A9D8F"/></marker></defs>
+<rect x="0" y="0" width="1280" height="620" fill="#FFFFFF"/>
+<rect x="40" y="32" width="6" height="28" fill="#E76F51" rx="3"/>
+<text x="56" y="46" font-size="26" fill="#264653" text-anchor="start" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">全球運籌管理的四種模式（★ 簡答題 2）</text>
+<rect x="40" y="100" width="590" height="200" rx="12" ry="12" fill="#FFFFFF" fill-opacity="1.0" stroke="#E76F51" stroke-width="2"/>
+<rect x="40" y="100" width="590" height="8" rx="4" fill="#E76F51"/>
+<text x="62" y="134" font-size="20" fill="#264653" text-anchor="start" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">（一）典型系統模式</text>
+<rect x="296" y="120" width="176" height="28" rx="14" ry="14" fill="#FDFAF6" fill-opacity="1.0" stroke="#E76F51" stroke-width="1.5"/>
+<text x="384.0" y="134.0" font-size="14" fill="#E76F51" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">當地補貨中心</text>
+<rect x="148" y="172" width="126" height="96" fill="#E4E4E4" stroke="#9A9A9A" stroke-width="1"/>
+<text x="164" y="188" font-size="14" fill="#264653" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">H</text>
+<circle cx="88" cy="220" r="18" fill="#3A3A3A" fill-opacity="1.0" stroke="#B0B0B0" stroke-width="4"/>
+<text x="88" y="220" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">E</text>
+<circle cx="178" cy="220" r="17" fill="#3A3A3A" fill-opacity="1.0" stroke="#B0B0B0" stroke-width="4"/>
+<text x="178" y="220" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">DC</text>
+<line x1="110" y1="220" x2="156" y2="220" stroke="#587D80" stroke-width="2" marker-end="url(#ar03)"/>
+<circle cx="250" cy="184" r="13" fill="#3A3A3A" fill-opacity="1.0" stroke="#B0B0B0" stroke-width="3"/>
+<text x="250" y="184" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">C</text>
+<line x1="195" y1="220" x2="236" y2="184" stroke="#7A7A7A" stroke-width="1.5"/>
+<circle cx="250" cy="220" r="13" fill="#3A3A3A" fill-opacity="1.0" stroke="#B0B0B0" stroke-width="3"/>
+<text x="250" y="220" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">C</text>
+<line x1="195" y1="220" x2="236" y2="220" stroke="#7A7A7A" stroke-width="1.5"/>
+<circle cx="250" cy="256" r="13" fill="#3A3A3A" fill-opacity="1.0" stroke="#B0B0B0" stroke-width="3"/>
+<text x="250" y="256" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">C</text>
+<line x1="195" y1="220" x2="236" y2="256" stroke="#7A7A7A" stroke-width="1.5"/>
+<text x="302" y="174" font-size="15" fill="#264653" text-anchor="start" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">在市場當地設立補貨物流中心，就近供應當地</text>
+<text x="302" y="199" font-size="15" fill="#264653" text-anchor="start" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">市場的需求；顧客可直接向該國物流中心或</text>
+<text x="302" y="224" font-size="15" fill="#264653" text-anchor="start" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">子公司／辦事處訂貨。</text>
+<rect x="300" y="252" width="310" height="32" rx="8" ry="8" fill="#FBE7E0" fill-opacity="1.0" stroke="#FBE7E0" stroke-width="1.5"/>
+<text x="455.0" y="268.0" font-size="14" fill="#E76F51" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">關鍵：就近補貨（圖 11-1）</text>
+<rect x="650" y="100" width="590" height="200" rx="12" ry="12" fill="#FFFFFF" fill-opacity="1.0" stroke="#2A9D8F" stroke-width="2"/>
+<rect x="650" y="100" width="590" height="8" rx="4" fill="#2A9D8F"/>
+<text x="672" y="134" font-size="20" fill="#264653" text-anchor="start" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">（二）轉運系統模式</text>
+<rect x="906" y="120" width="176" height="28" rx="14" ry="14" fill="#FDFAF6" fill-opacity="1.0" stroke="#2A9D8F" stroke-width="1.5"/>
+<text x="994.0" y="134.0" font-size="14" fill="#2A9D8F" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">海外組裝中心</text>
+<rect x="758" y="172" width="126" height="96" fill="#E4E4E4" stroke="#9A9A9A" stroke-width="1"/>
+<text x="774" y="188" font-size="14" fill="#264653" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">S</text>
+<circle cx="698" cy="220" r="18" fill="#3A3A3A" fill-opacity="1.0" stroke="#B0B0B0" stroke-width="4"/>
+<text x="698" y="220" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">E</text>
+<circle cx="788" cy="220" r="17" fill="#3A3A3A" fill-opacity="1.0" stroke="#B0B0B0" stroke-width="4"/>
+<text x="788" y="220" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">DC</text>
+<line x1="720" y1="220" x2="766" y2="220" stroke="#587D80" stroke-width="2" marker-end="url(#ar03)"/>
+<circle cx="860" cy="184" r="13" fill="#3A3A3A" fill-opacity="1.0" stroke="#B0B0B0" stroke-width="3"/>
+<text x="860" y="184" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">C</text>
+<line x1="805" y1="220" x2="846" y2="184" stroke="#7A7A7A" stroke-width="1.5"/>
+<circle cx="860" cy="220" r="13" fill="#3A3A3A" fill-opacity="1.0" stroke="#B0B0B0" stroke-width="3"/>
+<text x="860" y="220" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">C</text>
+<line x1="805" y1="220" x2="846" y2="220" stroke="#7A7A7A" stroke-width="1.5"/>
+<circle cx="860" cy="256" r="13" fill="#3A3A3A" fill-opacity="1.0" stroke="#B0B0B0" stroke-width="3"/>
+<text x="860" y="256" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">C</text>
+<line x1="805" y1="220" x2="846" y2="256" stroke="#7A7A7A" stroke-width="1.5"/>
+<text x="912" y="174" font-size="15" fill="#264653" text-anchor="start" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">針對客戶不同規格與訂單需求，直接於客戶</text>
+<text x="912" y="199" font-size="15" fill="#264653" text-anchor="start" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">所在地設立組裝中心，擁有即時支援當地的</text>
+<text x="912" y="224" font-size="15" fill="#264653" text-anchor="start" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">能力，可組裝複雜的產品類型。</text>
+<rect x="910" y="252" width="310" height="32" rx="8" ry="8" fill="#FBE7E0" fill-opacity="1.0" stroke="#FBE7E0" stroke-width="1.5"/>
+<text x="1065.0" y="268.0" font-size="14" fill="#2A9D8F" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">關鍵：強調組裝而非成品補貨（圖 11-2）</text>
+<rect x="40" y="316" width="590" height="200" rx="12" ry="12" fill="#FFFFFF" fill-opacity="1.0" stroke="#E9C46A" stroke-width="2"/>
+<rect x="40" y="316" width="590" height="8" rx="4" fill="#E9C46A"/>
+<text x="62" y="350" font-size="20" fill="#264653" text-anchor="start" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">（三）直接配銷系統模式</text>
+<rect x="296" y="336" width="176" height="28" rx="14" ry="14" fill="#FDFAF6" fill-opacity="1.0" stroke="#E9C46A" stroke-width="1.5"/>
+<text x="384.0" y="350.0" font-size="14" fill="#E9C46A" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">時效最大化</text>
+<circle cx="120" cy="436" r="20" fill="#3A3A3A" fill-opacity="1.0" stroke="#B0B0B0" stroke-width="4"/>
+<text x="120" y="436" font-size="16" fill="#FFFFFF" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">E</text>
+<circle cx="252" cy="396" r="14" fill="#3A3A3A" fill-opacity="1.0" stroke="#B0B0B0" stroke-width="3"/>
+<text x="252" y="396" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">C</text>
+<line x1="141" y1="436" x2="237" y2="396" stroke="#7A7A7A" stroke-width="1.5"/>
+<circle cx="252" cy="436" r="14" fill="#3A3A3A" fill-opacity="1.0" stroke="#B0B0B0" stroke-width="3"/>
+<text x="252" y="436" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">C</text>
+<line x1="141" y1="436" x2="237" y2="436" stroke="#7A7A7A" stroke-width="1.5"/>
+<circle cx="252" cy="476" r="14" fill="#3A3A3A" fill-opacity="1.0" stroke="#B0B0B0" stroke-width="3"/>
+<text x="252" y="476" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">C</text>
+<line x1="141" y1="436" x2="237" y2="476" stroke="#7A7A7A" stroke-width="1.5"/>
+<text x="302" y="390" font-size="15" fill="#264653" text-anchor="start" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">製造商以最快的方式，直接將訂單上的產品</text>
+<text x="302" y="415" font-size="15" fill="#264653" text-anchor="start" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">運送至終端客戶，以達到最大的時效性要求；</text>
+<text x="302" y="440" font-size="15" fill="#264653" text-anchor="start" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">不在各國設置物流中心進行配送。</text>
+<rect x="300" y="468" width="310" height="32" rx="8" ry="8" fill="#FBE7E0" fill-opacity="1.0" stroke="#FBE7E0" stroke-width="1.5"/>
+<text x="455.0" y="484.0" font-size="14" fill="#E9C46A" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">關鍵：不設物流中心、直送終端（圖 11-3）</text>
+<rect x="650" y="316" width="590" height="200" rx="12" ry="12" fill="#FFFFFF" fill-opacity="1.0" stroke="#F4A261" stroke-width="2"/>
+<rect x="650" y="316" width="590" height="8" rx="4" fill="#F4A261"/>
+<text x="672" y="350" font-size="20" fill="#264653" text-anchor="start" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">（四）多國物流中心模式</text>
+<rect x="906" y="336" width="176" height="28" rx="14" ry="14" fill="#FDFAF6" fill-opacity="1.0" stroke="#F4A261" stroke-width="1.5"/>
+<text x="994.0" y="350.0" font-size="14" fill="#F4A261" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">單一中央存貨控制</text>
+<rect x="758" y="388" width="126" height="46" fill="#E4E4E4" stroke="#9A9A9A" stroke-width="1"/>
+<rect x="758" y="438" width="126" height="46" fill="#E4E4E4" stroke="#9A9A9A" stroke-width="1"/>
+<text x="770" y="400" font-size="14" fill="#264653" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">H</text>
+<circle cx="698" cy="436" r="18" fill="#3A3A3A" fill-opacity="1.0" stroke="#B0B0B0" stroke-width="4"/>
+<text x="698" y="436" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">E</text>
+<circle cx="806" cy="412" r="17" fill="#3A3A3A" fill-opacity="1.0" stroke="#B0B0B0" stroke-width="4"/>
+<text x="806" y="412" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">DC</text>
+<line x1="716" y1="436" x2="790" y2="412" stroke="#7A7A7A" stroke-width="1.5"/>
+<circle cx="862" cy="400" r="12" fill="#3A3A3A" fill-opacity="1.0" stroke="#B0B0B0" stroke-width="3"/>
+<text x="862" y="400" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">C</text>
+<line x1="822" y1="412" x2="849" y2="400" stroke="#7A7A7A" stroke-width="1.5"/>
+<circle cx="862" cy="428" r="12" fill="#3A3A3A" fill-opacity="1.0" stroke="#B0B0B0" stroke-width="3"/>
+<text x="862" y="428" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">C</text>
+<line x1="822" y1="412" x2="849" y2="428" stroke="#7A7A7A" stroke-width="1.5"/>
+<circle cx="862" cy="452" r="12" fill="#3A3A3A" fill-opacity="1.0" stroke="#B0B0B0" stroke-width="3"/>
+<text x="862" y="452" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">C</text>
+<line x1="822" y1="412" x2="849" y2="452" stroke="#7A7A7A" stroke-width="1.5"/>
+<circle cx="862" cy="476" r="12" fill="#3A3A3A" fill-opacity="1.0" stroke="#B0B0B0" stroke-width="3"/>
+<text x="862" y="476" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">C</text>
+<line x1="822" y1="412" x2="849" y2="476" stroke="#7A7A7A" stroke-width="1.5"/>
+<text x="912" y="390" font-size="15" fill="#264653" text-anchor="start" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">由多國物流中心提供一個單一的中央存貨控</text>
+<text x="912" y="415" font-size="15" fill="#264653" text-anchor="start" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">制中心；在數個國家設置國際性物流中心，</text>
+<text x="912" y="440" font-size="15" fill="#264653" text-anchor="start" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">統籌鄰近國家之訂貨、倉儲及配送作業。</text>
+<rect x="910" y="468" width="310" height="32" rx="8" ry="8" fill="#FBE7E0" fill-opacity="1.0" stroke="#FBE7E0" stroke-width="1.5"/>
+<text x="1065.0" y="484.0" font-size="14" fill="#F4A261" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">關鍵：統籌鄰近國家（圖 11-4）</text>
+<rect x="40" y="534" width="1200" height="62" rx="10" ry="10" fill="#FBE7E0" fill-opacity="1.0" stroke="#E76F51" stroke-width="0"/>
+<rect x="40" y="534" width="7" height="62" rx="3" fill="#E76F51"/>
+<text x="70" y="554.6666666666666" font-size="17" fill="#E76F51" text-anchor="start" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">實務運作時四個模式可相互搭配；並可納入地區性特殊要求、外匯限制、關稅變動等因子以修正決策。</text>
+<text x="70" y="575.3333333333334" font-size="15" fill="#587D80" text-anchor="start" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">圖例　E＝出口商　｜　H＝海外存貨　｜　S＝策劃活動　｜　DC＝物流中心　｜　C＝顧客</text>
+</svg>

@@ -1,0 +1,68 @@
+---
+// 題庫測驗：題庫下載＋出題工具（產生自動評分的 Google 測驗表單）。版面沿用二部曲 /tools/quiz/。
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProtectedFile from '../components/ProtectedFile.astro';
+import QuizBuilder from '../components/QuizBuilder.astro';
+import { protectedOfKind } from '../lib/book';
+const mode = import.meta.env.PUBLIC_APP_MODE || 'local';
+const files = protectedOfKind('quiz');
+const notes: Record<string, string> = {
+  'quiz/qb-student.xlsx': '題庫正式版（2026.12.01），不含答案，可發給學生練習',
+  'quiz/qb-teacher.xlsx': '題庫正式版（2026.12.01 校正），含答案與解析，請勿外流',
+  'quiz/practice-answers.docx': '各章練習題答案總覽，已依 2026.12.01 題庫正式版更新',
+  'quiz/exercise-solutions.xlsx': '內容同教師版，另含頁碼校訂、題目修訂與解析補強的逐題對照紀錄',
+};
+---
+<BaseLayout title="題庫測驗｜物流運籌管理 第三版" description="題庫下載，以及從全書題庫隨機抽題、一鍵產生自動評分的 Google 測驗表單。">
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">QUIZ BUILDER · <span class="zh">題庫測驗</span></p>
+      <h1>產生<span class="accent">隨堂測驗</span>表單</h1>
+      <p class="lead">
+        從全書題庫隨機抽題，一鍵產生自動評分的 Google 測驗表單；每題已標好正解與配分，
+        填答者送出後由 Google 自動批改。題庫涵蓋第 1–11 章與第 13 章（第 12 章不列入考試）。
+      </p>
+    </div>
+  </section>
+
+  {mode !== 'public' ? (
+    <section class="band container">
+      <p class="lm-local-note">本建置版本沒有題庫與出題功能，請登入線上版使用。</p>
+    </section>
+  ) : (
+    <>
+      <section class="band">
+        <div class="container">
+          <p class="eyebrow">QUESTION BANK · <span class="zh">題庫下載</span></p>
+          <h2>取得題庫與詳解</h2>
+          <p>選擇題 533 題、簡答題 153 題。學生版不含解答，可直接發給學生練習；教師版與詳解請留在教師端。
+             檔案存放於私有空間、不隨網站發佈，按下「下載」才以你的登入身分取回。</p>
+          <div class="lm-files">{files.map((it) => <ProtectedFile item={it} note={notes[it.key]} />)}</div>
+          <p style="margin-top:12px;color:var(--muted)">題目與頁碼的勘誤，見「勘誤與補充」。</p>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="container">
+          <p class="eyebrow">SETTINGS · <span class="zh">出題設定</span></p>
+          <h2>填完按一下，拿到作答連結</h2>
+          <QuizBuilder />
+
+          <p class="callout note" style="margin-top:26px">
+            表單一律建立在教材擁有者的 Google 雲端硬碟，並自動把編輯權限共用給你填的 email。
+            <strong>作答連結是「知道網址就能填」</strong>——適合隨堂測驗，不適合有防弊需求的正式考試。
+          </p>
+
+          <p class="callout note" style="margin-top:16px">
+            <strong>要讓作答者立刻看到分數，產生後需手動改一個設定。</strong>
+            Google 以程式建立的測驗，「發布成績」預設是<strong>稍後（手動批閱後）公布</strong>，
+            且「答錯的問題／正確答案／分數值」三個開關預設關閉；這幾項無法由程式代為設定。
+            請開啟表單 → 右上<strong>設定（齒輪）→ 測驗 → 發布成績</strong>，
+            改選「提交後立即公布成績」並打開上述三個開關。
+            不改也可以——成績照樣自動算好，由你批閱後再一次公布。
+          </p>
+        </div>
+      </section>
+    </>
+  )}
+</BaseLayout>

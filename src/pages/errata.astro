@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ErrataCard from '../components/ErrataCard.astro';
+import { caseHref } from '../lib/paths';
+
+// 第五篇時效更新重點（摘自 Book_LM/content/cases/_更新對照表_20261130.md）
+const caseUpdates = [
+  { id: '00', text: 'PChome 購速配屬 2007～2011 年歷史個案，加註時效說明與 2024–2026 新發展（統一集團入股、超速配）。' },
+  { id: '01', text: '補充網家速配 2025 年起負責「超速配」，以及 momo 南區、中區物流中心進度。' },
+  { id: '03', text: '全日物流：資本額改依商工登記；補充屏東國際級保鮮物流中心與嘉義大林智慧生鮮物流園區。' },
+  { id: '04', text: '統一速達：「當日宅急便」已於 2025 年 3 月 1 日停止服務；營業所與代收店數更新至 2025.12。' },
+  { id: '05', text: '全球快遞：股權改為台灣大車隊 100% 持有；補充即時快遞擴大服務與國際快遞上線。' },
+  { id: '06', text: '艾立運能：補充發展歷程，2025 年與特捷物流整併為艾立供應鏈、AI 數位回單。' },
+  { id: '07', text: 'Boxful：補充電商物流轉虧為盈與近年發展。' },
+];
+---
+<BaseLayout title="勘誤與補充｜物流運籌管理 第三版" description="《物流運籌管理》第三版勘誤與補充：習題勘誤、第五篇案例篇 2026.11 時效更新。">
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">ERRATA · <span class="zh">公開瀏覽</span></p>
+      <h1>勘誤與補充</h1>
+      <p class="lead">本頁整理第三版的勘誤與時效更新，再刷時同步修正課本。</p>
+    </div>
+  </section>
+
+  <section class="band container">
+    <h2>習題勘誤</h2>
+    <div class="grid cols-2">
+      <div class="card"><p class="eyebrow">題目勘誤</p><h3>9 題</h3><p>題幹、選項、答案或解析的修正，以《習題詳解》題庫版為準。</p></div>
+      <div class="card"><p class="eyebrow">頁碼勘誤</p><h3>38 筆</h3><p>習題出處頁碼改為課本實際頁碼（含 8 筆跨章出處）。</p></div>
+      <div class="card"><p class="eyebrow">題目修訂（2026.12）</p><h3>4 題</h3><p>選項與標準答案修訂，解析同步改寫。</p></div>
+      <div class="card"><p class="eyebrow">解析補強（2026.12）</p><h3>312 題</h3><p>解析改寫為完整式，逐一說明干擾選項。</p></div>
+    </div>
+    <div style="margin-top:18px"><ErrataCard /></div>
+  </section>
+
+  <section class="band alt">
+    <div class="container">
+      <h2>第五篇案例篇　2026.11 時效更新</h2>
+      <p>公司資料的查詢日期已更新為 2026.11.30，每家公司頁面保留「資料查詢日期」。主要更新：</p>
+      <ul>
+        {caseUpdates.map((u) => <li><a href={caseHref(u.id)}>案例 {u.id}</a>　{u.text}</li>)}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

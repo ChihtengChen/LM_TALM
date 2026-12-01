@@ -1,0 +1,16 @@
+---
+// 導覽列上方的掛名帶（比照二部曲）。只列已確認屬實的掛名。
+const credits = [
+  { role: '出版', org: '全華圖書' },
+  { role: '審定', org: '中華民國物流協會' },
+  { role: '證照適用', org: '【物流運籌人才－物流管理】' },
+  { role: '教材製作', org: 'AIBILA 研究室 · Allen 老師' },
+];
+---
+<div class="credit-bar">
+  <div class="container inner">
+    {credits.map((c) => (
+      <span class="credit"><span class="role">{c.role}</span>{c.org}</span>
+    ))}
+  </div>
+</div>

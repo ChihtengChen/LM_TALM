@@ -1,0 +1,94 @@
+:root {
+  /* 2026-11 改版：配色依《教學網頁風格設計規範》（course-publishing 設計系統）——
+     焦赭主色、波斯綠副色、番紅花黃強調、炭藍文字、暖白頁底；整體走明亮、輕快的暖色調。
+
+     變數名稱沿用舊版（--color-dx 等），各頁 scoped style 不必改名就會跟著換色。
+     同一個色相分「填色」與「文字」兩支：規範原色（#E76F51、#2A9D8F）對白底只有 3:1 左右，
+     當色塊、色條、圓點沒問題，放小字就糊；文字一律用加深的那支（對白底 ≥ 5:1，過 WCAG AA）。 */
+
+  /* 主色：焦赭（DX 角色沿用這組變數） */
+  --primary: #E76F51;          /* 填色：色條、圓點、標題列 */
+  --primary-light: #FBE7E0;    /* 主色淺底：目前項目、提醒框 */
+  --color-dx: #B84A2E;         /* 文字／細線用的焦赭，對白底 5.2:1 */
+  --color-dx-dark: #9C3B22;    /* 小標題 */
+
+  /* 副色：波斯綠（SX、連結） */
+  --secondary: #2A9D8F;
+  --color-sx: #2A9D8F;
+  --color-sx-dark: #1F7A70;    /* 連結文字，對白底 5.2:1 */
+  --link: #1F7A70;
+
+  /* 強調：番紅花黃。亮黃只當色塊與底線；淺底上的黃字用 --accent-ink */
+  --accent: #E9C46A;
+  --accent-soft: #F6E3B0;
+  --accent-ink: #8A5A12;
+  --sandy: #F4A261;
+
+  /* 深色表面：只剩頁尾與影片底色用到，色調取規範的炭藍 */
+  --ink-deep: #264653;
+  --ink-deep-2: #2F5866;
+  --on-deep: #ffffff;
+  --on-deep-soft: #CFE0DF;
+
+  /* 中性色（暖白底、炭藍字） */
+  --ink: #264653;
+  --ink-soft: #3E5C66;
+  --muted: #587D80;
+  --bg: #ffffff;
+  --bg-soft: #FDFAF6;
+  --card: #ffffff;
+  --line: #EADFD3;
+
+  /* 章內目錄欄：白底面板＋主色標題列 */
+  --panel-bg: #ffffff;
+  --panel-ink: #264653;
+  --panel-ink-soft: #3E5C66;
+  --panel-line: #EADFD3;
+
+  /* 區塊標題帶：主色淺底 */
+  --band-bg: #FDF0EA;
+  --band-bd: #F5D3C6;
+
+  /* callout 框 */
+  --box-summary-bg: #E8F5F2;
+  --box-summary-bd: #A6D8CF;
+  --box-prompt-bg: #FFF7E6;
+  --box-prompt-bd: #EED29A;
+
+  /* 三角色：各取一個色相，文字可讀的深度 */
+  --allen: #B84A2E;
+  --ware: #A86520;
+  --route: #1F7A70;
+
+  /* 字型與尺寸（字體偏大以利閱讀） */
+  --font-zh: "Microsoft JhengHei", "微軟正黑體", "Noto Sans TC", "PingFang TC", sans-serif;
+  --fs-base: 18px;
+  --lh: 1.85;
+  --radius: 12px;
+  --maxw: 1120px;
+  --measure: 38em;          /* 內文行長上限，18px 下約 36 字／行 */
+  --shadow: 0 2px 12px rgba(38, 70, 83, .07);
+  --shadow-lift: 0 10px 24px rgba(38, 70, 83, .12);
+
+  /* 主視覺頂端的三色帶 */
+  --tricolor: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary));
+}
+
+/* ============================================================
+ * 首部曲《物流運籌管理》第三版：本書識別色
+ * 與二部曲、課程站共用上面整套 course-publishing 變數，只覆寫主色一族
+ * （同 Book_LM/shared/tokens.css 第 2 段：--primary #A63D40）
+ * ============================================================ */
+:root {
+  --primary: #A63D40;          /* 磚紅：色條、標題列；白字對比約 6.4：1 */
+  --primary-light: #F7E4E3;
+  --color-dx: #A63D40;         /* 主色當文字用（白底對比 ≥ 4.5） */
+  --color-dx-dark: #86302F;
+  --allen: #A63D40;
+  --band-bg: #FBEDEC;
+  --band-bd: #F0CFCD;
+
+  /* CH13 雙軸 */
+  --lm-dx: #2F6690;
+  --lm-sx: #2A9D8F;
+}

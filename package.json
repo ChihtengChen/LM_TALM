@@ -1,0 +1,28 @@
+{
+  "name": "lm-talm",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "《物流運籌管理》第三版 授權使用網頁（種子教師用）",
+  "scripts": {
+    "dev": "astro dev",
+    "dev:public": "cross-env PUBLIC_APP_MODE=public PUBLIC_BASE=/ astro dev",
+    "build": "astro build",
+    "build:public": "cross-env PUBLIC_APP_MODE=public PUBLIC_BASE=/LM_TALM/ astro build",
+    "build:local": "cross-env PUBLIC_APP_MODE=local PUBLIC_BASE=/ astro build",
+    "preview": "astro preview",
+    "test": "node --experimental-strip-types --test scripts/test_*.mjs",
+    "protected:push": "node scripts/protected.mjs push",
+    "protected:list": "node scripts/protected.mjs list"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0"
+  },
+  "devDependencies": {
+    "astro": "^4.16.0",
+    "cross-env": "^7.0.3"
+  }
+}

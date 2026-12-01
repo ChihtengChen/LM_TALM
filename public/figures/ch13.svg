@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1280 620" font-family='"Noto Sans CJK TC","Noto Sans TC","微軟正黑體","Microsoft JhengHei",sans-serif'>
+<defs><marker id="ar02" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#587D80"/></marker><marker id="arP02" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#E76F51"/></marker><marker id="arS02" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#2A9D8F"/></marker></defs>
+<rect x="0" y="0" width="1280" height="620" fill="#FFFFFF"/>
+<rect x="40" y="32" width="6" height="28" fill="#E76F51" rx="3"/>
+<text x="56" y="46" font-size="26" fill="#264653" text-anchor="start" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">雙軸轉型的定義：DX × SX 與「1＋1＞2」的協同效應</text>
+<rect x="40" y="90" width="570" height="234" rx="14" ry="14" fill="#FFFFFF" fill-opacity="1.0" stroke="#E76F51" stroke-width="2.5"/>
+<rect x="40" y="90" width="570" height="10" rx="5" fill="#E76F51"/><text x="325" y="134" font-size="30" fill="#E76F51" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">數位轉型</text>
+<text x="325" y="164" font-size="15" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">Digital Transformation, DX</text>
+<line x1="68" y1="182" x2="582" y2="182" stroke="#D9D9D9" stroke-width="1.5"/>
+<text x="68" y="204" font-size="14.5" fill="#264653" text-anchor="start" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">以 AI、IoT、自動化設備、數據平台等數位科技，</text>
+<text x="68" y="228" font-size="14.5" fill="#264653" text-anchor="start" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">重塑物流作業流程、商業模式與客戶價值主張。</text>
+<text x="68" y="252" font-size="14.5" fill="#264653" text-anchor="start" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">從「資訊傳遞效率的提升」，</text>
+<text x="68" y="276" font-size="14.5" fill="#264653" text-anchor="start" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">到「業務模式的根本性再創造」。</text>
+<rect x="60" y="286" width="168" height="30" rx="8" ry="8" fill="#FDFAF6" fill-opacity="1.0" stroke="#D9D9D9" stroke-width="1.5"/>
+<text x="144.0" y="301.0" font-size="14" fill="#E76F51" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">AI 人工智慧</text>
+<rect x="240" y="286" width="168" height="30" rx="8" ry="8" fill="#FDFAF6" fill-opacity="1.0" stroke="#D9D9D9" stroke-width="1.5"/>
+<text x="324.0" y="301.0" font-size="14" fill="#E76F51" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">BI ／ 資料基礎建設</text>
+<rect x="420" y="286" width="168" height="30" rx="8" ry="8" fill="#FDFAF6" fill-opacity="1.0" stroke="#D9D9D9" stroke-width="1.5"/>
+<text x="504.0" y="301.0" font-size="14" fill="#E76F51" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">智動化 ／ 自主化</text>
+<rect x="670" y="90" width="570" height="234" rx="14" ry="14" fill="#FFFFFF" fill-opacity="1.0" stroke="#2A9D8F" stroke-width="2.5"/>
+<rect x="670" y="90" width="570" height="10" rx="5" fill="#2A9D8F"/><text x="955" y="134" font-size="30" fill="#2A9D8F" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">永續轉型</text>
+<text x="955" y="164" font-size="15" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">Sustainability Transformation, SX</text>
+<line x1="698" y1="182" x2="1212" y2="182" stroke="#D9D9D9" stroke-width="1.5"/>
+<text x="698" y="204" font-size="14.5" fill="#264653" text-anchor="start" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">以 ESG（Environmental 環境、Social 社會、</text>
+<text x="698" y="228" font-size="14.5" fill="#264653" text-anchor="start" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">Governance 治理）框架為準則，系統性降低物流</text>
+<text x="698" y="252" font-size="14.5" fill="#264653" text-anchor="start" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">活動的環境衝擊、強化社會責任承諾、透明化公司</text>
+<text x="698" y="276" font-size="14.5" fill="#264653" text-anchor="start" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">治理，回應投資人、客戶與監管機構的要求。</text>
+<rect x="690" y="286" width="168" height="30" rx="8" ry="8" fill="#FDFAF6" fill-opacity="1.0" stroke="#D9D9D9" stroke-width="1.5"/>
+<text x="774.0" y="301.0" font-size="14" fill="#2A9D8F" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">GHG Protocol 碳盤查</text>
+<rect x="870" y="286" width="168" height="30" rx="8" ry="8" fill="#FDFAF6" fill-opacity="1.0" stroke="#D9D9D9" stroke-width="1.5"/>
+<text x="954.0" y="301.0" font-size="14" fill="#2A9D8F" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">SDGs ／ 巴黎協定</text>
+<rect x="1050" y="286" width="168" height="30" rx="8" ry="8" fill="#FDFAF6" fill-opacity="1.0" stroke="#D9D9D9" stroke-width="1.5"/>
+<text x="1134.0" y="301.0" font-size="14" fill="#2A9D8F" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">CSRD ／ TCFD 揭露</text>
+<text x="640" y="126" font-size="14" fill="#587D80" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">互補</text>
+<line x1="616" y1="168" x2="662" y2="168" stroke="#E76F51" stroke-width="2" marker-end="url(#arP02)"/>
+<line x1="664" y1="198" x2="618" y2="198" stroke="#2A9D8F" stroke-width="2" marker-end="url(#arS02)"/>
+<rect x="40" y="344" width="1200" height="190" rx="14" ry="14" fill="#264653" fill-opacity="1.0" stroke="#264653" stroke-width="0"/>
+<text x="640" y="378" font-size="24" fill="#E9C46A" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">兩軸之間存在深刻的互補性</text>
+<rect x="80" y="400" width="540" height="116" rx="12" ry="12" fill="#31576A" fill-opacity="1.0" stroke="#31576A" stroke-width="0"/>
+<rect x="100" y="414" width="180" height="30" rx="8" ry="8" fill="#E76F51" fill-opacity="1.0" stroke="#E76F51" stroke-width="1.5"/>
+<text x="190.0" y="429.0" font-size="16" fill="#FFFFFF" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">數位化 → 永續</text>
+<text x="100" y="470" font-size="15" fill="#FFFFFF" text-anchor="start" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">數位化是達成永續目標的重要工具</text>
+<text x="100" y="496" font-size="13" fill="#9FB6BB" text-anchor="start" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">例：AI 路徑優化 → 減少空車里程 → 降低燃料消耗與 Scope 1 碳排</text>
+<rect x="660" y="400" width="540" height="116" rx="12" ry="12" fill="#31576A" fill-opacity="1.0" stroke="#31576A" stroke-width="0"/>
+<rect x="680" y="414" width="180" height="30" rx="8" ry="8" fill="#2A9D8F" fill-opacity="1.0" stroke="#2A9D8F" stroke-width="1.5"/>
+<text x="770.0" y="429.0" font-size="16" fill="#FFFFFF" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">永續 → 數位化</text>
+<text x="680" y="470" font-size="15" fill="#FFFFFF" text-anchor="start" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">永續要求為數位基礎建設的投資提供正當性</text>
+<text x="680" y="496" font-size="13" fill="#9FB6BB" text-anchor="start" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">例：ESG 揭露需求 → 驅動 IoT 感測、數據治理平台與儀表板建置</text>
+<rect x="40" y="546" width="1200" height="50" rx="10" ry="10" fill="#FBE7E0" fill-opacity="1.0" stroke="#E76F51" stroke-width="0"/>
+<rect x="40" y="546" width="7" height="50" rx="3" fill="#E76F51"/><text x="66" y="571" font-size="19" fill="#E76F51" text-anchor="start" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">將兩軸分開推進，往往效率低落；雙軸同步整合，才能產生「一加一大於二」的協同效應（Synergy）。</text>
+</svg>

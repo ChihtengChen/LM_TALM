@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import UsageDashboard from '../components/UsageDashboard.astro';
+
+// 只有 public 建置才有資料：local 是開放版，沒有 Supabase，查使用狀況必須連線並驗身分。
+// 頁面本身不含任何人的資料（資料在 runtime 由 Supabase 取，且受 RLS 保護）。
+const mode = import.meta.env.PUBLIC_APP_MODE || 'local';
+---
+<BaseLayout
+  title="使用狀況｜管理老師專用｜物流運籌管理 第三版"
+  description="授權教師的登入與閱讀情況彙總，僅供網頁管理老師檢視。"
+>
+  <meta name="robots" content="noindex, nofollow" slot="head" />
+
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">ADMIN · <span class="zh">管理老師檢視</span></p>
+      <h1>使用狀況查詢</h1>
+      <p class="lead">誰還沒登入、誰很久沒來、哪幾章沒人看。用來決定要提醒誰、提供什麼協助，不是用來考核誰。</p>
+    </div>
+  </section>
+
+  {mode !== 'public' ? (
+    <section class="band container">
+      <p class="lm-local-note">本建置版本沒有使用狀況查詢。請至線上版以管理老師身分登入後使用。</p>
+    </section>
+  ) : (
+    <UsageDashboard />
+  )}
+</BaseLayout>

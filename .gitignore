@@ -1,0 +1,40 @@
+# build / deps
+node_modules/
+dist/
+.astro/
+
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# 維運腳本的本機機密（service_role 金鑰、SMTP 密碼）。
+# 沿用 Cloudflare Wrangler 的 .dev.vars 命名慣例；範例檔 .dev.vars.example 才進版控。
+# 這三行務必先於 .dev.vars 本身存在——順序反了就有把金鑰 commit 上去的風險。
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# os
+.DS_Store
+Thumbs.db
+
+# 受保護素材（教學網頁、PPTX、題庫、考卷）：一律不進版控、不進 public/。
+# 只存在 Supabase 私有 bucket lm-protected，由 scripts/protected.mjs 從本機來源資料夾上傳。
+# 教學網頁內含課本原圖擷取，全華同意前不得公開。
+*.pptx
+*.xlsx
+*.docx
+*教學網頁*.html
+
+# 傳輸暫存
+_scaffold.tgz
+
+# 種子教師名單（含個資，勿進版控；保留 teachers.sample.csv 範例）
+scripts/teachers.csv
+
+# brainstorm 視覺陪跑暫存
+.superpowers/
+
+# Claude Code 本機工具設定（含個人機器路徑，對他人無意義）
+.claude/

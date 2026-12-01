@@ -1,0 +1,46 @@
+---
+// 存取紀錄：登入者每開一頁寫一列到 public.lm_access_log，供 /usage/ 彙總。
+// 移植自二部曲 AI_WMS_TMS 的 AccessLogger.astro；資料表與政策見 supabase/lm_usage_log.sql。
+//
+// ⚠ 本站是靜態站，**沒有伺服器可以記**，紀錄由這支前端程式寫，所以是「使用統計」
+//   而不是「稽核軌跡」：登入者可以偽造 path，也可以停用 JS 完全不留紀錄。
+//   /usage/ 頁尾有寫明，看數字的人才不會以為它是完整的。
+//
+// email 與 user_id **不從這裡送**——欄位預設值直接從 JWT 取。一旦送了就得靠政策擋
+// （lm_al_insert 兩個都檢查，送錯會整筆被拒 → 那一頁完全不留紀錄）。
+//
+// local 模式沒有 Supabase，整段不作動。
+---
+<script>
+  import { supabase, APP_MODE } from '../lib/supabase';
+  import { logPath, chapterOf } from '../lib/usageStats';
+
+  (async () => {
+    if (APP_MODE !== 'public' || !supabase) return;
+    try {
+      const { data } = await supabase.auth.getSession();
+      if (!data.session) return; // 沒登入不記（公開頁的訪客）
+
+      const path = logPath(location.pathname, import.meta.env.BASE_URL);
+      const chapter = chapterOf(path);
+
+      // 一頁一列，重新整理也算一次；同一頁 60 秒內重複載入只記一次（壓掉返回上一頁的虛胖）
+      const key = `lm-al:${path}`;
+      try {
+        const last = Number(sessionStorage.getItem(key) || 0);
+        if (Date.now() - last < 60000) return;
+        sessionStorage.setItem(key, String(Date.now()));
+      } catch {
+        // 隱私模式下 sessionStorage 會丟錯；壓不了重複就照記
+      }
+
+      // **記不到紀錄絕不可以影響閱讀**：失敗只 console.debug
+      const { error } = await supabase
+        .from('lm_access_log')
+        .insert({ path, chapter, user_agent: navigator.userAgent });
+      if (error) console.debug('lm_access_log 寫入失敗（不影響閱讀）:', error.message);
+    } catch (e) {
+      console.debug('lm_access_log 寫入失敗（不影響閱讀）:', e);
+    }
+  })();
+</script>

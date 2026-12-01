@@ -1,0 +1,269 @@
+---
+// 出題表單 ＋ 結果卡。實際出題由首部曲自己的 GAS Web App 執行（表單建在教材擁有者的 Drive）。
+// ★ 移植自二部曲 AI_WMS_TMS 的 QuizBuilder.astro；端點與權限見 ../tools/gas-quiz-lm/。
+// 端點未設定時（題庫校對中）只顯示說明，不顯示表單。
+import { QUIZ_CHAPTERS } from '../lib/quizBuilder';
+const endpoint = import.meta.env.PUBLIC_GAS_QUIZ_ENDPOINT || '';
+const chapters = QUIZ_CHAPTERS;
+---
+{!endpoint ? (
+  <div class="callout note">
+    <strong>出題工具將於題庫校對完成後開放。</strong>
+    <p>開放後可在這裡選章別與題數，一鍵產生自動評分的 Google 測驗表單。目前可先下載下方的題庫檔備課。</p>
+  </div>
+) : (
+  <div class="qb" data-endpoint={endpoint}>
+    <div class="qb-form card">
+      <div class="row">
+        <label>
+          <span>章別</span>
+          <select id="qb-chapter">
+            {chapters.map((n) => <option value={n}>第 {n} 章</option>)}
+          </select>
+          <em id="qb-cap">可用題數載入中…</em>
+          <em>第 12 章不列入考試，沒有題庫。</em>
+        </label>
+        <label>
+          <span>單選題數</span>
+          <input id="qb-nsingle" type="number" min="0" value="10" />
+        </label>
+        <label>
+          <span>單選每題分數</span>
+          <input id="qb-ptsingle" type="number" min="0" value="2" />
+        </label>
+        <label>
+          <span>複選題數</span>
+          <input id="qb-nmulti" type="number" min="0" value="3" />
+        </label>
+        <label>
+          <span>複選每題分數</span>
+          <input id="qb-ptmulti" type="number" min="0" value="4" />
+        </label>
+      </div>
+
+      <label class="wide">
+        <span>表單標題</span>
+        <input id="qb-title" type="text" placeholder="留白＝第 N 章 隨堂測驗（你的 email 日期時間）" />
+      </label>
+
+      <label class="wide">
+        <span>共用給師資（編輯權限）</span>
+        <input id="qb-editors" type="text" placeholder="a@x.edu.tw, b@y.edu.tw　可用逗號、分號或空白分隔" />
+      </label>
+
+      <label class="check"><input id="qb-shuffle" type="checkbox" /> 隨機打亂全部題序（不勾＝先單選後複選）</label>
+      <label class="check"><input id="qb-collect" type="checkbox" checked /> 需要登入 Google 帳號才能作答（自動記錄作答者 email）</label>
+      <p class="hint" id="qb-collect-hint"></p>
+
+      <div class="qb-actions">
+        <button class="btn primary" id="qb-send" type="button">產生 Google 表單</button>
+        <span class="qb-total" id="qb-total"></span>
+      </div>
+      <p class="qb-msg" id="qb-msg"></p>
+    </div>
+
+    <div class="qb-result" id="qb-result" hidden></div>
+  </div>
+)}
+
+<style>
+  .qb-form .row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .qb label { display: block; margin-bottom: 14px; }
+  .qb label > span { display: block; font-size: .86rem; font-weight: 800; color: var(--color-dx-dark); margin-bottom: 5px; }
+  .qb label > em { display: block; font-size: .8rem; color: var(--muted); font-style: normal; margin-top: 5px; }
+  .qb input[type=text], .qb input[type=number], .qb select {
+    width: 100%; padding: 9px 11px; font-size: 1rem; font-family: inherit;
+    border: 1px solid var(--line); border-radius: 8px; background: #fff;
+  }
+  .qb label.check { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+  .qb label.check input { width: auto; }
+  .qb .hint { margin: -8px 0 14px 26px; font-size: .86rem; color: var(--muted); }
+  .qb-actions { display: flex; align-items: center; gap: 16px; margin-top: 6px; }
+  .qb-total { font-weight: 800; color: var(--color-dx-dark); }
+  .qb-msg { margin: 12px 0 0; color: #c0392b; font-weight: 700; }
+  .qb-msg.ok { color: #1e7e34; }
+  .qb-msg:empty { margin: 0; }
+
+  .qb-result { margin-top: 24px; }
+  .qb-out { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+  .qb-out code { flex: 1; min-width: 240px; padding: 8px 10px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px; font-size: .86rem; word-break: break-all; }
+  .qb-sheet { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .9rem; }
+  .qb-sheet th, .qb-sheet td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; vertical-align: top; }
+  .qb-sheet th { background: var(--band-bg); }
+  details.qb-detail { margin-top: 18px; }
+  details.qb-detail > summary { cursor: pointer; font-weight: 800; color: var(--color-dx-dark); }
+
+  @media (max-width: 860px) {
+    .qb-form .row { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+
+<script>
+  import { supabase, APP_MODE } from '../lib/supabase';
+  import {
+    parseEmails, validateConfig, totalPoints, capsFor, detailToCsv, errorMessage,
+  } from '../lib/quizBuilder';
+
+  const root = document.querySelector('.qb');
+  if (root) {
+    const endpoint = root.getAttribute('data-endpoint');
+    const $ = (id) => document.getElementById(id);
+    const msg = $('qb-msg');
+    const result = $('qb-result');
+    const LS_KEY = 'lm-quiz-builder';
+
+    // 每次出題最煩的是重複輸入配分與共用名單，故只記這幾項；
+    // 章別與題數刻意不記，避免沿用上次設定誤送。
+    const remembered = ['qb-ptsingle', 'qb-ptmulti', 'qb-editors', 'qb-shuffle', 'qb-collect'];
+    try {
+      const saved = JSON.parse(localStorage.getItem(LS_KEY) || '{}');
+      remembered.forEach((id) => {
+        const el = $(id);
+        if (!el || saved[id] === undefined) return;
+        if (el.type === 'checkbox') el.checked = !!saved[id]; else el.value = saved[id];
+      });
+    } catch (err) { /* 壞掉的暫存不該擋住出題 */ }
+
+    function remember() {
+      const o = {};
+      remembered.forEach((id) => {
+        const el = $(id);
+        if (el) o[id] = el.type === 'checkbox' ? el.checked : el.value;
+      });
+      try { localStorage.setItem(LS_KEY, JSON.stringify(o)); } catch (err) { /* 無痕模式會丟例外 */ }
+    }
+
+    const readCfg = () => ({
+      chapter: Number($('qb-chapter').value),
+      nSingle: Number($('qb-nsingle').value),
+      ptSingle: Number($('qb-ptsingle').value),
+      nMulti: Number($('qb-nmulti').value),
+      ptMulti: Number($('qb-ptmulti').value),
+      title: $('qb-title').value,
+      editors: $('qb-editors').value,
+      shuffle: $('qb-shuffle').checked,
+      collectEmail: $('qb-collect').checked,
+    });
+
+    let stats = [];
+
+    function refresh() {
+      const cfg = readCfg();
+      const caps = capsFor(cfg.chapter, stats);
+      $('qb-nsingle').max = String(caps.single);
+      $('qb-nmulti').max = String(caps.multiple);
+      $('qb-cap').textContent = `本章可用：單選 ${caps.single} 題、複選 ${caps.multiple} 題`;
+      $('qb-total').textContent = `滿分 ${totalPoints(cfg, caps)} 分`;
+      $('qb-collect-hint').textContent = cfg.collectEmail
+        ? '作答者需登入任一 Google 帳號；系統會自動記錄其 email。'
+        : '免登入即可作答，但會自動在表單第一題加上必填的「姓名／學號」，否則成績對不上人。';
+      const v = validateConfig(cfg, stats);
+      msg.className = 'qb-msg';
+      msg.textContent = v.warnings.length ? '⚠ ' + v.warnings.join('；') : '';
+    }
+
+    ['qb-chapter','qb-nsingle','qb-ptsingle','qb-nmulti','qb-ptmulti','qb-shuffle','qb-collect','qb-editors']
+      .forEach((id) => $(id)?.addEventListener('input', () => { refresh(); remember(); }));
+    refresh();
+
+    // 各章可用題數；取不到就沿用保底值，不讓整頁卡住
+    fetch(`${endpoint}?action=stats`)
+      .then((r) => r.json())
+      .then((d) => { if (d && d.ok) { stats = d.stats; refresh(); } })
+      .catch(() => { /* 取不到就用內建的各章題數（BANK_CAPS），refresh() 已經顯示 */ });
+
+    function outRow(label, url) {
+      return `<div class="qb-out"><b>${label}</b><code>${url}</code>
+        <a class="btn" href="${url}" target="_blank" rel="noopener">開啟</a>
+        <button class="btn qb-copy" type="button" data-copy="${url}">複製</button></div>`;
+    }
+
+    function render(r, cfg) {
+      const rows = r.detail.map((d) =>
+        `<tr><td>${d.seq}</td><td>${d.no}</td><td>${d.type}</td><td>${d.points}</td>
+         <td><b>${d.answer}</b></td><td>${d.stem}</td><td>${d.explain || ''}</td></tr>`).join('');
+      result.innerHTML = `
+        <div class="card">
+          <p class="eyebrow">RESULT ・ <span class="zh">產生結果</span></p>
+          <h3 style="margin:.2em 0 .6em">${r.title}</h3>
+          <p>單選 ${r.counts.single} 題 × ${cfg.ptSingle} 分、複選 ${r.counts.multiple} 題 × ${cfg.ptMulti} 分，
+             <b>滿分 ${r.totalPoints} 分</b>　｜　${r.collectEmail ? '需登入作答' : '免登入作答（含姓名／學號題）'}</p>
+          ${r.warn.length ? `<p class="callout note">⚠ ${r.warn.join('；')}</p>` : ''}
+          ${outRow('作答連結', r.pubUrl)}
+          ${outRow('編輯連結', r.editUrl)}
+          <p>已共用（編輯權限）：${r.shared.length ? r.shared.join('、') : '（未指定）'}</p>
+          ${r.failed.length ? `<p class="callout note">共用失敗：${r.failed.map((f) => `${f.email}（${f.reason}）`).join('；')}</p>` : ''}
+          <details class="qb-detail">
+            <summary>本次答案卷（${r.detail.length} 題）</summary>
+            <p style="margin:10px 0" data-download-item><button class="btn" type="button" id="qb-csv">下載 CSV</button></p>
+            <div style="overflow-x:auto">
+              <table class="qb-sheet">
+                <thead><tr><th>序</th><th>原題號</th><th>題型</th><th>配分</th><th>正解</th><th>題幹</th><th>解析</th></tr></thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          </details>
+        </div>`;
+      result.hidden = false;
+
+      result.querySelectorAll('.qb-copy').forEach((b) => b.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(b.getAttribute('data-copy')); b.textContent = '已複製'; }
+        catch (err) { b.textContent = '複製失敗'; }
+        setTimeout(() => { b.textContent = '複製'; }, 1600);
+      }));
+
+      $('qb-csv')?.addEventListener('click', () => {
+        // 加 BOM，Excel 開啟才不會把中文變亂碼
+        const blob = new Blob(['﻿' + detailToCsv(r.detail)], { type: 'text/csv;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `第${cfg.chapter}章_答案卷.csv`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+      result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    $('qb-send')?.addEventListener('click', async () => {
+      const cfg = readCfg();
+      const v = validateConfig(cfg, stats);
+      msg.className = 'qb-msg';
+      if (!v.ok) { msg.textContent = Object.values(v.errors).join('；'); return; }
+
+      if (APP_MODE !== 'public' || !supabase) { msg.textContent = '本建置版本無登入功能，無法出題。'; return; }
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) { msg.textContent = '登入狀態已失效，請重新登入後再試。'; return; }
+
+      const btn = $('qb-send');
+      btn.setAttribute('disabled', 'true');
+      msg.textContent = '產生中…Google 建立表單與逐題設定約需 10–30 秒，請勿重複按。';
+
+      try {
+        // text/plain 是為了避開 CORS preflight——Apps Script 無法自訂回應標頭
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            token: session.access_token,
+            config: { ...cfg, editors: parseEmails(cfg.editors).join(',') },
+          }),
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          msg.textContent = data.errors
+            ? Object.values(data.errors).join('；')
+            : errorMessage(data.error, data.message);
+          return;
+        }
+        msg.className = 'qb-msg ok';
+        msg.textContent = '✅ 已產生，連結如下。';
+        render(data.result, cfg);
+        remember();
+      } catch (err) {
+        msg.textContent = '無法連線到出題端點：' + err.message + '　（可改用試算表選單出題）';
+      } finally {
+        btn.removeAttribute('disabled');
+      }
+    });
+  }
+</script>

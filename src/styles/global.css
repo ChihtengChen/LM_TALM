@@ -1,0 +1,572 @@
+@import "./tokens.css";
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-zh);
+  font-size: var(--fs-base);
+  line-height: var(--lh);
+  color: var(--ink);
+  background: var(--bg-soft);
+}
+a { color: var(--link); text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; height: auto; }
+
+.container { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+.section-pad { padding: 40px 0; }
+
+/* ---- 掛名帶（導覽列上方的細長列）：淡杏底，與白色導覽列一起構成明亮的頂部 ---- */
+.credit-bar { background: #FFF3EA; color: var(--ink-soft); font-size: .78rem; border-bottom: 1px solid var(--band-bd); }
+.credit-bar .inner {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 4px 30px; min-height: 32px; padding-top: 4px; padding-bottom: 4px;
+}
+.credit-bar .role { color: var(--color-dx); font-weight: 800; letter-spacing: .1em; margin-right: 9px; }
+
+/* ---- 導覽列：白底、五個入口，其中三個是下拉選單（SiteNav.astro）----
+   下拉用原生 <details>：沒有 JavaScript 也展得開；SiteNav 的小段 script 只負責
+   「點外面收起」與「同時只開一個」。 */
+.site-nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255, 255, 255, .96); backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line); box-shadow: 0 2px 10px rgba(38, 70, 83, .05);
+}
+.site-nav .inner { display: flex; align-items: stretch; gap: 18px; height: 64px; }
+.site-nav .brand {
+  display: flex; flex-direction: column; justify-content: center;
+  font-weight: 800; color: var(--ink); font-size: 1.1rem; line-height: 1.25; white-space: nowrap;
+}
+.site-nav .brand:hover { text-decoration: none; }
+.site-nav .brand-sub { font-size: .72rem; font-weight: 700; color: var(--color-dx); letter-spacing: .06em; }
+.site-nav .links { display: flex; align-items: stretch; gap: 2px; margin-left: auto; }
+
+/* 頂層項目（連結與下拉的 summary）共用一套外觀；當前頁用底部主色線標示 */
+.site-nav .links > a,
+.site-nav .menu > summary {
+  display: flex; align-items: center; gap: 4px; padding: 0 14px; white-space: nowrap;
+  color: var(--ink-soft); font-weight: 700; font-size: .98rem;
+  border-bottom: 3px solid transparent; cursor: pointer; list-style: none;
+}
+.site-nav .menu > summary::-webkit-details-marker { display: none; }
+.site-nav .menu > summary::after {
+  content: ""; width: 7px; height: 7px; margin-left: 4px; margin-top: -3px;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(45deg); transition: transform .15s; opacity: .7;
+}
+.site-nav .menu[open] > summary::after { transform: rotate(-135deg); margin-top: 3px; }
+.site-nav .links > a:hover,
+.site-nav .menu > summary:hover { color: var(--color-dx); background: var(--primary-light); text-decoration: none; }
+.site-nav .links > a.current,
+.site-nav .menu.current > summary { color: var(--color-dx); border-bottom-color: var(--primary); }
+
+.site-nav .menu { position: relative; display: flex; }
+.site-nav .menu-panel {
+  position: absolute; top: 100%; left: 0; min-width: 230px; z-index: 60;
+  padding: 8px; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--primary);
+  border-radius: 0 0 12px 12px; box-shadow: var(--shadow-lift);
+}
+.site-nav .menu-panel a {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
+  padding: 8px 12px; border-radius: 8px; color: var(--ink); font-weight: 600; font-size: .95rem; white-space: nowrap;
+}
+.site-nav .menu-panel a small { color: var(--muted); font-weight: 400; font-size: .8rem; }
+.site-nav .menu-panel a:hover { background: var(--primary-light); color: var(--color-dx); text-decoration: none; }
+.site-nav .menu-panel a.current { background: var(--primary-light); color: var(--color-dx); box-shadow: inset 3px 0 0 var(--primary); }
+.site-nav .menu-panel hr { border: 0; border-top: 1px dashed var(--line); margin: 6px 4px; }
+
+.site-nav .nav-toggle { display: none; }
+
+/* 登入 email 常常比整組頁籤還寬，截斷並以 title 顯示全文 */
+.site-nav .auth { display: flex; align-items: center; margin-left: 12px; font-size: .85rem; color: var(--muted); }
+.site-nav .auth .who { max-width: 15ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.site-nav .auth a { color: var(--link); font-weight: 700; }
+
+/* ---- 門面頁共用：eyebrow 小標、頁首、區塊節奏 ---- */
+.eyebrow {
+  margin: 0 0 10px; font-size: .78rem; font-weight: 800;
+  letter-spacing: .22em; color: var(--color-dx);
+}
+.eyebrow .zh { letter-spacing: .1em; color: var(--muted); }
+
+/* 頁首：淺杏 → 暖白 → 淺綠的明亮漸層，頂端一條三色帶。
+   各頁 scoped style 仍用 --on-deep／--panel-line 等「深底」變數畫頁首內的元件
+   （業界分享的四天軸線、勘誤的目錄卡），在這裡就地改成淺底的值，各頁不必改。 */
+.page-head {
+  --on-deep: var(--ink);
+  --on-deep-soft: var(--ink-soft);
+  --panel-line: var(--band-bd);
+  position: relative; color: var(--ink); padding: 56px 0 46px;
+  background:
+    radial-gradient(700px 320px at 92% 0%, rgba(233, 196, 106, .28), transparent 70%),
+    linear-gradient(120deg, #FFF1E8 0%, #FDFAF6 55%, #EAF6F2 100%);
+  border-bottom: 1px solid var(--line);
+}
+.page-head::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 6px; background: var(--tricolor);
+}
+.page-head h1 { margin: 0 0 10px; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.3; color: var(--ink); }
+.page-head .lead { margin: 0; max-width: var(--measure); color: var(--ink-soft); }
+.page-head .accent { color: var(--color-dx); }
+.chapter-head { padding: 40px 0 32px; }
+
+/* 區塊節奏：深 → 淺 → 白 交替，取代整頁同一片灰 */
+.band { padding: 72px 0; }
+.band.alt { background: var(--bg); border-block: 1px solid var(--line); }
+
+/* ---- 卡片 / badge ---- */
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px;
+}
+/* 整塊卡片當連結時，全域的 a:hover 底線會把卡片內每行文字都畫線，改用邊框與位移表示可點 */
+a.card { color: inherit; transition: border-color .15s, box-shadow .15s, transform .15s; }
+a.card:hover { text-decoration: none; border-color: var(--primary); box-shadow: var(--shadow-lift); transform: translateY(-2px); }
+.grid { display: grid; gap: 18px; }
+.grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.badge {
+  display: inline-block; font-size: .78rem; font-weight: 700;
+  padding: 2px 10px; border-radius: 999px; color: #fff;
+}
+.badge.dx { background: var(--color-dx); }
+.badge.sx { background: var(--color-sx); }
+.badge.cert { background: #c0392b; }
+.badge.ghost { background: #F3ECE4; color: var(--ink-soft); }
+
+/* ---- 章頁版型 ----
+   兩欄之間靠三層區隔：目錄欄自成色塊、內文欄有垂直分隔線、兩者間留白。
+   gap 設 0，改由目錄欄的 margin-right 與內文欄的 padding-left 撐開，
+   分隔線才會落在兩段留白的正中間。 */
+.chapter { display: grid; grid-template-columns: 250px 1fr; gap: 0; align-items: start; }
+
+.section-nav {
+  position: sticky; top: 84px; margin-right: 28px; font-size: .95rem;
+  background: var(--panel-bg); color: var(--panel-ink-soft);
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 0 0 10px;
+  box-shadow: var(--shadow); overflow: hidden auto;
+  max-height: calc(100vh - 104px);
+}
+/* 主色實底標題列接白底面板，比照規範的 .section-title ＋ .panel */
+.section-nav::before {
+  content: "本章目錄"; display: block; position: sticky; top: 0;
+  margin: 0 0 8px; padding: 10px 16px;
+  background: var(--primary); color: #fff;
+  font-size: .9rem; font-weight: 800; letter-spacing: .08em;
+}
+.section-nav ol { list-style: none; padding-left: 0; margin: 0; }
+.section-nav a { display: block; padding: 6px 14px; border-left: 3px solid transparent; color: var(--panel-ink-soft); }
+.section-nav a:hover { border-left-color: var(--primary); background: var(--primary-light); color: var(--color-dx); text-decoration: none; }
+
+/* min-width:0 讓寬表格在 grid 欄內自己捲動，而不是把整欄撐爆 */
+.chapter-body { border-left: 1px solid var(--line); padding-left: 28px; min-width: 0; }
+
+/* 七區塊：區塊之間一條水平分隔線，標題自成同色系色塊 */
+.block { margin: 0; padding: 26px 0 30px; scroll-margin-top: 84px; border-top: 1px solid var(--line); }
+.block:first-child { padding-top: 0; border-top: 0; }
+.block > h2 {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 1.5rem; margin: 0 0 18px;
+  background: var(--band-bg); border: 1px solid var(--band-bd);
+  border-radius: 10px; padding: 10px 14px;
+}
+.block > h2::before {
+  content: attr(data-label); flex: none;
+  background: var(--primary); color: #fff;
+  font-size: .72rem; font-weight: 800; letter-spacing: .06em;
+  padding: 4px 9px; border-radius: 5px;
+}
+/* 小節之間補一條虛線，與區塊間的實線分出層級 */
+.sec { margin: 0; }
+.sec + .sec { margin-top: 24px; padding-top: 22px; border-top: 1px dashed var(--line); }
+.sec > h3 { font-size: 1.22rem; color: var(--color-dx-dark); }
+.sec > p, #scenario p, #wrapup > p { max-width: var(--measure); }
+/* 條列段落：懸掛縮排，讓換行後的文字對齊首行而非貼左緣 */
+.sec > p.bullet { padding-left: 1.25em; text-indent: -1.25em; margin: 10px 0; }
+.sec > p.bullet::before { content: "•"; color: var(--color-dx); font-weight: 700; margin-right: .45em; }
+/* 條列導引詞（「定義（CSCMP）」這類冒號前的關鍵詞） */
+.sec > p.bullet .lead { font-weight: 800; color: var(--color-dx-dark); }
+
+/* ---- callout ---- */
+.callout { border-radius: 12px; padding: 14px 18px; margin: 16px 0; border: 1px solid; }
+.callout.summary { background: var(--box-summary-bg); border-color: var(--box-summary-bd); }
+.callout.prompt { background: var(--box-prompt-bg); border-color: var(--box-prompt-bd); }
+.callout.note { background: var(--card); border-color: var(--line); border-left: 4px solid var(--muted); }
+.callout.note .note-head {
+  font-size: .78rem; font-weight: 800; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 4px;
+}
+.callout.note.role-Allen { border-left-color: var(--allen); }
+.callout.note.role-Ware  { border-left-color: var(--ware); }
+.callout.note.role-Route { border-left-color: var(--route); }
+.callout.note.role-Allen .note-head { color: var(--allen); }
+.callout.note.role-Ware  .note-head { color: var(--ware); }
+.callout.note.role-Route .note-head { color: var(--route); }
+/* .who.* 供首頁三角色輪播使用（CharacterCarousel.astro），勿刪 */
+.who.Allen { color: var(--allen); }
+.who.Ware { color: var(--ware); }
+.who.Route { color: var(--route); }
+
+/* 章前對話氣泡。配色沿用角色變數，與現場筆記、首頁角色輪播同一套。 */
+.scenario-setting { color: var(--muted); }
+
+.turn { display: grid; grid-template-columns: 5.5rem 1fr; gap: 10px; margin: 10px 0; }
+.turn-who { font-weight: 800; font-size: .9rem; text-align: right; padding-top: 8px; }
+.turn-bubble {
+  background: var(--card); border: 1px solid var(--line);
+  border-left: 3px solid var(--muted);
+  border-radius: 10px; padding: 8px 12px;
+}
+.turn.role-Allen .turn-who { color: var(--allen); }
+.turn.role-Ware  .turn-who { color: var(--ware); }
+.turn.role-Route .turn-who { color: var(--route); }
+.turn.role-Allen .turn-bubble { border-left-color: var(--allen); }
+.turn.role-Ware  .turn-bubble { border-left-color: var(--ware); }
+.turn.role-Route .turn-bubble { border-left-color: var(--route); }
+/* role-Both（兩人同聲）沿用預設的中性色，不需額外規則 */
+
+/* 旁白（舞台指示）：置中灰階斜體，刻意不畫氣泡也不佔角色欄——
+   它是場景敘述，不該看起來像某個人講的話 */
+.turn-narration {
+  color: var(--muted); font-style: italic; text-align: center;
+  margin: 14px auto; max-width: 32em;
+}
+
+/* 窄螢幕改為上下排列，5.5rem 的角色欄會把氣泡擠到不能讀 */
+@media (max-width: 560px) {
+  .turn { grid-template-columns: 1fr; gap: 4px; }
+  .turn-who { text-align: left; padding-top: 0; }
+}
+
+/* 章前語音播放器 */
+.podcast { margin: 14px 0; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.podcast-label { font-size: .85rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+.podcast audio { width: 100%; }
+.podcast-roles { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.podcast-roles .chip { font-size: .75rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.podcast-roles .chip.role-Allen { color: var(--allen); }
+.podcast-roles .chip.role-Ware  { color: var(--ware); }
+.podcast-roles .chip.role-Route { color: var(--route); }
+
+/* ---- 圖 / 表 ---- */
+figure.fig {
+  margin: 20px 0; background: var(--card);
+  border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+}
+figure.fig img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+/* 整張圖是連結：滑鼠變放大鏡，點下去另開新頁看原圖 */
+figure.fig > a { display: block; cursor: zoom-in; }
+figure.fig > a:hover img { opacity: .9; }
+figure.fig figcaption {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  border-top: 1px solid var(--line); background: var(--bg-soft);
+  padding: 8px 14px; font-size: .88rem; color: var(--muted); text-align: left;
+}
+figure.fig figcaption b { flex: none; color: var(--color-dx); font-weight: 800; margin-right: 6px; }
+.fig-hint {
+  flex: none; margin-left: auto; padding-left: 12px;
+  color: var(--color-dx); font-size: .82rem; white-space: nowrap;
+}
+.fig-hint::before { content: "⤢ "; }
+
+.tbl-wrap {
+  margin: 18px 0; background: var(--card);
+  border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+}
+.tbl-title {
+  border-bottom: 1px solid var(--line); background: var(--bg-soft);
+  padding: 8px 14px; font-size: .88rem; font-weight: 700; color: var(--muted);
+}
+.tbl-body { overflow-x: auto; }
+table.data { border-collapse: collapse; width: 100%; }
+table.data th, table.data td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; }
+table.data th { background: var(--ink); color: #fff; }
+table.data tbody tr:nth-child(even) td { background: var(--bg-soft); }
+/* 表格最外圈的框由卡片邊框負責，避免雙線 */
+.tbl-body table.data tr > *:first-child { border-left: 0; }
+.tbl-body table.data tr > *:last-child { border-right: 0; }
+.tbl-body table.data tr:first-child > * { border-top: 0; }
+.tbl-body table.data tr:last-child > * { border-bottom: 0; }
+
+/* ---- 詞彙三欄 ---- */
+table.glossary { border-collapse: collapse; width: 100%; }
+table.glossary th, table.glossary td { border: 1px solid var(--line); padding: 8px 12px; vertical-align: top; }
+table.glossary th { background: var(--ink); color: #fff; }
+table.glossary tbody tr:nth-child(even) td { background: var(--bg-soft); }
+table.glossary td.zh { font-weight: 700; white-space: nowrap; }
+table.glossary td.en { color: var(--color-dx-dark); }
+
+/* ---- 核心議題 ---- */
+ol.core-issues { padding-left: 0; list-style: none; counter-reset: ci; }
+ol.core-issues li { counter-increment: ci; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px 12px 46px; margin: 10px 0; position: relative; }
+ol.core-issues li::before { content: counter(ci); position: absolute; left: 12px; top: 12px; width: 24px; height: 24px; background: var(--primary); color: #fff; border-radius: 50%; text-align: center; font-weight: 700; font-size: .9rem; line-height: 24px; }
+
+/* ---- 反思題與 AIBILA Prompt Box ---- */
+.reflect-intro { color: var(--muted); max-width: var(--measure); }
+ol.reflect-list { padding-left: 0; list-style: none; counter-reset: rf; }
+ol.reflect-list > li {
+  counter-increment: rf; position: relative;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px 16px 12px 46px; margin: 12px 0;
+}
+ol.reflect-list > li::before {
+  content: counter(rf); position: absolute; left: 12px; top: 14px;
+  width: 24px; height: 24px; background: var(--color-sx); color: #fff;
+  border-radius: 50%; text-align: center; font-weight: 700; font-size: .9rem; line-height: 24px;
+}
+ol.reflect-list > li > p { margin: 0 0 10px; max-width: var(--measure); }
+
+/* Prompt Box：DX 藍系卡片，與綠色的反思題編號分出「想」與「做」兩種動作 */
+.promptbox {
+  margin: 22px 0 0; background: var(--box-prompt-bg);
+  border: 1px solid var(--box-prompt-bd); border-radius: 12px; padding: 16px 18px;
+}
+.promptbox-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+.promptbox-tag {
+  flex: none; background: var(--accent-ink); color: #fff;
+  font-size: .72rem; font-weight: 800; letter-spacing: .06em;
+  padding: 3px 9px; border-radius: 5px;
+}
+.promptbox-head b { font-size: 1.05rem; color: var(--color-dx-dark); }
+.promptbox-context { margin: 0 0 12px; font-size: .95rem; max-width: var(--measure); }
+.promptbox-context b { color: var(--color-dx-dark); }
+/* 書中原文條目：白底無框，與下方藍框的提示詞分出「書上寫的」與「組裝的」 */
+.promptbox-source { margin: 0 0 14px; }
+.promptbox-source-label {
+  margin: 12px 0 2px; font-size: .9rem; font-weight: 800; color: var(--color-dx-dark);
+}
+.promptbox-source-label:first-child { margin-top: 0; }
+/* 原文的條列與換行照抄，不重新排版 */
+.promptbox-source-text {
+  margin: 0; font-size: .93rem; white-space: pre-wrap; max-width: var(--measure);
+}
+.promptbox-note { margin: 0 0 6px; font-size: .84rem; color: var(--muted); }
+
+/* 提示詞逐字照抄才有用，所以保留換行與空白，並自己捲動而非撐爆版面 */
+.promptbox-body {
+  margin: 0; padding: 14px 16px; background: #fff;
+  border: 1px solid var(--box-prompt-bd); border-radius: 10px;
+  font-family: inherit; font-size: .95rem; line-height: 1.75;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+  max-height: 26em; overflow: auto;
+}
+.promptbox-tip {
+  margin: 12px 0 0; font-size: .9rem; color: var(--ink-soft);
+  padding-left: 1em; border-left: 3px solid var(--box-prompt-bd);
+}
+.promptbox-tip b { color: var(--color-dx-dark); }
+
+/* 「拿去問 AI」列 */
+.ai-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.promptbox > .ai-ask { margin-top: 14px; }
+.ai-ask-label { font-size: .82rem; font-weight: 700; color: var(--muted); margin-right: 2px; }
+.ai-ask-label::after { content: "："; }
+.ai-btn {
+  font: inherit; font-size: .84rem; font-weight: 700; line-height: 1;
+  padding: 7px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--color-dx); color: var(--color-dx); background: #fff;
+}
+.ai-btn:hover { background: var(--color-dx); color: #fff; }
+.ai-btn.ai-copy { border-color: var(--line); color: var(--muted); }
+.ai-btn.ai-copy:hover { background: var(--muted); color: #fff; border-color: var(--muted); }
+.ai-ask-status { font-size: .8rem; color: var(--color-sx-dark); }
+
+/* ---- 按鈕 ---- */
+.btn { display: inline-block; border: 1px solid var(--ink); color: var(--ink); background: #fff; padding: 8px 16px; border-radius: 9px; font: inherit; font-weight: 700; cursor: pointer; }
+.btn:hover { text-decoration: none; border-color: var(--color-dx); color: var(--color-dx); }
+.btn.primary { background: var(--color-dx); border-color: var(--color-dx); color: #fff; }
+.btn.primary:hover { background: var(--color-dx-dark); border-color: var(--color-dx-dark); color: #fff; }
+.btn:disabled { opacity: .4; cursor: default; }
+
+/* ---- 簡報 iframe ---- */
+.slide-embed { position: relative; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #000; }
+/* iframe 用 deck 原生尺寸再等比縮放；必須絕對定位，否則 1920px 的寬度會撐大
+   父層 grid 欄的 min-content，導致整頁橫向溢出（overflow:hidden 只裁繪製）。 */
+.slide-embed iframe {
+  position: absolute; top: 0; left: 0;
+  width: var(--deck-w, 1920px); height: var(--deck-h, 1080px); border: 0;
+  transform-origin: 0 0; transform: scale(var(--slide-scale, 1));
+}
+.slide-actions { display: flex; gap: 10px; margin-top: 10px; }
+
+/* ---- 習題 ---- */
+.quiz-toggle { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; }
+.qitem { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 12px 0; background: #fff; }
+.qitem .opts { list-style: upper-alpha; padding-left: 24px; }
+.qitem .ans { margin-top: 10px; padding: 10px 12px; background: var(--box-summary-bg); border: 1px solid var(--box-summary-bd); border-radius: 8px; }
+body:not(.teacher) .qitem .ans { display: none; }
+
+/* ---- hero ----
+   明亮版：暖白底上疊三團柔光（杏、黃、綠），頂端三色帶；字用炭藍，關鍵詞用焦赭。 */
+.hero {
+  position: relative; display: flex; align-items: center; min-height: 560px; padding: 72px 0;
+  color: var(--ink);
+  background:
+    radial-gradient(900px 560px at 88% 8%, rgba(233, 196, 106, .42), transparent 62%),
+    radial-gradient(760px 520px at 100% 100%, rgba(42, 157, 143, .16), transparent 65%),
+    radial-gradient(900px 600px at 0% 0%, rgba(231, 111, 81, .16), transparent 60%),
+    #FFFAF4;
+}
+.hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; background: var(--tricolor); }
+.hero .chip {
+  display: inline-block; margin-bottom: 24px; padding: 7px 18px;
+  background: #fff; border: 1px solid var(--band-bd); border-radius: 999px;
+  color: var(--color-dx); font-size: .82rem; font-weight: 800; letter-spacing: .14em;
+}
+.hero h1 {
+  margin: 0 0 18px; font-size: clamp(2.5rem, 6vw, 4.2rem);
+  line-height: 1.22; letter-spacing: .01em; color: var(--ink);
+}
+.hero h1 .accent { color: var(--primary); }
+.hero .lead { max-width: 34em; margin: 0 0 26px; font-size: 1.12rem; color: var(--ink-soft); }
+.hero .lead b { color: var(--color-dx); font-weight: 800; }
+.hero .dual { display: inline-flex; gap: 10px; flex-wrap: wrap; }
+.hero .dual .pill { background: #fff; border: 1px solid var(--line); padding: 7px 16px; border-radius: 999px; font-weight: 800; box-shadow: var(--shadow); }
+.hero .dual .pill:first-child { color: var(--color-dx); border-color: var(--band-bd); }
+.hero .dual .pill:last-child { color: var(--color-sx-dark); border-color: var(--box-summary-bd); }
+
+/* 數字列：字級拉大並用金色底線收尾，讓它自成一個視覺錨點 */
+.statbar { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; text-align: center; }
+.statbar .card { padding: 26px 16px; }
+.statbar .n { font-size: 2.9rem; font-weight: 800; line-height: 1.1; color: var(--color-dx); }
+.statbar .l { margin-top: 8px; color: var(--muted); font-weight: 700; letter-spacing: .1em; font-size: .88rem; }
+.statbar .card::after { content: ""; display: block; width: 34px; height: 3px; background: var(--accent); margin: 14px auto 0; }
+
+/* ---- 輪播 ---- */
+.carousel { position: relative; }
+.carousel .quote { display: none; }
+.carousel .quote.active { display: block; }
+.carousel .nav { display: flex; gap: 10px; justify-content: center; margin-top: 12px; }
+
+.footer { position: relative; background: var(--ink-deep); color: var(--on-deep-soft); padding: 34px 0; margin-top: 0; font-size: .92rem; }
+.footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--tricolor); }
+
+/* ---- RWD ----
+   導覽列只剩五個入口，桌機一行排得下；1080px 以下改成漢堡選單，
+   下拉群組在選單內直接攤開成小標＋清單，不必再點第二層。 */
+@media (max-width: 1080px) {
+  .site-nav .inner { height: 58px; position: relative; }
+  .site-nav .nav-toggle {
+    display: flex; align-items: center; gap: 8px; margin-left: auto; align-self: center;
+    font: inherit; font-weight: 700; font-size: .92rem; color: var(--ink);
+    background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 6px 12px; cursor: pointer;
+  }
+  .site-nav .nav-toggle .bars { width: 16px; height: 2px; background: currentColor; box-shadow: 0 -5px 0 currentColor, 0 5px 0 currentColor; }
+  .site-nav .links {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; margin: 0;
+    flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 16px;
+    background: #fff; border-bottom: 1px solid var(--line); box-shadow: var(--shadow-lift);
+    max-height: calc(100vh - 100px); overflow-y: auto;
+  }
+  .site-nav.open .links { display: flex; }
+  .site-nav .links > a { padding: 10px 4px; border-bottom: 1px solid var(--line); }
+  .site-nav .links > a.current { border-bottom-color: var(--line); box-shadow: inset 3px 0 0 var(--primary); padding-left: 12px; }
+  .site-nav .menu { display: block; }
+  .site-nav .menu > summary {
+    pointer-events: none; padding: 12px 4px 2px; border-bottom: 0;
+    color: var(--color-dx); font-size: .8rem; letter-spacing: .12em;
+  }
+  .site-nav .menu > summary::after { display: none; }
+  /* 小螢幕上群組一律攤開（不論 details 是否 open） */
+  .site-nav .menu > .menu-panel {
+    display: block; position: static; min-width: 0; padding: 0 0 8px;
+    border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none;
+  }
+  .site-nav .auth { margin-left: 8px; }
+}
+/* 手機上只留「登出」，email 太長會把漢堡按鈕擠出畫面 */
+@media (max-width: 560px) {
+  .site-nav .auth .who { display: none; }
+  .site-nav .brand-sub { display: none; }
+}
+
+@media (max-width: 860px) {
+  .chapter { grid-template-columns: 1fr; }
+  /* 單欄時目錄欄改成一塊摺在最上方的色塊，垂直分隔線失去意義故移除 */
+  .section-nav { position: static; margin: 0 0 24px; max-height: none; }
+  .chapter-body { border-left: 0; padding-left: 0; }
+  .grid.cols-3, .grid.cols-2 { grid-template-columns: 1fr; }
+  /* 四個數字排成一欄太長，改兩欄兩列 */
+  .statbar { grid-template-columns: repeat(2, 1fr); }
+
+  .hero { min-height: 380px; padding: 48px 0; }
+  .band { padding: 48px 0; }
+  .page-head { padding: 40px 0 34px; }
+}
+
+/* ---- 授權期間橫幅（AuthGuard 在期間外時插入）----
+   放在 main 之前、導覽列之後。用琥珀色而非紅色：這不是錯誤，
+   而是「有一件事要處理」——期間外的人仍讀得到教材（SPEC §9.2 半門禁）。 */
+.access-banner {
+  background: #FFF6E0;
+  border-block: 1px solid var(--accent);
+  color: #6b4a12;
+  padding: 12px 20px;
+  text-align: center;
+  font-weight: 700;
+  font-size: .94rem;
+  line-height: 1.6;
+}
+
+/* ---- 使用狀況查詢（/tools/usage/，僅管理老師）---- */
+.btn.ghost { border-color: var(--line); color: var(--muted); }
+.btn.ghost[aria-pressed="true"] { border-color: var(--primary); color: var(--color-dx); background: var(--primary-light); }
+
+.usage-status { color: var(--muted); }
+.usage-status.usage-error { color: #a32b1c; font-weight: 700; }
+
+.usage-sec { margin-top: 40px; }
+.usage-sec > h3 { font-size: 1.15rem; color: var(--color-dx-dark); margin-bottom: 6px; }
+.usage-hint { color: var(--muted); font-size: .88rem; margin: 0 0 12px; }
+
+.usage-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.usage-tile {
+  border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+  padding: 14px 16px; display: flex; flex-direction: column; gap: 2px;
+}
+.usage-tile-label { color: var(--muted); font-size: .82rem; font-weight: 700; letter-spacing: .04em; }
+.usage-tile-value { font-size: 1.9rem; line-height: 1.15; color: var(--color-dx-dark); }
+.usage-tile-sub { color: var(--muted); font-size: .76rem; }
+
+.usage-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+.usage-sort { display: flex; gap: 6px; }
+.usage-bar > #u-csv { margin-left: auto; }
+
+/* 表格橫向捲動，不要壓縮欄寬把中文擠成一字一行 */
+.usage-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+.usage-table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+.usage-table th, .usage-table td { padding: 8px 10px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--line); }
+.usage-table thead th {
+  position: sticky; top: 0; z-index: 1;
+  background: var(--band-bg); color: var(--color-dx-dark); font-size: .8rem; letter-spacing: .04em;
+}
+.usage-table tbody tr:last-child td { border-bottom: 0; }
+
+/* 狀態用左邊色條而非整列底色：整列上色會讓文字對比不足，而且列印出來一片灰。 */
+.usage-row td:first-child { border-left: 4px solid transparent; font-weight: 700; }
+.usage-row.is-never td:first-child { border-left-color: #c0392b; color: #a32b1c; }
+.usage-row.is-stale td:first-child { border-left-color: var(--accent); color: #8a5a10; }
+.usage-row.is-ok    td:first-child { border-left-color: var(--color-sx); color: var(--color-sx-dark); }
+.usage-row.is-outside td:last-child { color: #a32b1c; font-weight: 700; }
+
+.usage-matrix td, .usage-matrix th { text-align: center; padding: 6px 8px; }
+.usage-matrix td:first-child, .usage-matrix th:first-child { text-align: left; }
+.usage-matrix .has-open { background: var(--box-summary-bg); color: var(--color-sx-dark); font-weight: 700; }
+.usage-matrix .no-open { color: var(--line); }
+.usage-matrix .usage-total { font-weight: 800; color: var(--color-dx-dark); }
+
+/* 長條圖：純 CSS，不引入圖表函式庫（資料量是「有人上線的天數」，幾十根就夠看） */
+.usage-bars { display: flex; gap: 6px; align-items: flex-end; overflow-x: auto; padding: 8px 2px; }
+.usage-bar-item { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 34px; }
+.usage-bar-col { height: 120px; width: 22px; display: flex; align-items: flex-end; }
+.usage-bar-fill { width: 100%; background: var(--color-dx); border-radius: 4px 4px 0 0; }
+.usage-bar-value { font-size: .76rem; color: var(--color-dx-dark); font-weight: 700; }
+.usage-bar-day { font-size: .7rem; color: var(--muted); white-space: nowrap; }
+
+.usage-foot { margin-top: 32px; font-size: .88rem; }
+
+@media (max-width: 860px) {
+  .usage-tile-value { font-size: 1.5rem; }
+}

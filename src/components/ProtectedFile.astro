@@ -1,0 +1,53 @@
+---
+// 受保護檔案的下載按鈕（PPTX、題庫、勘誤表）。
+// 檔案只在 Supabase 私有 bucket；按下才以登入者身分下載（見 src/lib/protected.ts）。
+import type { ProtectedItem } from '../lib/book';
+interface Props { item: ProtectedItem; note?: string }
+const { item, note } = Astro.props;
+const ext = item.filename.split('.').pop()?.toUpperCase();
+---
+<div class="lm-file">
+  <div class="lm-file-meta">
+    <strong>{item.label}</strong>
+    <span>{ext}{note ? `　${note}` : ''}</span>
+  </div>
+  <button type="button" class="btn" data-protected-key={item.key} data-filename={item.filename}>下載</button>
+  <p class="lm-file-msg" aria-live="polite"></p>
+</div>
+
+<script>
+  import { downloadProtected, fmtSize } from '../lib/protected';
+
+  // 授權不含下載（teachers.csv can_download=0）：AuthGuard 會在 <html> 標 data-download="off"。
+  // 按鈕保留可按（鍵盤使用者才讀得到說明），改成灰色並在按下時說明，而不是丟出「無法取得檔案」。
+  const OFF_MSG = '本帳號的授權為線上瀏覽，未包含檔案下載。如需下載，歡迎洽詢 AIBILA 研究室。';
+  const downloadOff = () => document.documentElement.dataset.download === 'off';
+  const markOff = () =>
+    document.querySelectorAll<HTMLButtonElement>('[data-protected-key]').forEach((b) => {
+      b.setAttribute('aria-disabled', 'true');
+      b.title = '授權未包含檔案下載';
+    });
+  if (downloadOff()) markOff();
+  document.addEventListener('lm:download-off', markOff);
+
+  // 同頁多顆按鈕共用一個委派處理器（Astro 會把同一支 script 去重）
+  document.addEventListener('click', async (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-protected-key]');
+    if (!btn) return;
+    const msg = btn.parentElement?.querySelector('.lm-file-msg');
+    if (downloadOff()) {
+      if (msg) msg.textContent = OFF_MSG;
+      return;
+    }
+    btn.disabled = true;
+    if (msg) msg.textContent = '下載中…';
+    try {
+      const size = await downloadProtected(btn.dataset.protectedKey!, btn.dataset.filename!);
+      if (msg) msg.textContent = `已下載（${fmtSize(size)}）`;
+    } catch (err) {
+      if (msg) msg.textContent = (err as Error).message;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>

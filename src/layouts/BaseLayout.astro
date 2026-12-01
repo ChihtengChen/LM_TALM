@@ -1,0 +1,31 @@
+---
+import '../styles/global.css';
+import '../styles/lm.css';
+import CreditBar from '../components/CreditBar.astro';
+import SiteNav from '../components/SiteNav.astro';
+import Footer from '../components/Footer.astro';
+import AuthGuard from '../components/AuthGuard.astro';
+import AccessLogger from '../components/AccessLogger.astro';
+const { title = '物流運籌管理 第三版｜授權使用網頁', description = '', noindex = false } = Astro.props;
+---
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#A63D40" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要內容</a>
+    <AuthGuard />
+    <AccessLogger />
+    <CreditBar />
+    <SiteNav />
+    <main id="main"><slot /></main>
+    <Footer />
+  </body>
+</html>

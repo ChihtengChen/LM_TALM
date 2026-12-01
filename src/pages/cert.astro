@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { chapterHref } from '../lib/paths';
+import { CHAPTERS, EXAM_CLASS } from '../lib/book';
+---
+<BaseLayout title="TALM 證照｜物流運籌管理 第三版">
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">CERTIFICATION · <span class="zh">職能與證照</span></p>
+      <h1>TALM 證照</h1>
+      <p class="lead">本書為中華民國物流協會「物流運籌人才－物流管理」證照適用教材；該證照已通過教育部技專校院師生取得民間職業能力鑑定證書採認計畫（證照代碼 5592）。</p>
+    </div>
+  </section>
+
+  <section class="band container">
+    <h2>考試範圍</h2>
+    <div class="grid cols-3">
+      <div class="card"><p class="eyebrow"><span class="lm-exam must">必考</span></p><h3>第 1～8 章</h3><p>物流基礎、物流運作、物流資訊與設備三篇。</p></div>
+      <div class="card"><p class="eyebrow"><span class="lm-exam opt">選考</span></p><h3>第 9～11 章擇一</h3><p>物流綜合管理、物流中心規劃與設計、全球運籌。</p></div>
+      <div class="card"><p class="eyebrow"><span class="lm-exam ext">延伸</span></p><h3>第 12～13 章</h3><p>職能與職涯發展、雙軸轉型；不列入考試。</p></div>
+    </div>
+    <p style="margin-top:14px">通過標準 70 分。考試日期、報名方式與費用，以中華民國物流協會公告為準；報名時可輸入教材內頁的優惠序號折抵 NT$200。</p>
+    <details style="margin-top:10px">
+      <summary>各章對照</summary>
+      <ul>
+        {CHAPTERS.map((c) => <li><a href={chapterHref(c.code)}>{c.code} {c.title}</a>　<span class={`lm-exam ${EXAM_CLASS[c.exam]}`}>{c.exam}</span></li>)}
+      </ul>
+    </details>
+  </section>
+
+</BaseLayout>

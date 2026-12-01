@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1280 620" font-family='"Noto Sans CJK TC","Noto Sans TC","微軟正黑體","Microsoft JhengHei",sans-serif'>
+<defs><marker id="ar04" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#587D80"/></marker><marker id="arP04" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#E76F51"/></marker><marker id="arS04" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#2A9D8F"/></marker></defs>
+<rect x="0" y="0" width="1280" height="620" fill="#FFFFFF"/>
+<rect x="40" y="32" width="6" height="28" fill="#E76F51" rx="3"/>
+<text x="56" y="46" font-size="26" fill="#264653" text-anchor="start" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">物流中心規劃程序圖：四大主軸（圖 10-2 重繪）</text>
+<rect x="40" y="96" width="130" height="68" rx="10" ry="10" fill="#FDFAF6" fill-opacity="1.0" stroke="#E76F51" stroke-width="2"/>
+<rect x="40" y="96" width="6" height="68" rx="3" fill="#E76F51"/><text x="107" y="120" font-size="11" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">① Business 與作業邏輯</text>
+<text x="107" y="142" font-size="10" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">作業邏輯 · 流程 · 制度</text>
+<rect x="210" y="92" width="152" height="76" rx="9" ry="9" fill="#FFFFFF" fill-opacity="1.0" stroke="#E76F51" stroke-width="2"/>
+<rect x="210" y="92" width="152" height="7" rx="3" fill="#E76F51"/><text x="286.0" y="134.0" font-size="17" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">初步了解規劃</text>
+<line x1="364" y1="130.0" x2="380" y2="130.0" stroke="#E76F51" stroke-width="2.5" marker-end="url(#arP04)"/>
+<rect x="384" y="92" width="152" height="76" rx="9" ry="9" fill="#FFFFFF" fill-opacity="1.0" stroke="#E76F51" stroke-width="2"/>
+<rect x="384" y="92" width="152" height="7" rx="3" fill="#E76F51"/><text x="460.0" y="134.0" font-size="17" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">物流策略規劃</text>
+<line x1="538" y1="130.0" x2="554" y2="130.0" stroke="#E76F51" stroke-width="2.5" marker-end="url(#arP04)"/>
+<rect x="558" y="92" width="152" height="76" rx="9" ry="9" fill="#FFFFFF" fill-opacity="1.0" stroke="#E76F51" stroke-width="2"/>
+<rect x="558" y="92" width="152" height="7" rx="3" fill="#E76F51"/><text x="634.0" y="134.0" font-size="17" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">現況分析</text>
+<line x1="712" y1="130.0" x2="728" y2="130.0" stroke="#E76F51" stroke-width="2.5" marker-end="url(#arP04)"/>
+<rect x="732" y="92" width="152" height="76" rx="9" ry="9" fill="#FFFFFF" fill-opacity="1.0" stroke="#E76F51" stroke-width="2"/>
+<rect x="732" y="92" width="152" height="7" rx="3" fill="#E76F51"/><text x="808.0" y="134.0" font-size="17" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">運作規劃</text>
+<line x1="886" y1="130.0" x2="902" y2="130.0" stroke="#E76F51" stroke-width="2.5" marker-end="url(#arP04)"/>
+<rect x="906" y="92" width="152" height="76" rx="9" ry="9" fill="#FFFFFF" fill-opacity="1.0" stroke="#E76F51" stroke-width="2"/>
+<rect x="906" y="92" width="152" height="7" rx="3" fill="#E76F51"/><text x="982.0" y="134.0" font-size="17" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">可行性分析</text>
+<line x1="1060" y1="130.0" x2="1076" y2="130.0" stroke="#E76F51" stroke-width="2.5" marker-end="url(#arP04)"/>
+<rect x="1080" y="92" width="152" height="76" rx="9" ry="9" fill="#FFFFFF" fill-opacity="1.0" stroke="#E76F51" stroke-width="2"/>
+<rect x="1080" y="92" width="152" height="7" rx="3" fill="#E76F51"/><text x="1156.0" y="123.5" font-size="15" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">作業規劃</text>
+<text x="1156.0" y="144.5" font-size="12.5" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">（作業流程制度）</text>
+<path d="M1156.0,168 L1156.0,192 L286.0,192 L286.0,214" fill="none" stroke="#587D80" stroke-width="2" marker-end="url(#ar04)" stroke-dasharray="6 5"/>
+<rect x="40" y="220" width="130" height="68" rx="10" ry="10" fill="#FDFAF6" fill-opacity="1.0" stroke="#F4A261" stroke-width="2"/>
+<rect x="40" y="220" width="6" height="68" rx="3" fill="#F4A261"/><text x="107" y="244" font-size="13" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">② 機器與設備</text>
+<text x="107" y="266" font-size="10" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">商品分析 → 設備 → 佈置</text>
+<rect x="210" y="216" width="152" height="76" rx="9" ry="9" fill="#FFFFFF" fill-opacity="1.0" stroke="#F4A261" stroke-width="2"/>
+<rect x="210" y="216" width="152" height="7" rx="3" fill="#F4A261"/><text x="286.0" y="247.5" font-size="15" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">商品分析</text>
+<text x="286.0" y="268.5" font-size="12.5" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">（EIQ／ABC）</text>
+<line x1="364" y1="254.0" x2="380" y2="254.0" stroke="#F4A261" stroke-width="2.5" marker-end="url(#ar04)"/>
+<rect x="384" y="216" width="152" height="76" rx="9" ry="9" fill="#FFFFFF" fill-opacity="1.0" stroke="#F4A261" stroke-width="2"/>
+<rect x="384" y="216" width="152" height="7" rx="3" fill="#F4A261"/><text x="460.0" y="247.5" font-size="15" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">設備評估</text>
+<text x="460.0" y="268.5" font-size="12.5" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">物流／資訊設備與工具</text>
+<line x1="538" y1="254.0" x2="554" y2="254.0" stroke="#F4A261" stroke-width="2.5" marker-end="url(#ar04)"/>
+<rect x="558" y="216" width="152" height="76" rx="9" ry="9" fill="#FFFFFF" fill-opacity="1.0" stroke="#F4A261" stroke-width="2"/>
+<rect x="558" y="216" width="152" height="7" rx="3" fill="#F4A261"/><text x="634.0" y="258.0" font-size="17" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">空間與佈置</text>
+<line x1="712" y1="254.0" x2="728" y2="254.0" stroke="#F4A261" stroke-width="2.5" marker-end="url(#ar04)"/>
+<rect x="732" y="216" width="152" height="76" rx="9" ry="9" fill="#FFFFFF" fill-opacity="1.0" stroke="#F4A261" stroke-width="2"/>
+<rect x="732" y="216" width="152" height="7" rx="3" fill="#F4A261"/><text x="808.0" y="258.0" font-size="17" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">模擬／評估</text>
+<line x1="886" y1="254.0" x2="902" y2="254.0" stroke="#F4A261" stroke-width="2.5" marker-end="url(#ar04)"/>
+<rect x="906" y="216" width="152" height="76" rx="9" ry="9" fill="#FFFFFF" fill-opacity="1.0" stroke="#F4A261" stroke-width="2"/>
+<rect x="906" y="216" width="152" height="7" rx="3" fill="#F4A261"/><text x="982.0" y="258.0" font-size="17" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">細部設計</text>
+<line x1="1060" y1="254.0" x2="1076" y2="254.0" stroke="#F4A261" stroke-width="2.5" marker-end="url(#ar04)"/>
+<rect x="1080" y="216" width="152" height="76" rx="9" ry="9" fill="#FFFFFF" fill-opacity="1.0" stroke="#F4A261" stroke-width="2"/>
+<rect x="1080" y="216" width="152" height="7" rx="3" fill="#F4A261"/><text x="1156.0" y="247.5" font-size="15" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">硬體採購、</text>
+<text x="1156.0" y="268.5" font-size="12.5" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">製造與安裝</text>
+<path d="M1156.0,292 L1156.0,316 L286.0,316 L286.0,338" fill="none" stroke="#587D80" stroke-width="2" marker-end="url(#ar04)" stroke-dasharray="6 5"/>
+<rect x="40" y="344" width="130" height="68" rx="10" ry="10" fill="#FDFAF6" fill-opacity="1.0" stroke="#2A9D8F" stroke-width="2"/>
+<rect x="40" y="344" width="6" height="68" rx="3" fill="#2A9D8F"/><text x="107" y="368" font-size="13" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">③ 資訊與電腦</text>
+<text x="107" y="390" font-size="10" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">系統分析 → 建置 → 上線</text>
+<rect x="210" y="340" width="152" height="76" rx="9" ry="9" fill="#FFFFFF" fill-opacity="1.0" stroke="#2A9D8F" stroke-width="2"/>
+<rect x="210" y="340" width="152" height="7" rx="3" fill="#2A9D8F"/><text x="286.0" y="371.5" font-size="15" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">SA</text>
+<text x="286.0" y="392.5" font-size="12.5" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">系統分析</text>
+<line x1="364" y1="378.0" x2="380" y2="378.0" stroke="#2A9D8F" stroke-width="2.5" marker-end="url(#arS04)"/>
+<rect x="384" y="340" width="152" height="76" rx="9" ry="9" fill="#FFFFFF" fill-opacity="1.0" stroke="#2A9D8F" stroke-width="2"/>
+<rect x="384" y="340" width="152" height="7" rx="3" fill="#2A9D8F"/><text x="460.0" y="371.5" font-size="15" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">SD</text>
+<text x="460.0" y="392.5" font-size="12.5" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">系統設計</text>
+<line x1="538" y1="378.0" x2="554" y2="378.0" stroke="#2A9D8F" stroke-width="2.5" marker-end="url(#arS04)"/>
+<rect x="558" y="340" width="152" height="76" rx="9" ry="9" fill="#FFFFFF" fill-opacity="1.0" stroke="#2A9D8F" stroke-width="2"/>
+<rect x="558" y="340" width="152" height="7" rx="3" fill="#2A9D8F"/><text x="634.0" y="371.5" font-size="15" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">Coding</text>
+<text x="634.0" y="392.5" font-size="12.5" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">程式撰寫</text>
+<line x1="712" y1="378.0" x2="728" y2="378.0" stroke="#2A9D8F" stroke-width="2.5" marker-end="url(#arS04)"/>
+<rect x="732" y="340" width="152" height="76" rx="9" ry="9" fill="#FFFFFF" fill-opacity="1.0" stroke="#2A9D8F" stroke-width="2"/>
+<rect x="732" y="340" width="152" height="7" rx="3" fill="#2A9D8F"/><text x="808.0" y="371.5" font-size="15" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">Test／Debug</text>
+<text x="808.0" y="392.5" font-size="12.5" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">測試除錯</text>
+<line x1="886" y1="378.0" x2="902" y2="378.0" stroke="#2A9D8F" stroke-width="2.5" marker-end="url(#arS04)"/>
+<rect x="906" y="340" width="152" height="76" rx="9" ry="9" fill="#FFFFFF" fill-opacity="1.0" stroke="#2A9D8F" stroke-width="2"/>
+<rect x="906" y="340" width="152" height="7" rx="3" fill="#2A9D8F"/><text x="982.0" y="382.0" font-size="17" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">系統建置</text>
+<line x1="1060" y1="378.0" x2="1076" y2="378.0" stroke="#2A9D8F" stroke-width="2.5" marker-end="url(#arS04)"/>
+<rect x="1080" y="340" width="152" height="76" rx="9" ry="9" fill="#FFFFFF" fill-opacity="1.0" stroke="#2A9D8F" stroke-width="2"/>
+<rect x="1080" y="340" width="152" height="7" rx="3" fill="#2A9D8F"/><text x="1156.0" y="382.0" font-size="17" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">整合上線測試</text>
+<path d="M1156.0,416 L1156.0,440 L286.0,440 L286.0,462" fill="none" stroke="#587D80" stroke-width="2" marker-end="url(#ar04)" stroke-dasharray="6 5"/>
+<rect x="40" y="468" width="130" height="68" rx="10" ry="10" fill="#FDFAF6" fill-opacity="1.0" stroke="#E9C46A" stroke-width="2"/>
+<rect x="40" y="468" width="6" height="68" rx="3" fill="#E9C46A"/><text x="107" y="492" font-size="13" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">④ 營運／改善（回饋）</text>
+<text x="107" y="514" font-size="10" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">★ 第三版延伸的規劃範圍</text>
+<rect x="210" y="464" width="152" height="76" rx="9" ry="9" fill="#FFFFFF" fill-opacity="1.0" stroke="#E9C46A" stroke-width="2"/>
+<rect x="210" y="464" width="152" height="7" rx="3" fill="#E9C46A"/><text x="286.0" y="506.0" font-size="17" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">系統營運</text>
+<line x1="364" y1="502.0" x2="380" y2="502.0" stroke="#E9C46A" stroke-width="2.5" marker-end="url(#ar04)"/>
+<rect x="384" y="464" width="152" height="76" rx="9" ry="9" fill="#FFFFFF" fill-opacity="1.0" stroke="#E9C46A" stroke-width="2"/>
+<rect x="384" y="464" width="152" height="7" rx="3" fill="#E9C46A"/><text x="460.0" y="506.0" font-size="17" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">績效分析評估</text>
+<line x1="538" y1="502.0" x2="554" y2="502.0" stroke="#E9C46A" stroke-width="2.5" marker-end="url(#ar04)"/>
+<rect x="558" y="464" width="152" height="76" rx="9" ry="9" fill="#FFFFFF" fill-opacity="1.0" stroke="#E9C46A" stroke-width="2"/>
+<rect x="558" y="464" width="152" height="7" rx="3" fill="#E9C46A"/><text x="634.0" y="506.0" font-size="17" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">績效改善</text>
+<line x1="728" y1="268.0" x2="712" y2="268.0" stroke="#F4A261" stroke-width="2" marker-end="url(#ar04)"/>
+<path d="M710,502 L1180,502 L1180,552 L184,552 L184,130 L204,130" fill="none" stroke="#E9C46A" stroke-width="2.5" marker-end="url(#ar04)" stroke-dasharray="7 5"/>
+<text x="950" y="484" font-size="17" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">回饋迴路</text>
+<text x="950" y="512" font-size="13" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">績效改善後回到「初步了解規劃」重新循環</text>
+<rect x="40" y="566" width="1200" height="32" rx="8" ry="8" fill="#FBE7E0" fill-opacity="1.0" stroke="#E76F51" stroke-width="0"/>
+<rect x="40" y="566" width="7" height="32" rx="3" fill="#E76F51"/><text x="66" y="582" font-size="15" fill="#E76F51" text-anchor="start" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">本圖修正工研院系統中心所提之規劃程序圖，特別延伸規劃設計的範圍至「績效分析評估」與「績效改善」階段 —— 規劃是一個持續改善的循環。</text>
+</svg>

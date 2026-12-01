@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1280 620" font-family='"Noto Sans CJK TC","Noto Sans TC","微軟正黑體","Microsoft JhengHei",sans-serif'>
+<defs><marker id="ar08" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#587D80"/></marker><marker id="arP08" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#E76F51"/></marker><marker id="arS08" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#2A9D8F"/></marker></defs>
+<rect x="0" y="0" width="1280" height="620" fill="#FFFFFF"/>
+<rect x="40" y="32" width="6" height="28" fill="#E76F51" rx="3"/>
+<text x="56" y="46" font-size="26" fill="#264653" text-anchor="start" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">物流中心整體作業架構與管理核心</text>
+<rect x="40" y="92" width="1200" height="40" rx="8" ry="8" fill="#264653" fill-opacity="1.0" stroke="#264653" stroke-width="0"/>
+<text x="640" y="112" font-size="19" fill="#FFFFFF" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">物流中心依據公司策略及戰術管理方針，進行日常作業活動與管理</text>
+<rect x="40" y="150" width="1200" height="230" rx="14" ry="14" fill="#FDFAF6" fill-opacity="1.0" stroke="#D9D9D9" stroke-width="1.5"/>
+<text x="64" y="176" font-size="19" fill="#264653" text-anchor="start" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">一般物流中心運作＝倉儲作業 ＋ 運輸／配送作業</text>
+<rect x="78" y="210" width="180" height="62" rx="10" ry="10" fill="#FFFFFF" fill-opacity="1.0" stroke="#587D80" stroke-width="2.5"/>
+<text x="168.0" y="241" font-size="21" fill="#587D80" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">運輸作業</text>
+<rect x="288" y="210" width="180" height="62" rx="10" ry="10" fill="#FFFFFF" fill-opacity="1.0" stroke="#E76F51" stroke-width="2.5"/>
+<text x="378.0" y="241" font-size="21" fill="#E76F51" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">進　貨</text>
+<rect x="498" y="210" width="180" height="62" rx="10" ry="10" fill="#FFFFFF" fill-opacity="1.0" stroke="#2A9D8F" stroke-width="2.5"/>
+<text x="588.0" y="241" font-size="21" fill="#2A9D8F" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">儲存保管</text>
+<rect x="708" y="210" width="180" height="62" rx="10" ry="10" fill="#FFFFFF" fill-opacity="1.0" stroke="#E76F51" stroke-width="2.5"/>
+<text x="798.0" y="241" font-size="21" fill="#E76F51" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">出貨（銷貨）</text>
+<rect x="950" y="210" width="200" height="62" rx="10" ry="10" fill="#FFFFFF" fill-opacity="1.0" stroke="#587D80" stroke-width="2.5"/>
+<text x="1050.0" y="241" font-size="21" fill="#587D80" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">配送作業</text>
+<line x1="262" y1="241" x2="284" y2="241" stroke="#587D80" stroke-width="3" marker-end="url(#ar08)"/>
+<line x1="472" y1="241" x2="494" y2="241" stroke="#587D80" stroke-width="3" marker-end="url(#ar08)"/>
+<line x1="682" y1="241" x2="704" y2="241" stroke="#587D80" stroke-width="3" marker-end="url(#ar08)"/>
+<line x1="912" y1="241" x2="934" y2="241" stroke="#587D80" stroke-width="3" marker-end="url(#ar08)"/>
+<rect x="78" y="284" width="180" height="26" rx="6" ry="6" fill="#FFFFFF" fill-opacity="1.0" stroke="#D9D9D9" stroke-width="1.5"/>
+<text x="168.0" y="297.0" font-size="13" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">外部（對外銜接）</text>
+<rect x="288" y="284" width="600" height="26" rx="6" ry="6" fill="#FBE7E0" fill-opacity="1.0" stroke="#FBE7E0" stroke-width="1.5"/>
+<text x="588.0" y="297.0" font-size="14" fill="#E76F51" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">倉儲作業（內部）</text>
+<rect x="950" y="284" width="200" height="26" rx="6" ry="6" fill="#FFFFFF" fill-opacity="1.0" stroke="#D9D9D9" stroke-width="1.5"/>
+<text x="1050.0" y="297.0" font-size="13" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">外部（對外銜接）</text>
+<rect x="288" y="322" width="180" height="42" rx="8" ry="8" fill="#FFFFFF" fill-opacity="1.0" stroke="#F4A261" stroke-width="2"/>
+<text x="378" y="343" font-size="17" fill="#F4A261" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">進貨退回</text>
+<rect x="708" y="322" width="180" height="42" rx="8" ry="8" fill="#FFFFFF" fill-opacity="1.0" stroke="#F4A261" stroke-width="2"/>
+<text x="798" y="343" font-size="15" fill="#F4A261" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">出貨（銷貨）退回</text>
+<text x="588" y="343" font-size="18" fill="#F4A261" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">退貨作業</text>
+<line x1="478" y1="343" x2="540" y2="343" stroke="#F4A261" stroke-width="2" marker-end="url(#ar08)" stroke-dasharray="5 4"/>
+<line x1="698" y1="343" x2="636" y2="343" stroke="#F4A261" stroke-width="2" marker-end="url(#ar08)" stroke-dasharray="5 4"/>
+<rect x="40" y="396" width="590" height="128" rx="14" ry="14" fill="#FFFFFF" fill-opacity="1.0" stroke="#E76F51" stroke-width="2.5"/>
+<rect x="40" y="396" width="590" height="10" rx="5" fill="#E76F51"/><text x="335" y="432" font-size="24" fill="#E76F51" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">管理核心：庫存管控</text>
+<text x="335" y="464" font-size="14" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">進貨、出貨（銷貨）與退貨直接影響貨品「庫存數量」與「貨品狀況」之更新</text>
+<rect x="90" y="482" width="220" height="32" rx="8" ry="8" fill="#FDFAF6" fill-opacity="1.0" stroke="#D9D9D9" stroke-width="1.5"/>
+<text x="200.0" y="498.0" font-size="16" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">數量 ＋ 品質狀況</text>
+<rect x="330" y="482" width="250" height="32" rx="8" ry="8" fill="#FBE7E0" fill-opacity="1.0" stroke="#FBE7E0" stroke-width="1.5"/>
+<text x="455.0" y="498.0" font-size="15" fill="#E76F51" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">正確性 ⇐ 盤點作業的落實</text>
+<rect x="650" y="396" width="590" height="128" rx="14" ry="14" fill="#FFFFFF" fill-opacity="1.0" stroke="#2A9D8F" stroke-width="2.5"/>
+<rect x="650" y="396" width="590" height="10" rx="5" fill="#2A9D8F"/><text x="945" y="428" font-size="22" fill="#2A9D8F" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">兩個關鍵名詞</text>
+<rect x="674" y="444" width="262" height="64" rx="8" ry="8" fill="#FDFAF6" fill-opacity="1.0" stroke="#D9D9D9" stroke-width="1"/>
+<text x="805" y="464" font-size="19" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">貨　主</text>
+<text x="805" y="488" font-size="12" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">物流中心所儲放貨品的擁有人（＝客戶）</text>
+<rect x="954" y="444" width="262" height="64" rx="8" ry="8" fill="#FDFAF6" fill-opacity="1.0" stroke="#D9D9D9" stroke-width="1"/>
+<text x="1085" y="464" font-size="19" fill="#264653" text-anchor="middle" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">客　戶</text>
+<text x="1085" y="488" font-size="12" fill="#587D80" text-anchor="middle" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">本教材專指「貨主的買家」</text>
+<rect x="40" y="540" width="1200" height="56" rx="10" ry="10" fill="#FBE7E0" fill-opacity="1.0" stroke="#E76F51" stroke-width="0"/>
+<rect x="40" y="540" width="7" height="56" rx="3" fill="#E76F51"/><text x="66" y="562" font-size="16" fill="#264653" text-anchor="start" font-weight="normal" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">有效管理必須能進行「人、事、時、地、物」的追蹤 —— 誰（人）、於何項作業（事）、甚麼時間（時）、於何處（地）、處理哪些貨品（物）</text>
+<text x="66" y="584" font-size="16" fill="#E76F51" text-anchor="start" font-weight="bold" fill-opacity="1.0" letter-spacing="0" dominant-baseline="middle">此部分亦稱為「作業單據追蹤（order tracking）」。分工：對外單據由業務部門處理；物流作業由倉儲部門與配送部門執行。</text>
+</svg>

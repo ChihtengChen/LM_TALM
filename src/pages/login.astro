@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths';
+import ErrataCard from '../components/ErrataCard.astro';
+---
+<BaseLayout title="教師登入｜物流運籌管理 第三版" noindex>
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">SIGN IN · <span class="zh">授權教師登入</span></p>
+      <h1>授權教師登入</h1>
+      <p class="lead">輸入已授權的 email，系統會寄送一次性登入連結。未在授權名單的 email 不會收到信。</p>
+    </div>
+  </section>
+
+  <section class="band container" style="max-width:600px">
+    <div class="card">
+      <label for="email" style="font-weight:800">Email</label>
+      <input id="email" type="email" autocomplete="email" placeholder="you@example.edu.tw"
+        style="width:100%;margin-top:6px;padding:10px;font-size:1rem;border:1px solid var(--line);border-radius:8px;" />
+      <p><button class="btn primary" id="send" type="button">寄送登入連結</button></p>
+      <p id="msg" style="color:var(--muted)" aria-live="polite"></p>
+    </div>
+    <div style="margin-top:24px"><ErrataCard /></div>
+    <p style="margin-top:18px">不需登入即可瀏覽：<a href={withBase('cases/')}>第五篇 案例篇</a>、<a href={withBase('errata/')}>勘誤與補充</a>。</p>
+  </section>
+
+  <script>
+    import { supabase, APP_MODE } from '../lib/supabase';
+    const msg = document.getElementById('msg')!;
+    const btn = document.getElementById('send') as HTMLButtonElement;
+    const emailEl = document.getElementById('email') as HTMLInputElement;
+    if (APP_MODE !== 'public' || !supabase) {
+      msg.textContent = '（本機／開放模式無需登入）';
+      btn.disabled = true;
+    } else {
+      // 登入後回到原本要看的頁（AuthGuard 帶 ?next=）；只接受站內路徑
+      const next = new URLSearchParams(location.search).get('next') || '';
+      const base = import.meta.env.BASE_URL;
+      const back = next.startsWith(base) ? next : base;
+      btn.addEventListener('click', async () => {
+        const email = emailEl.value.trim();
+        if (!email) { msg.textContent = '請輸入 email'; return; }
+        msg.textContent = '寄送中…';
+        // shouldCreateUser:false → 只有事先建立的帳號（invite_teachers.mjs）收得到連結
+        const { error } = await supabase.auth.signInWithOtp({
+          email,
+          options: { emailRedirectTo: location.origin + back, shouldCreateUser: false },
+        });
+        msg.textContent = error
+          ? '寄送失敗：' + error.message
+          : '若此 email 在授權名單內，登入連結已寄出，請到信箱點擊完成登入。';
+      });
+    }
+  </script>
+</BaseLayout>
