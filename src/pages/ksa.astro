@@ -1,0 +1,322 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// 移植自二部曲 AI_WMS_TMS 的 src/pages/ksa.astro（2026-12-02）；只改引言與頁首樣式。
+// 內容全部收在這幾個陣列裡，下方 markup 只負責排版——日後改字只動這裡。
+// 來源：〈以共情為錨：技職教育在 AI 與三層分裂時代的轉向〉v2·精簡版、
+//       〈職能發展的「感、行、知」全架構：A-S-K 整合培育指南〉情意先行·技職實作版。
+
+// 情、理、法 ⇄ KSA 的同構對位（補篇 §2）
+const ISOMORPHISM = [
+  { dim: 'A', verb: '感（Affect-Sensing）', noun: '情（Emotion／Sentiment）', ask: '人願不願意做？' },
+  { dim: 'K', verb: '知（Knowledge-Knowing）', noun: '理（Reason／Principle）', ask: '人知不知道為何？' },
+  { dim: 'S', verb: '行（Skill-Acting）', noun: '法（Method／Procedure）', ask: '人能不能有效做到？' },
+];
+
+// 「情」的三層階梯（補篇 §2）
+const EMOTION_TIERS = [
+  { tier: '第一層', zh: '情緒', en: 'Emotion', desc: '喜怒哀樂的即時感受。' },
+  { tier: '第二層', zh: '情意', en: 'Affect／Attitude', desc: '對特定對象的價值取向與動機。' },
+  { tier: '第三層', zh: '美學境界', en: 'Aesthetic Sentiment', desc: '「人皆有不忍人之心」的普遍共通感受。' },
+];
+
+// 技職與普大的分軌（補篇 §5）
+const TRACKS = [
+  { badge: '技職科大', order: 'A → S → K', gloss: '先願做，再能做，最後知其所以然。' },
+  { badge: '普通大學', order: 'A → K → S', gloss: '先立其志，再廣其知，後成其器。' },
+];
+
+// A→S→K 八步驟，依三階段分組（補篇 §5.1／培育指南）
+const STAGES = [
+  {
+    zh: '啟動', sub: '感先行', cols: 'cols-3',
+    steps: [
+      { no: 1, name: '感·啟動', desc: '情境喚起，以真實業界痛點建立學習意義感。', level: 'A：Receiving → Responding' },
+      { no: 2, name: 'A-S-K 共構設計', desc: '從產業需求界定核心職能單元。', level: '三向度初步分類' },
+      { no: 3, name: '三軌並列拆解', desc: '把職能拆解為感、行、知三向度。', level: '指定各領域階層' },
+    ],
+  },
+  {
+    zh: '建構', sub: '先行後知·行知交織', cols: 'cols-3',
+    steps: [
+      { no: 4, name: '行·先行', desc: '技能養成，依 Dave 階層推進。', level: 'S：Imitation → Manipulation → Precision' },
+      { no: 5, name: '知·後知', desc: '知識構建，依 Bloom 指定階層。', level: 'K：Remember → Understand → Apply' },
+      { no: 6, name: '行×知·交織整合', desc: '技知整合於真實情境應用。', level: 'S：Articulation／K：Analyze・Evaluate' },
+    ],
+  },
+  {
+    zh: '內化', sub: '感統合', cols: 'cols-2',
+    steps: [
+      { no: 7, name: '感·收束內化', desc: '形成職業判斷與價值排序。', level: 'A：Valuing → Organizing' },
+      { no: 8, name: 'A-S-K 共收', desc: '三向度同時抵達最高階。', level: 'A：Characterizing／S：Naturalization／K：Create' },
+    ],
+  },
+];
+
+// 三大學習階層對照。Krathwohl 與 Dave 只有 5 階，第 6 列以「—」留白。
+const LEVELS = [
+  { n: 1, a: 'Receiving 接受', s: 'Imitation 模仿', k: 'Remember 記憶' },
+  { n: 2, a: 'Responding 反應', s: 'Manipulation 操作', k: 'Understand 理解' },
+  { n: 3, a: 'Valuing 價值', s: 'Precision 精確', k: 'Apply 應用' },
+  { n: 4, a: 'Organizing 組織', s: 'Articulation 銜接統整', k: 'Analyze 分析' },
+  { n: 5, a: 'Characterizing 品格化', s: 'Naturalization 自然化', k: 'Evaluate 評鑑' },
+  { n: 6, a: '—', s: '—', k: 'Create 創造' },
+];
+
+// 兩份原文。網址保留 percent-encoded 原樣，與來源頁面的連結逐字一致。
+const READINGS = [
+  {
+    badge: '補篇 v2·精簡版',
+    title: '以共情為錨：技職教育在 AI 與三層分裂時代的轉向',
+    subtitle: '技職教育典範論述',
+    desc: '從「情、理、法」與「KSA」的同構出發，主張在跨世代 × 政治極化 × 國際治理三層分裂、AI 改寫 K／S 學用方式的時代，KSA 必須重排為 A→K/S，並以技職 ASK 八步驟具體落地。約 6,200 字。',
+    href: 'https://chihtengchen.github.io/Public/papers/%E5%85%88%E6%83%85%E5%BE%8C%E7%90%86_%E5%85%B1%E7%94%9F%E5%9B%B0%E5%B1%80%E8%A3%9C%E7%AF%87_%E6%8A%80%E8%81%B7%E5%85%B1%E6%83%85%E7%89%88_v2_%E7%B2%BE%E7%B0%A1%E7%89%88.html',
+  },
+  {
+    badge: '附件·圖解',
+    title: '職能發展感行知整合培育指南',
+    subtitle: '情意先行·技職實作版（A-S-K 八步驟）',
+    desc: '單頁設計的 A-S-K 八步驟視覺化圖解，把 Krathwohl 情意 5 階 × Dave 心理動作 5 階 × Bloom 認知 6 階整合成感先行、行知交織、感統合的螺旋學習路徑。可直接列印作為課程設計工作底稿。',
+    href: 'https://chihtengchen.github.io/Public/papers/%E8%81%B7%E8%83%BD%E7%99%BC%E5%B1%95%E6%84%9F%E8%A1%8C%E7%9F%A5%E6%95%B4%E5%90%88%E5%9F%B9%E8%82%B2%E6%8C%87%E5%8D%97_%E6%83%85%E6%84%8F%E5%85%88%E8%A1%8C%E6%8A%80%E8%81%B7%E5%AF%A6%E4%BD%9C%E7%89%88.html',
+  },
+];
+
+const host = (u) => new URL(u).host;
+---
+<BaseLayout
+  title="職能 KSA，由 ASK 展開｜物流運籌管理 第三版"
+  description="以「情、理、法 ⇄ KSA」的同構為起點，展開技職版 A→S→K 的職能培育八步驟，並附 Krathwohl／Dave／Bloom 三領域階層對照。"
+>
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">COMPETENCE ・ <span class="zh">職能發展</span></p>
+      <h1>職能 KSA，由 <span class="accent">ASK</span> 展開</h1>
+      <p class="lead">
+        本書給的是物流運籌的知識骨架；骨架要長進人身上，靠的是職能培育的順序。
+        AI 已逐步改寫 K 與 S，還撐得住學習過程的是 A——所以 KSA 要倒過來，由 ASK 展開。
+      </p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container">
+      <p class="eyebrow">ISOMORPHISM ・ <span class="zh">情理法 ⇄ KSA</span></p>
+      <h2>為什麼是 ASK，不是 KSA</h2>
+      <p class="note-p">
+        東方治理講「情、理、法」，教育訓練講「KSA」——兩套詞彙其實在講同一件事，
+        差別只在一個從名詞（體）說、一個從動詞（用）說。
+      </p>
+
+      <div class="tbl-wrap">
+        <div class="tbl-title">情、理、法 ⇄ KSA 的同構對位</div>
+        <div class="tbl-body">
+          <table class="data">
+            <thead>
+              <tr><th>向度</th><th>動詞·用</th><th>名詞·體</th><th>核心問題</th></tr>
+            </thead>
+            <tbody>
+              {ISOMORPHISM.map((r) => (
+                <tr>
+                  <td><b>{r.dim}</b></td><td>{r.verb}</td><td>{r.noun}</td><td>{r.ask}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p class="note-p">
+        傳統 KSA 的順序是先知後行、態度擺最後——A 是評量結果。
+        當 K 的取得成本從「幾年」降到「幾分鐘」、S 從精準動作轉向流程設計與人機協作，
+        這個順序就失效了：<b>A 必須從終點移到起點</b>，並貫穿全程。這就是「由 ASK 展開」的意思。
+      </p>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="container">
+      <p class="eyebrow">AFFECT ・ <span class="zh">情的三層</span></p>
+      <h2>這裡說的「情」，是第三層</h2>
+      <div class="grid cols-3 tier-grid">
+        {EMOTION_TIERS.map((t) => (
+          <div class="card tier-card">
+            <span class="badge ghost">{t.tier}</span>
+            <h3>{t.zh}</h3>
+            <p class="tier-en">{t.en}</p>
+            <p class="tier-desc">{t.desc}</p>
+          </div>
+        ))}
+      </div>
+      <p class="callout note">
+        AI 能模擬第一層情緒，也能模擬第二層情意；<b>第三層永遠無法擁有</b>——
+        因為那是「人因為自己是人，所以能認出另一個人也是人」的存在性確認。
+        孟子的「不忍人之心」與席勒的《美育書簡》，隔著兩千年與一萬公里在這一層匯流。
+      </p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container">
+      <p class="eyebrow">TRACKS ・ <span class="zh">兩條路徑</span></p>
+      <h2>同樣從 A 起手，技職與普大走不同順序</h2>
+      <div class="grid cols-2 track-grid">
+        {TRACKS.map((t) => (
+          <div class="card track-card">
+            <span class="badge ghost">{t.badge}</span>
+            <p class="track-order">{t.order}</p>
+            <p class="track-gloss">{t.gloss}</p>
+          </div>
+        ))}
+      </div>
+      <p class="note-p">
+        分軌的本質是個人偏好，<b>不是能力等級</b>。以下八步驟採技職版順序——
+        第 4、5 步 S 先於 K，呼應「做中學」的實作先行邏輯。
+      </p>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="container">
+      <p class="eyebrow">EIGHT STEPS ・ <span class="zh">八步驟</span></p>
+      <h2>感先行、行知交織、感統合</h2>
+      <p class="note-p">
+        整合 Krathwohl 情意 5 階、Dave 心理動作 5 階、Bloom 認知 6 階，
+        依「感、行、知」順序重組為三階段八步驟的螺旋學習路徑。
+      </p>
+
+      {STAGES.map((st) => (
+        <div class="stage">
+          <div class="stage-head">
+            <span class="stage-zh">{st.zh}</span>
+            <span class="stage-sub">{st.sub}</span>
+          </div>
+          <div class={`grid ${st.cols}`}>
+            {st.steps.map((s) => (
+              <div class="card step-card">
+                <span class="step-no">{s.no}</span>
+                <h3>{s.name}</h3>
+                <p class="step-desc">{s.desc}</p>
+                <span class="badge ghost step-level">{s.level}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+
+      <p class="callout note">
+        「感」不是終點，而是<b>貫穿全程的動力底流</b>——第 1 步由感啟動，
+        第 7、8 步再回到感收束為價值內化。從「會做」進化到「以此為職志」。
+      </p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container">
+      <p class="eyebrow">TAXONOMY ・ <span class="zh">三領域階層</span></p>
+      <h2>Krathwohl × Dave × Bloom</h2>
+      <div class="tbl-wrap">
+        <div class="tbl-title">情意 5 階 × 心理動作 5 階 × 認知 6 階</div>
+        <div class="tbl-body">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>階</th>
+                <th>A・Krathwohl 情意</th>
+                <th>S・Dave 心理動作</th>
+                <th>K・Bloom 認知</th>
+              </tr>
+            </thead>
+            <tbody>
+              {LEVELS.map((l) => (
+                <tr><td><b>{l.n}</b></td><td>{l.a}</td><td>{l.s}</td><td>{l.k}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="note-p">
+        八步驟不是要求每次都走完六階——設計課程時先指定各向度要抵達的階層，
+        再回頭決定每一步的活動與評量。
+      </p>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="container">
+      <p class="eyebrow">READING ・ <span class="zh">延伸閱讀</span></p>
+      <h2>兩份原文</h2>
+      <div class="grid cols-2 ext-grid">
+        {READINGS.map((r) => (
+          <a class="card ext-card" href={r.href} target="_blank" rel="noopener">
+            <span class="badge ghost">{r.badge}</span>
+            <h3>{r.title}</h3>
+            <p class="ext-sub">{r.subtitle}</p>
+            <p class="ext-desc">{r.desc}</p>
+            <span class="ext-host">{host(r.href)}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lead { max-width: var(--measure); }
+  .note-p { max-width: var(--measure); color: var(--ink-soft); }
+
+  /* 情的三層 */
+  .tier-grid { margin-top: 22px; align-items: stretch; }
+  .tier-card { display: flex; flex-direction: column; }
+  /* 卡片是直向 flex，徽章不設寬度會被拉成整列 */
+  .tier-card > .badge, .track-card > .badge, .ext-card > .badge { align-self: flex-start; }
+  .tier-card h3 { margin: .5em 0 .1em; font-size: 1.16rem; color: var(--color-dx-dark); }
+  .tier-en { margin: 0 0 10px; font-size: .88rem; color: var(--muted); }
+  .tier-desc { margin: 0; font-size: .95rem; color: var(--ink-soft); }
+
+  /* 兩條路徑 */
+  .track-grid { margin: 22px 0; }
+  .track-order {
+    margin: .5em 0 .2em; font-size: 1.5rem; font-weight: 800;
+    letter-spacing: .04em; color: var(--color-dx-dark);
+  }
+  .track-gloss { margin: 0; color: var(--ink-soft); }
+
+  /* 八步驟：階段標題用左側金線分隔三段，讓「感→行知→感」的節奏一眼看得出來 */
+  .stage { margin-top: 28px; }
+  .stage-head {
+    display: flex; align-items: baseline; gap: 12px;
+    margin-bottom: 14px; padding-left: 12px;
+    border-left: 4px solid var(--accent-ink);
+  }
+  .stage-zh { font-size: 1.22rem; font-weight: 800; }
+  .stage-sub { font-size: .9rem; color: var(--muted); }
+
+  /* 步驟卡：編號圓標與標題同一行，說明與階層各佔一段，階層壓在底部對齊 */
+  .step-card { display: flex; flex-direction: column; position: relative; padding-left: 62px; }
+  .step-no {
+    position: absolute; left: 22px; top: 22px;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--color-dx); color: #fff;
+    font-weight: 700; font-size: .95rem; line-height: 28px; text-align: center;
+  }
+  .step-card h3 { margin: 2px 0 .35em; font-size: 1.1rem; color: var(--color-dx-dark); }
+  .step-desc { margin: 0 0 14px; font-size: .95rem; color: var(--ink-soft); }
+  .step-level { margin-top: auto; align-self: flex-start; white-space: normal; text-align: left; }
+
+  /* 延伸閱讀（與 explore.astro 同一組樣式；只有兩處使用，先重複不抽元件） */
+  .ext-grid { margin-top: 22px; align-items: stretch; }
+  .ext-card { display: flex; flex-direction: column; }
+  .ext-card h3 { margin: .5em 0 .2em; font-size: 1.18rem; color: var(--color-dx-dark); }
+  .ext-sub { margin: 0 0 10px; font-size: .92rem; color: var(--muted); }
+  .ext-desc { margin: 0 0 16px; font-size: .95rem; color: var(--ink-soft); }
+  .ext-host {
+    margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line);
+    font-size: .85rem; color: var(--color-dx); word-break: break-all;
+  }
+  .ext-host::after { content: " ↗"; }
+
+  @media (max-width: 860px) {
+    .step-card { padding-left: 56px; }
+    .step-no { left: 18px; }
+  }
+</style>

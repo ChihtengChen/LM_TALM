@@ -18,4 +18,4 @@ export function caseHref(id: string): string {
 }
 
 /** 不需登入即可瀏覽的路徑前綴（AuthGuard 用；與規劃書第四節的權限表一致） */
-export const PUBLIC_PATHS = ['', 'login/', 'cases/', 'errata/'];
+export const PUBLIC_PATHS = ['', 'login/', 'cases/', 'errata/', 'ksa/'];
