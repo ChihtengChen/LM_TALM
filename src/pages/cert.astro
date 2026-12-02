@@ -26,6 +26,9 @@ import { CHAPTERS, EXAM_CLASS } from '../lib/book';
         {CHAPTERS.map((c) => <li><a href={chapterHref(c.code)}>{c.code} {c.title}</a>　<span class={`lm-exam ${EXAM_CLASS[c.exam]}`}>{c.exam}</span></li>)}
       </ul>
     </details>
+    <p style="margin-top:22px">
+      <a class="btn primary" href="https://cer.ipacs.com.tw/talmweb/fe/app_promote" target="_blank" rel="noopener">前往TALM認證網站 ↗</a>
+    </p>
   </section>
 
 </BaseLayout>
