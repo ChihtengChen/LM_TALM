@@ -6,10 +6,10 @@ interface Props { item: ProtectedItem; note?: string }
 const { item, note } = Astro.props;
 const ext = item.filename.split('.').pop()?.toUpperCase();
 ---
-<div class="lm-file">
+<div class="lm-file" data-admin-only={item.adminOnly ? '' : undefined} hidden={item.adminOnly}>
   <div class="lm-file-meta">
     <strong>{item.label}</strong>
-    <span>{ext}{note ? `　${note}` : ''}</span>
+    <span>{ext}{note ? `　${note}` : ''}{item.adminOnly && <>　<span class="lm-lock">僅管理老師</span></>}</span>
   </div>
   <button type="button" class="btn" data-protected-key={item.key} data-filename={item.filename}>下載</button>
   <p class="lm-file-msg" aria-live="polite"></p>

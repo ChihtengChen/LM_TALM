@@ -30,6 +30,7 @@ npm test               # 名單同步與授權期間的單元測試（移植自�
 2. `supabase/lm_protected.sql`（私有 bucket `lm-protected` 與讀取政策）
 3. `supabase/lm_can_download.sql`（`can_download` 欄；改寫讀取政策，重跑 2 之後也要重跑本檔）
 4. `supabase/lm_usage_log.sql`（使用狀況：`lm_access_log`＋`lm_usage_*` view，僅 `is_admin()` 可讀）
+5. `supabase/lm_admin_only.sql`（bucket 內 `admin/` 開頭的檔案只限 `is_admin()`；目前是習題詳解完整版。清單項目標 `"adminOnly": true`，路徑必須在 `admin/` 下，`protected.mjs` 會檢查）
 
 **不要**在這個專案重跑二部曲的 `allowed_teachers.sql`／`access_window.sql`／`learning_records.sql`。
 共用規則全文見規格書 §1.1。

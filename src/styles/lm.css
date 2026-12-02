@@ -61,6 +61,7 @@
 .lm-lock { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; font-weight: 800; color: var(--color-dx); }
 .lm-lock::before { content: "🔒"; font-size: .9em; }
 .lm-files { display: grid; gap: 10px; }
+.lm-file[hidden] { display: none; }  /* .lm-file 的 display:grid 會蓋過 hidden 屬性 */
 .lm-file { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
 .lm-file-meta strong { display: block; }
 .lm-file-meta span { font-size: .85rem; color: var(--muted); }

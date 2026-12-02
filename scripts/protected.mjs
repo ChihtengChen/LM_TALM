@@ -54,6 +54,14 @@ if (banned.length) {
   process.exit(1);
 }
 
+// 僅管理老師的檔案只能放 admin/（Storage 政策以 admin/ 前綴判斷 is_admin()），反之亦然。
+// 放錯位置會讓教師讀得到，或管理老師讀不到，所以上傳前就擋下。
+const misplaced = manifest.items.filter((it) => !!it.adminOnly !== it.key.startsWith('admin/'));
+if (misplaced.length) {
+  console.error('adminOnly 與 admin/ 路徑不一致：\n  ' + misplaced.map((b) => `${b.key}（adminOnly=${!!b.adminOnly}）`).join('\n  '));
+  process.exit(1);
+}
+
 const sb = createClient(url, key, { auth: { persistSession: false } });
 
 async function listBucket(prefix = '') {

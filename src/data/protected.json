@@ -231,8 +231,9 @@
       "src": "TO宇柏_種子教師/物流運籌管理第三版_練習題解答_20261201.docx"
     },
     {
-      "key": "quiz/exercise-solutions.xlsx",
+      "key": "admin/exercise-solutions.xlsx",
       "kind": "quiz",
+      "adminOnly": true,
       "label": "習題詳解（完整版，含校訂紀錄）",
       "filename": "物流運籌管理第三版_習題詳解_完整版_20261201.xlsx",
       "src": "習題詳解_第三版_題庫正式版_20261201.xlsx"

@@ -33,6 +33,8 @@ export type ProtectedItem = {
   ch?: string;
   label: string;
   filename: string;
+  /** 只開放管理老師：bucket 路徑必須在 admin/ 下（由 Storage 政策把關，前端只負責隱藏按鈕） */
+  adminOnly?: boolean;
 };
 
 export const BOOK = raw as { book: string; publisher: string; series: string; exam_note: Record<string, string>; parts: Part[]; updated: string };

@@ -32,17 +32,25 @@ $$;
 revoke execute on function public.lm_can_download(text) from public, anon;
 grant  execute on function public.lm_can_download(text) to authenticated, service_role;
 
--- 3) 讀取政策改寫：有效授權教師才讀得到；其中「非教學網頁」的檔案另外要求 can_download
+-- 3) 讀取政策改寫：有效授權教師才讀得到；其中「非教學網頁」的檔案另外要求 can_download。
+--    admin/ 開頭的檔案只限 is_admin()（2026-12-02 起，與 lm_admin_only.sql 內容相同，兩檔重跑哪個結果都一樣）
 drop policy if exists "lm_protected_read_allowed_teachers" on storage.objects;
 create policy "lm_protected_read_allowed_teachers"
 on storage.objects for select
 to authenticated
 using (
   bucket_id = 'lm-protected'
-  and public.is_lm_teacher(auth.jwt() ->> 'email')
   and (
-    name like 'chapters/%/teaching.html'
-    or public.lm_can_download(auth.jwt() ->> 'email')
+    (name like 'admin/%' and public.is_admin())
+    or
+    (
+      name not like 'admin/%'
+      and public.is_lm_teacher(auth.jwt() ->> 'email')
+      and (
+        name like 'chapters/%/teaching.html'
+        or public.lm_can_download(auth.jwt() ->> 'email')
+      )
+    )
   )
 );
 

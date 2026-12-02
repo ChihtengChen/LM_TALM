@@ -91,6 +91,8 @@
       if (error) {
         console.debug('is_admin 查詢失敗:', error.message);
       } else if (isAdmin === true) {
+        // 僅管理老師的下載項目（例如習題詳解完整版）：預設 hidden，管理老師才顯示
+        document.querySelectorAll<HTMLElement>('[data-admin-only]').forEach((el) => { el.hidden = false; });
         const slot = document.querySelector('.site-nav [data-admin-slot]') || document.querySelector('.site-nav .links');
         const href = BASE + 'usage/';
         if (slot && !slot.querySelector(`a[href="${href}"]`)) {
