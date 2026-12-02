@@ -3,11 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { withBase } from '../lib/paths';
 import ErrataCard from '../components/ErrataCard.astro';
 ---
-<BaseLayout title="教師登入｜物流運籌管理 第三版" noindex>
+<BaseLayout title="授權教師／共學夥伴登入｜物流運籌管理 第三版" noindex>
   <section class="page-head">
     <div class="container">
-      <p class="eyebrow">SIGN IN · <span class="zh">授權教師登入</span></p>
-      <h1>授權教師登入</h1>
+      <p class="eyebrow">SIGN IN · <span class="zh">授權教師／共學夥伴登入</span></p>
+      <h1>授權教師／共學夥伴登入</h1>
       <p class="lead">輸入已授權的 email，系統會寄送一次性登入連結。未在授權名單的 email 不會收到信。</p>
     </div>
   </section>
@@ -19,6 +19,15 @@ import ErrataCard from '../components/ErrataCard.astro';
         style="width:100%;margin-top:6px;padding:10px;font-size:1rem;border:1px solid var(--line);border-radius:8px;" />
       <p><button class="btn primary" id="send" type="button">寄送登入連結</button></p>
       <p id="msg" style="color:var(--muted)" aria-live="polite"></p>
+    </div>
+    <div class="card lm-apply" style="margin-top:24px">
+      <h2>授權申請請洽</h2>
+      <ol>
+        <li><b>書籍教學採用評估</b>：全華圖書業務<br />
+          <a href="https://www.chwa.com.tw/newUN/#/contactUs" target="_blank" rel="noopener">全華圖書 聯絡我們 ↗</a></li>
+        <li><b>證照輔導推廣評估</b>：宇柏資訊 Annie<br />
+          <a href="mailto:annie@mail.ipacs.com.tw">annie@mail.ipacs.com.tw</a></li>
+      </ol>
     </div>
     <div style="margin-top:24px"><ErrataCard /></div>
     <p style="margin-top:18px">不需登入即可瀏覽：<a href={withBase('cases/')}>第五篇 案例篇</a>、<a href={withBase('errata/')}>勘誤與補充</a>、<a href={withBase('ksa/')}>職能 KSA</a>。</p>
@@ -53,3 +62,9 @@ import ErrataCard from '../components/ErrataCard.astro';
     }
   </script>
 </BaseLayout>
+
+<style>
+  .lm-apply h2 { font-size: 1.1rem; margin: 0 0 8px; }
+  .lm-apply ol { margin: 0; padding-left: 1.4em; }
+  .lm-apply li { margin: 8px 0; line-height: 1.7; }
+</style>
