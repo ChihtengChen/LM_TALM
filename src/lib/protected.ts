@@ -6,7 +6,7 @@
 //   - 不依賴 Supabase 回什麼 Content-Type：Storage 可能把 HTML 當純文字送，
 //     這裡自己把型別標成 text/html，iframe 才會正常渲染教學網頁
 import { supabase, APP_MODE } from './supabase';
-import { stripPrint } from './teachingHtml';
+import { stripPrint, fixDetails } from './teachingHtml';
 
 export const BUCKET = 'lm-protected';
 
@@ -47,7 +47,7 @@ export async function downloadProtected(key: string, filename: string): Promise<
 /** 取回 HTML 並回傳 blob URL（呼叫端負責在不用時 revoke）。線上閱讀不提供列印，見 teachingHtml.ts */
 export async function protectedHtmlUrl(key: string): Promise<string> {
   const raw = await fetchProtected(key);
-  const html = stripPrint(await raw.text());
+  const html = fixDetails(stripPrint(await raw.text()));
   return URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
 }
 

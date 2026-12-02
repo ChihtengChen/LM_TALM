@@ -14,6 +14,24 @@ const NO_PRINT_SCRIPT =
   'addEventListener("beforeprint",function(){document.documentElement.style.display="none";});' +
   'addEventListener("afterprint",function(){document.documentElement.style.display="";});})();</script>';
 
+// 「展開：本章簡答題／英文術語」（<details class="qa">，在各章最後一張「本章總結」）：
+// 投影片是固定 16:9 且 .sbody overflow:hidden，展開後的清單超出底邊就被切掉（2026-12-02 作者回報）。
+// 處理：該張投影片有展開項時，內容區可捲動；展開時自動捲到清單；同一張只展開一項，避免太長。
+// 用 document 的 capture 監聽 toggle（toggle 不冒泡），不改原始檔。
+const QA_STYLE =
+  '<style id="lm-qa-scroll">.slide:has(details[open]) .sbody{overflow-y:auto;overscroll-behavior:contain}</style>';
+const QA_SCRIPT =
+  '<script id="lm-qa-scroll-js">document.addEventListener("toggle",function(e){var d=e.target;' +
+  'if(!d||d.tagName!=="DETAILS"||!d.open)return;var s=d.closest(".slide")||document;' +
+  's.querySelectorAll("details[open]").forEach(function(o){if(o!==d)o.open=false;});' +
+  'requestAnimationFrame(function(){d.scrollIntoView({block:"nearest",behavior:"smooth"});});},true);</script>';
+
+export function fixDetails(html: string): string {
+  if (html.includes('lm-qa-scroll')) return html;
+  const out = /<\/head>/i.test(html) ? html.replace(/<\/head>/i, QA_STYLE + '</head>') : QA_STYLE + html;
+  return /<\/body>/i.test(out) ? out.replace(/<\/body>(?![\s\S]*<\/body>)/i, QA_SCRIPT + '</body>') : out + QA_SCRIPT;
+}
+
 export function stripPrint(html: string): string {
   let out = html.replace(/<button\b[^>]*onclick="[^"]*print\(\)[^"]*"[^>]*>[\s\S]*?<\/button>/gi, '');
   out = /<\/head>/i.test(out) ? out.replace(/<\/head>/i, NO_PRINT_STYLE + '</head>') : NO_PRINT_STYLE + out;
