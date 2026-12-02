@@ -22,7 +22,7 @@
 .lm-part.is-public { border-top-color: var(--secondary); }
 .lm-part small { display: block; color: var(--muted); font-weight: 700; letter-spacing: .08em; }
 .lm-part b { display: block; font-size: 1.1rem; margin: 2px 0 6px; }
-.lm-part span { font-size: .9rem; color: var(--ink-soft); }
+.lm-part > span { font-size: .9rem; color: var(--ink-soft); }  /* 只套標語；不可用 .lm-part span，會蓋掉「公開」徽章的白字 */
 
 /* 章列表（篇頁） */
 .lm-chlist { display: grid; gap: 12px; }
