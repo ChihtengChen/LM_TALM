@@ -69,6 +69,7 @@
 .lm-file-msg:empty { display: none; }
 .lm-file .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
 .lm-viewer-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.lm-viewer [hidden] { display: none; }  /* .btn 的 display:inline-block 會蓋過 hidden 屬性 */
 .lm-viewer-msg { color: var(--muted); font-size: .9rem; }
 .lm-viewer-frame { margin-top: 12px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
 .lm-viewer-frame iframe { display: block; width: 100%; height: min(80vh, 760px); border: 0; }
