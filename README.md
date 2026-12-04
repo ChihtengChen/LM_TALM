@@ -37,7 +37,7 @@ npm test               # 名單同步與授權期間的單元測試（移植自�
 
 ## 教師名單
 
-`scripts/teachers.csv` 是唯一來源（不進版控，範例 `teachers.sample.csv`）：
+`scripts/lm_teachers.csv` 是唯一來源（不進版控，範例 `teachers.sample.csv`）：
 
 ```bash
 node scripts/invite_teachers.mjs            # 建帳號＋更新名單（只印出 CSV 沒有的人）

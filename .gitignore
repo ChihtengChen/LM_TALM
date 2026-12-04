@@ -32,6 +32,7 @@ _scaffold.tgz
 
 # 種子教師名單（含個資，勿進版控；保留 teachers.sample.csv 範例）
 scripts/teachers.csv
+scripts/lm_teachers.csv
 
 # brainstorm 視覺陪跑暫存
 .superpowers/

@@ -31,7 +31,7 @@ create table if not exists public.lm_allowed_teachers (
 );
 
 comment on table public.lm_allowed_teachers is
-  '首部曲《物流運籌管理》授權教師。唯一來源是 site-member/scripts/teachers.csv，以 invite_teachers.mjs 同步。';
+  '首部曲《物流運籌管理》授權教師。唯一來源是 site-member/scripts/lm_teachers.csv，以 invite_teachers.mjs 同步。';
 
 alter table public.lm_allowed_teachers enable row level security;
 

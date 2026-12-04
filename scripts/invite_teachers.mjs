@@ -8,9 +8,9 @@
  * 作法沿用 ProbStat 課程網站的 seed_students.mjs：正向補齊、反向列差異，
  * 而「移除」永遠要多帶一個旗標才會真的動手。
  *
- *   node scripts/invite_teachers.mjs scripts/teachers.csv --check    # 只驗 CSV 格式，不連線、不寫入
- *   node scripts/invite_teachers.mjs scripts/teachers.csv            # 補齊；只列出名單多出來的人，不停用
- *   node scripts/invite_teachers.mjs scripts/teachers.csv --prune    # 補齊 ＋ 把多出來的人 active=false
+ *   node scripts/invite_teachers.mjs scripts/lm_teachers.csv --check    # 只驗 CSV 格式，不連線、不寫入
+ *   node scripts/invite_teachers.mjs scripts/lm_teachers.csv            # 補齊；只列出名單多出來的人，不停用
+ *   node scripts/invite_teachers.mjs scripts/lm_teachers.csv --prune    # 補齊 ＋ 把多出來的人 active=false
  *   （--revoke 在首部曲版已停用：Auth 與二部曲共用，刪帳號會影響二部曲）
  *
  * 正向（CSV → Supabase）每一列做兩件事：
@@ -271,7 +271,7 @@ async function main() {
   }
 
   const prune = args.includes('--prune');
-  const csvPath = args.find((a) => !a.startsWith('--')) || 'scripts/teachers.csv';
+  const csvPath = args.find((a) => !a.startsWith('--')) || 'scripts/lm_teachers.csv';
 
   // 先讀 CSV 再要金鑰：格式錯、檔名打錯這類問題最常見，
   // 讓它們在還沒翻出 service_role 金鑰之前就報出來。

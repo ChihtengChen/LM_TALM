@@ -9,7 +9,7 @@
 --   （lm_allowed_teachers 加一欄、新增 lm_can_download()、改寫 lm-protected 的讀取政策），
 --   二部曲的 allowed_teachers／admins／quiz-bank 等一律不動。
 -- ⚠ 整份貼進 SQL Editor 一次執行。可重複執行。
--- 執行後，再跑一次 node scripts/invite_teachers.mjs scripts/teachers.csv 把 CSV 的值寫進來。
+-- 執行後，再跑一次 node scripts/invite_teachers.mjs scripts/lm_teachers.csv 把 CSV 的值寫進來。
 
 -- 1) 欄位：既有的人一律預設可下載（與 CSV 空白＝1 一致）
 alter table public.lm_allowed_teachers
