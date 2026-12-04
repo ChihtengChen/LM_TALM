@@ -26,8 +26,8 @@ import ErrataCard from '../components/ErrataCard.astro';
         <li><b>書籍教學採用評估</b>：全華圖書業務<br />
           <a href="https://www.chwa.com.tw/newUN/#/contactUs" target="_blank" rel="noopener">全華圖書 聯絡我們 ↗</a></li>
         <li><b>證照輔導推廣評估</b>：宇柏資訊 Annie<br />
-          <a href="mailto:annie@mail.ipacs.com.tw">annie@mail.ipacs.com.tw</a></li>
-        <li><b>其他相關聯繫</b>：<a href="mailto:service@ctone.com.tw">service@ctone.com.tw</a></li>
+          <a href="mailto:annie@mail.ipacs.com.tw">annie@mail.ipacs.com.tw</a> <button type="button" class="btn ghost lm-copy" data-copy="annie@mail.ipacs.com.tw" aria-label="複製 annie@mail.ipacs.com.tw">複製</button></li>
+        <li><b>其他相關聯繫</b>：<a href="mailto:service@ctone.com.tw">service@ctone.com.tw</a> <button type="button" class="btn ghost lm-copy" data-copy="service@ctone.com.tw" aria-label="複製 service@ctone.com.tw">複製</button></li>
       </ol>
     </div>
     <div style="margin-top:24px"><ErrataCard /></div>
@@ -62,10 +62,27 @@ import ErrataCard from '../components/ErrataCard.astro';
       });
     }
   </script>
+
+  <script>
+    // 電腦沒設定預設郵件程式時 mailto 會沒反應，提供一鍵複製
+    document.querySelectorAll<HTMLButtonElement>('.lm-copy').forEach((b) => {
+      b.addEventListener('click', async () => {
+        const text = b.dataset.copy!;
+        try {
+          await navigator.clipboard.writeText(text);
+          b.textContent = '已複製';
+        } catch {
+          window.prompt('請複製以下 email：', text);
+        }
+        setTimeout(() => { b.textContent = '複製'; }, 2000);
+      });
+    });
+  </script>
 </BaseLayout>
 
 <style>
   .lm-apply h2 { font-size: 1.1rem; margin: 0 0 8px; }
   .lm-apply ol { margin: 0; padding-left: 1.4em; }
   .lm-apply li { margin: 8px 0; line-height: 1.7; }
+  .lm-copy { padding: 2px 10px; font-size: .85rem; margin-left: 6px; vertical-align: middle; }
 </style>
