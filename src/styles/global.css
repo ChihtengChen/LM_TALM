@@ -165,7 +165,7 @@ a.card:hover { text-decoration: none; border-color: var(--primary); box-shadow: 
 .section-nav::before {
   content: "本章目錄"; display: block; position: sticky; top: 0;
   margin: 0 0 8px; padding: 10px 16px;
-  background: var(--primary); color: #fff;
+  background: var(--primaryDeep); color: #fff;
   font-size: .9rem; font-weight: 800; letter-spacing: .08em;
 }
 .section-nav ol { list-style: none; padding-left: 0; margin: 0; }
@@ -186,7 +186,7 @@ a.card:hover { text-decoration: none; border-color: var(--primary); box-shadow: 
 }
 .block > h2::before {
   content: attr(data-label); flex: none;
-  background: var(--primary); color: #fff;
+  background: var(--primaryDeep); color: #fff;
   font-size: .72rem; font-weight: 800; letter-spacing: .06em;
   padding: 4px 9px; border-radius: 5px;
 }
@@ -313,7 +313,7 @@ table.glossary td.en { color: var(--color-dx-dark); }
 /* ---- 核心議題 ---- */
 ol.core-issues { padding-left: 0; list-style: none; counter-reset: ci; }
 ol.core-issues li { counter-increment: ci; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px 12px 46px; margin: 10px 0; position: relative; }
-ol.core-issues li::before { content: counter(ci); position: absolute; left: 12px; top: 12px; width: 24px; height: 24px; background: var(--primary); color: #fff; border-radius: 50%; text-align: center; font-weight: 700; font-size: .9rem; line-height: 24px; }
+ol.core-issues li::before { content: counter(ci); position: absolute; left: 12px; top: 12px; width: 24px; height: 24px; background: var(--primaryDeep); color: #fff; border-radius: 50%; text-align: center; font-weight: 700; font-size: .9rem; line-height: 24px; }
 
 /* ---- 反思題與 AIBILA Prompt Box ---- */
 .reflect-intro { color: var(--ink-soft); max-width: var(--measure); }

@@ -9,7 +9,7 @@
 
 /* 考試徽章 */
 .lm-exam { display: inline-block; font-size: .78rem; font-weight: 800; padding: 1px 10px; border-radius: 999px; line-height: 1.7; white-space: nowrap; }
-.lm-exam.must { background: var(--primary); color: #fff; }
+.lm-exam.must { background: var(--primaryDeep); color: #fff; }
 .lm-exam.opt { background: var(--accent); color: var(--ink); }
 .lm-exam.ext { background: var(--bg-soft); color: var(--ink-soft); border: 1px solid var(--line); }
 .lm-new { display: inline-block; font-size: .78rem; font-weight: 800; padding: 1px 10px; border-radius: 999px; background: var(--accent); color: var(--ink); }
@@ -45,7 +45,7 @@
 .lm-secs { list-style: none; padding: 0; margin: 0; }
 .lm-secs li { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
 .lm-secs li:last-child { border-bottom: 0; }
-.lm-secs .no { grid-row: span 2; align-self: start; min-width: 52px; text-align: center; font-size: .85rem; font-weight: 800; color: #fff; background: var(--primary); border-radius: 5px; padding: 1px 6px; }
+.lm-secs .no { grid-row: span 2; align-self: start; min-width: 52px; text-align: center; font-size: .85rem; font-weight: 800; color: #fff; background: var(--primaryDeep); border-radius: 5px; padding: 1px 6px; }
 .lm-secs .kw { font-size: .88rem; color: var(--ink-soft); }
 .lm-q { background: var(--primary-light); border-left: 6px solid var(--primary); border-radius: 0 10px 10px 0; padding: 12px 16px; margin: 14px 0 0; }
 .lm-case { background: #FFF8EC; border: 1px solid var(--accent); border-radius: 10px; padding: 12px 16px; margin-top: 12px; }

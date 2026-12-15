@@ -82,21 +82,22 @@
 /* ============================================================
  * 首部曲《物流運籌管理》第三版：本書識別色
  * 與二部曲、課程站共用上面整套 course-publishing 變數，只覆寫主色一族
- * （同 Book_LM/shared/tokens.css 第 2 段：--primary #A63D40）
+ * 2026-12-15 依品牌檔 v0.2：主色由磚紅 #A63D40 改回母色焦赭（同 Book_LM/shared/tokens.css 第 2 段）
  * ============================================================ */
 :root {
-  --primary: #A63D40;          /* 磚紅：色條、標題列；白字對比約 6.4：1 */
-  --primary-light: #F7E4E3;
-  --color-dx: #A63D40;         /* 主色當文字用（白底對比 ≥ 4.5） */
-  --color-dx-dark: #86302F;
-  --allen: #A63D40;
-  --band-bg: #FBEDEC;
-  --band-bd: #F0CFCD;
+  --primary: #E76F51;          /* 焦赭：只當圖形、色條、大字；白字對比僅 3.09 */
+  --primaryDeep: #B8472B;      /* 深赭：白色小字的底、主色小字（白字 5.28、暖白底 5.08） */
+  --primary-light: #FBE7E0;
+  --color-dx: var(--primaryDeep); /* 主色當文字用（沿用舊變數名） */
+  --color-dx-dark: #9C3B22;
+  --allen: var(--primaryDeep);
+  --band-bg: #FDF0EA;
+  --band-bd: #F5D3C6;
 
   /* CH13 雙軸（已對齊品牌檔 v0.2 第 2.5 節：DX #2F6690、SX #2A9D8F） */
   --lm-dx: #2F6690;
   --lm-sx: #2A9D8F;
 
-  /* 原寫死在 global.css 的證照徽章底色，收進變數（值不變；白字對比 5.44） */
-  --badge-cert: #c0392b;
+  /* 證照徽章底色：原寫死 #c0392b，與主色同屬強調紅，改跟深赭（白字 5.28）；目前無頁面使用 */
+  --badge-cert: var(--primaryDeep);
 }
