@@ -38,7 +38,7 @@ const notes: Record<string, string> = {
           <p>選擇題 533 題、簡答題 153 題。學生版不含解答，可直接發給學生練習；教師版與詳解請留在教師端。
              檔案存放於私有空間、不隨網站發佈，按下「下載」才以你的登入身分取回。</p>
           <div class="lm-files">{files.map((it) => <ProtectedFile item={it} note={notes[it.key]} />)}</div>
-          <p style="margin-top:12px;color:var(--muted)">題目與頁碼的勘誤，見「勘誤與補充」。</p>
+          <p style="margin-top:12px;color: var(--ink-soft)">題目與頁碼的勘誤，見「勘誤與補充」。</p>
         </div>
       </section>
 

@@ -57,7 +57,7 @@ export const PART_TAGLINES: Record<number, string> = {
   2: '從系統、物流中心到倉儲與配送，建立操作認知',
   3: '物流資訊與設備，提升技術視野',
   4: '管理、規劃、全球運籌與職涯，拓展策略視野',
-  5: '7 家物流服務案例＋2 篇競爭力專文，對照在地實務',
+  5: '2 篇競爭力專文＋7 家物流服務案例，對照在地實務',
 };
 
 export const EXAM_CLASS: Record<string, string> = { 必考: 'must', 選考: 'opt', 延伸: 'ext' };

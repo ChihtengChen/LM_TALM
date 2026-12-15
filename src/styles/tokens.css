@@ -70,6 +70,11 @@
   --shadow: 0 2px 12px rgba(38, 70, 83, .07);
   --shadow-lift: 0 10px 24px rgba(38, 70, 83, .12);
 
+  /* 動效（交接包 4-1、4-2）：UI 動畫 ≤ 300ms、ease-out */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-fast: 160ms;
+  --dur-base: 200ms;
+
   /* 主視覺頂端的三色帶 */
   --tricolor: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary));
 }
@@ -88,7 +93,10 @@
   --band-bg: #FBEDEC;
   --band-bd: #F0CFCD;
 
-  /* CH13 雙軸 */
+  /* CH13 雙軸（已對齊品牌檔 v0.2 第 2.5 節：DX #2F6690、SX #2A9D8F） */
   --lm-dx: #2F6690;
   --lm-sx: #2A9D8F;
+
+  /* 原寫死在 global.css 的證照徽章底色，收進變數（值不變；白字對比 5.44） */
+  --badge-cert: #c0392b;
 }

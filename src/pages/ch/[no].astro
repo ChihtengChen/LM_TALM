@@ -25,7 +25,7 @@ const figSrc = c.figure ? withBase(c.figure.file) : '';
       <div class="meta">
         <span class={`lm-exam ${EXAM_CLASS[c.exam]}`}>TALM {c.exam}</span>
         {c.special && <span class="lm-new">{c.special}</span>}
-        {c.pages && <span style="color:var(--muted)">課本 {c.pages}</span>}
+        {c.pages && <span style="color: var(--ink-soft)">課本 {c.pages}</span>}
       </div>
       {c.subtitle && <p class="lead">{c.subtitle}</p>}
     </div>
