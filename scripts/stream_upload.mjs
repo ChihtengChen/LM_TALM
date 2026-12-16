@@ -7,7 +7,7 @@
  *   node scripts/stream_upload.mjs --only CH05   只處理某一章
  *
  * 每支影片上傳後設定：
- *   allowedOrigins = ['chihtengchen.github.io']   只能在本站（GitHub Pages）嵌入播放
+ *   allowedOrigins = github.io＋ctone.com.tw＋*.ctone.com.tw   只能在本站（GitHub Pages）與日後的 ctone.com.tw 嵌入播放
  *   requireSignedURLs = false                     GitHub Pages 無後端可簽章；改以允許來源限制（同二部曲）
  *   不開啟下載（Stream 預設即不產生下載檔）
  *
@@ -22,7 +22,7 @@ import { loadDevVars } from './devvars.mjs';
 
 loadDevVars();
 const DATA = new URL('../src/data/videos.json', import.meta.url);
-const ORIGINS = ['chihtengchen.github.io'];
+const ORIGINS = ['chihtengchen.github.io', 'ctone.com.tw', '*.ctone.com.tw'];
 const args = process.argv.slice(2);
 const dry = args.includes('--dry-run');
 const oi = args.indexOf('--only');

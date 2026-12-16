@@ -1,5 +1,5 @@
 {
-  "_note": "各章影音（Cloudflare Stream）。uid 填入後章頁才會出現播放器；allowedOrigins 只填 chihtengchen.github.io、不開放下載。file＝影音_v3 內原始檔名（上傳對照用）。",
+  "_note": "各章影音（Cloudflare Stream）。uid 填入後章頁才會出現播放器；allowedOrigins＝chihtengchen.github.io、ctone.com.tw、*.ctone.com.tw、不開放下載。file＝影音_v3 內原始檔名（上傳對照用）。",
   "host": "https://customer-a0y7846gpz552jlp.cloudflarestream.com/",
   "chapters": {
     "CH01": {
