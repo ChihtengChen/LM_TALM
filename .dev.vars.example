@@ -18,3 +18,7 @@ LM_SOURCE_DIR=G:/我的雲端硬碟/3.TALM/TALM_物流運籌管理/全華版_第
 
 # 影音與自學版的本機來源資料夾（protected.json 中 root=media 的項目，src 相對於此；例：…/TALM物流運籌管理第三版改版專案/影音_v3）
 LM_MEDIA_DIR=
+
+# Cloudflare Stream（scripts/stream_upload.mjs；權杖只勾 Account → Stream → Edit）
+CF_ACCOUNT_ID=
+CF_STREAM_TOKEN=
