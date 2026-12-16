@@ -3,6 +3,7 @@
 -- 規則：bucket lm-protected 內 admin/ 開頭的物件，只有 is_admin() 為 true 的帳號讀得到；
 --       授權教師（不論 can_download）一律讀不到。其餘物件維持 lm_can_download.sql 的規則：
 --         教學網頁 chapters/chNN/teaching.html → 有效授權教師
+--         自學版   chapters/chNN/selfstudy.html → 有效授權教師（2026-12-16，見 lm_selfstudy.sql）
 --         其他檔案                            → 有效授權教師且 can_download
 --
 -- 目前 admin/ 只有：admin/exercise-solutions.xlsx（習題詳解完整版，含校訂紀錄）
@@ -28,6 +29,7 @@ using (
       and public.is_lm_teacher(auth.jwt() ->> 'email')
       and (
         name like 'chapters/%/teaching.html'
+        or name like 'chapters/%/selfstudy.html'   -- 自學版線上開啟（2026-12-16）
         or public.lm_can_download(auth.jwt() ->> 'email')
       )
     )

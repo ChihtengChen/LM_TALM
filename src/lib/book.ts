@@ -29,7 +29,9 @@ export type Part = {
 };
 export type ProtectedItem = {
   key: string;
-  kind: 'teaching' | 'slides' | 'quiz' | 'errata';
+  kind: 'teaching' | 'slides' | 'quiz' | 'errata' | 'selfstudy';
+  /** 上傳腳本用：'media' ＝ src 相對 LM_MEDIA_DIR（影音_v3），省略＝相對 LM_SOURCE_DIR */
+  root?: 'media';
   ch?: string;
   label: string;
   filename: string;

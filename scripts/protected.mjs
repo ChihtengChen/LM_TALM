@@ -2,16 +2,16 @@
 /**
  * 受保護素材 → Supabase 私有 bucket（lm-protected）。
  *
- * 清單：src/data/protected.json（key＝bucket 內路徑，ASCII；src＝相對 LM_SOURCE_DIR 的原始檔）
+ * 清單：src/data/protected.json（key＝bucket 內路徑，ASCII；src＝相對 LM_SOURCE_DIR 的原始檔；"root": "media" 的項目改相對 LM_MEDIA_DIR）
  *
  *   npm run protected:push   上傳（同 key 覆蓋）
  *   npm run protected:list   列出 bucket 現況與清單差異
- *   node scripts/protected.mjs push --kind teaching   只上傳某一類（teaching／slides／quiz／errata）
+ *   node scripts/protected.mjs push --kind teaching   只上傳某一類（teaching／slides／quiz／errata／selfstudy）
  *
  * 與二部曲 assets.mjs 的差異：只有 push，沒有 pull。
  * 受保護素材絕不下載進 public/ 或 dist/——那會讓它們隨 GitHub Pages 公開。
  *
- * 機密：SUPABASE_URL、SUPABASE_SERVICE_ROLE_KEY、LM_SOURCE_DIR 放 .dev.vars（見 .dev.vars.example）。
+ * 機密：SUPABASE_URL、SUPABASE_SERVICE_ROLE_KEY、LM_SOURCE_DIR、LM_MEDIA_DIR 放 .dev.vars（見 .dev.vars.example）。
  */
 import { createClient } from '@supabase/supabase-js';
 import { readFile, stat } from 'node:fs/promises';
@@ -26,6 +26,7 @@ const BUCKET = manifest.bucket;
 const url = (process.env.SUPABASE_URL || '').replace(/^(https:\/\/[^/]+).*$/, '$1');
 const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const srcDir = process.env.LM_SOURCE_DIR;
+const mediaDir = process.env.LM_MEDIA_DIR;   // 影音_v3（自學版 HTML）
 const cmd = process.argv[2];
 
 if (cmd !== 'push' && cmd !== 'list') {
@@ -92,7 +93,12 @@ if (cmd === 'push') {
     process.exit(1);
   }
   for (const it of items) {
-    const file = join(srcDir, it.src);
+    const root = it.root === 'media' ? mediaDir : srcDir;
+    if (!root) {
+      failed.push(`${it.key}：缺少 ${it.root === 'media' ? 'LM_MEDIA_DIR' : 'LM_SOURCE_DIR'}`);
+      continue;
+    }
+    const file = join(root, it.src);
     try {
       await stat(file);
     } catch {

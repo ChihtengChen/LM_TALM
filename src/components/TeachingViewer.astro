@@ -2,21 +2,27 @@
 // 本章教學網頁（種子教師包，含投影模式）。
 // 內含課本原圖擷取 → 只放私有 bucket；按下按鈕才以登入者身分取回，在本分頁以 blob 顯示。
 // 不預先載入：每章 0.3–2.7 MB，教師點了才下載。
+// 自學版（kind=selfstudy）共用本元件，只換按鈕文字與提示。
 import type { ProtectedItem } from '../lib/book';
-interface Props { item: ProtectedItem }
-const { item } = Astro.props;
+interface Props { item: ProtectedItem; label?: string; tip?: string; title?: string }
+const {
+  item,
+  label = '開啟本章教學網頁',
+  tip = '教學網頁內含投影模式：方向鍵或空白鍵翻頁，Esc 離開。',
+  title = `${item.ch} 教學網頁`,
+} = Astro.props;
 ---
 <div class="lm-viewer" data-key={item.key}>
   <div class="lm-viewer-bar">
-    <button type="button" class="btn primary" data-act="load">開啟本章教學網頁</button>
+    <button type="button" class="btn primary" data-act="load">{label}</button>
     <button type="button" class="btn" data-act="full">全螢幕</button>
     <button type="button" class="btn" data-act="tab">在新分頁開啟</button>
     <span class="lm-viewer-msg" aria-live="polite"></span>
   </div>
   <div class="lm-viewer-frame" hidden>
-    <iframe title={`${item.ch} 教學網頁`} allowfullscreen></iframe>
+    <iframe title={title} allowfullscreen allow="autoplay; fullscreen"></iframe>
   </div>
-  <p class="lm-viewer-tip">教學網頁內含投影模式：方向鍵或空白鍵翻頁，Esc 離開。</p>
+  <p class="lm-viewer-tip">{tip}</p>
 </div>
 
 <script>

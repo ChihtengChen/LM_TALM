@@ -15,3 +15,6 @@ SUPABASE_SERVICE_ROLE_KEY=
 
 # 受保護素材的本機來源資料夾（protected.mjs push 依 src/data/protected.json 的 src 相對於此）
 LM_SOURCE_DIR=G:/我的雲端硬碟/3.TALM/TALM_物流運籌管理/全華版_第三版/TALM物流運籌管理第三版改版專案
+
+# 影音與自學版的本機來源資料夾（protected.json 中 root=media 的項目，src 相對於此；例：…/TALM物流運籌管理第三版改版專案/影音_v3）
+LM_MEDIA_DIR=

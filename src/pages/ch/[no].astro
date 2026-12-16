@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TeachingViewer from '../../components/TeachingViewer.astro';
 import ProtectedFile from '../../components/ProtectedFile.astro';
+import ChapterVideos from '../../components/ChapterVideos.astro';
 import { withBase, chapterHref, partHref } from '../../lib/paths';
 import { CHAPTERS, PART_NUM, EXAM_CLASS, protectedFor } from '../../lib/book';
 
@@ -15,6 +16,7 @@ const { c, prev, next } = Astro.props;
 const mode = import.meta.env.PUBLIC_APP_MODE || 'local';
 const teaching = protectedFor(c.code, 'teaching');
 const slides = protectedFor(c.code, 'slides');
+const selfstudy = protectedFor(c.code, 'selfstudy');
 const figSrc = c.figure ? withBase(c.figure.file) : '';
 ---
 <BaseLayout title={`${c.code} ${c.title}｜物流運籌管理 第三版`}>
@@ -77,6 +79,28 @@ const figSrc = c.figure ? withBase(c.figure.file) : '';
         <p class="lm-local-note">本機版不含受保護素材。教學網頁與 PPTX 請登入線上版取用。</p>
       )}
     </div>
+  </section>
+
+  <section class="band container">
+    <h2>影音與自學 <span class="lm-lock">授權教師</span></h2>
+    {mode === 'public' ? (
+      <>
+        <ChapterVideos code={c.code} />
+        {selfstudy && (
+          <div class="lm-selfstudy">
+            <h3>自學版：Allen 老師聲音分身陪讀</h3>
+            <p>旁白自動播放、逐步動畫與字幕，最後以快問快答檢查吸收；可在課堂播放，也可下載後上傳 TronClass 供學生自學。</p>
+            <TeachingViewer item={selfstudy} label="開啟本章自學版" title={`${c.code} 自學版`}
+              tip="自學版約 11–16 MB（旁白已內嵌），開啟需稍候幾秒。操作：空白鍵 播放／暫停、← → 上一步／下一步、S 字幕、F 全螢幕。" />
+            <div class="lm-files" style="margin-top:16px">
+              <ProtectedFile item={selfstudy} note="單一 HTML 檔，雙擊即可離線開啟，可上傳 TronClass" />
+            </div>
+          </div>
+        )}
+      </>
+    ) : (
+      <p class="lm-local-note">本機版不含影音與自學版，請登入線上版取用。</p>
+    )}
   </section>
 
   <section class="band container">

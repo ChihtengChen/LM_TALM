@@ -1,0 +1,162 @@
+{
+  "_note": "各章影音（Cloudflare Stream）。uid 填入後章頁才會出現播放器；allowedOrigins 只填 chihtengchen.github.io、不開放下載。file＝影音_v3 內原始檔名（上傳對照用）。",
+  "host": "https://customer-a0y7846gpz552jlp.cloudflarestream.com/",
+  "chapters": {
+    "CH01": {
+      "main": {
+        "file": "CH01_物流運籌導論_影音.mp4",
+        "d": "20:06",
+        "uid": null
+      },
+      "quiz": {
+        "file": "CH01_物流運籌導論_快問快答與重點提醒.mp4",
+        "d": "4:17",
+        "uid": null
+      }
+    },
+    "CH02": {
+      "main": {
+        "file": "CH02_物流業現況與發展_影音.mp4",
+        "d": "17:49",
+        "uid": null
+      },
+      "quiz": {
+        "file": "CH02_物流業現況與發展_快問快答與重點提醒.mp4",
+        "d": "4:03",
+        "uid": null
+      }
+    },
+    "CH03": {
+      "main": {
+        "file": "CH03_物流系統與功能_影音.mp4",
+        "d": "16:47",
+        "uid": null
+      },
+      "quiz": {
+        "file": "CH03_物流系統與功能_快問快答與重點提醒.mp4",
+        "d": "3:58",
+        "uid": null
+      }
+    },
+    "CH04": {
+      "main": {
+        "file": "CH04_物流中心運作_影音.mp4",
+        "d": "19:19",
+        "uid": null
+      },
+      "quiz": {
+        "file": "CH04_物流中心運作_快問快答與重點提醒.mp4",
+        "d": "3:59",
+        "uid": null
+      }
+    },
+    "CH05": {
+      "main": {
+        "file": "CH05_倉儲作業_影音.mp4",
+        "d": "17:32",
+        "uid": null
+      },
+      "quiz": {
+        "file": "CH05_倉儲作業_快問快答與重點提醒.mp4",
+        "d": "3:52",
+        "uid": null
+      }
+    },
+    "CH06": {
+      "main": {
+        "file": "CH06_配送作業_影音.mp4",
+        "d": "18:18",
+        "uid": null
+      },
+      "quiz": {
+        "file": "CH06_配送作業_快問快答與重點提醒.mp4",
+        "d": "4:00",
+        "uid": null
+      }
+    },
+    "CH07": {
+      "main": {
+        "file": "CH07_物流資訊與相關技術_影音.mp4",
+        "d": "20:53",
+        "uid": null
+      },
+      "quiz": {
+        "file": "CH07_物流資訊與相關技術_快問快答與重點提醒.mp4",
+        "d": "4:03",
+        "uid": null
+      }
+    },
+    "CH08": {
+      "main": {
+        "file": "CH08_物流相關設備_影音.mp4",
+        "d": "19:22",
+        "uid": null
+      },
+      "quiz": {
+        "file": "CH08_物流相關設備_快問快答與重點提醒.mp4",
+        "d": "4:03",
+        "uid": null
+      }
+    },
+    "CH09": {
+      "main": {
+        "file": "CH09_物流綜合管理_影音.mp4",
+        "d": "24:11",
+        "uid": null
+      },
+      "quiz": {
+        "file": "CH09_物流綜合管理_快問快答與重點提醒.mp4",
+        "d": "4:06",
+        "uid": null
+      }
+    },
+    "CH10": {
+      "main": {
+        "file": "CH10_物流中心規劃與設計_影音.mp4",
+        "d": "23:48",
+        "uid": null
+      },
+      "quiz": {
+        "file": "CH10_物流中心規劃與設計_快問快答與重點提醒.mp4",
+        "d": "4:03",
+        "uid": null
+      }
+    },
+    "CH11": {
+      "main": {
+        "file": "CH11_全球運籌_影音.mp4",
+        "d": "23:49",
+        "uid": null
+      },
+      "quiz": {
+        "file": "CH11_全球運籌_快問快答與重點提醒.mp4",
+        "d": "4:02",
+        "uid": null
+      }
+    },
+    "CH12": {
+      "main": {
+        "file": "CH12_物流運籌職能與職涯發展_影音.mp4",
+        "d": "19:01",
+        "uid": null
+      },
+      "quiz": {
+        "file": "CH12_物流運籌職能與職涯發展_快問快答與重點提醒.mp4",
+        "d": "2:23",
+        "uid": null
+      }
+    },
+    "CH13": {
+      "main": {
+        "file": "CH13_雙軸轉型_影音.mp4",
+        "d": "24:34",
+        "uid": null
+      },
+      "quiz": {
+        "file": "CH13_雙軸轉型_快問快答與重點提醒.mp4",
+        "d": "4:16",
+        "uid": null
+      }
+    }
+  }
+}

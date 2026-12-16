@@ -48,6 +48,7 @@ using (
       and public.is_lm_teacher(auth.jwt() ->> 'email')
       and (
         name like 'chapters/%/teaching.html'
+        or name like 'chapters/%/selfstudy.html'   -- 自學版線上開啟（2026-12-16）
         or public.lm_can_download(auth.jwt() ->> 'email')
       )
     )

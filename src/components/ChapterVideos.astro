@@ -1,0 +1,65 @@
+---
+// 各章影音（Cloudflare Stream）：主影音＋快問快答與重點提醒，兩個分頁切換。
+// 資料：src/data/videos.json（uid 為 null 時顯示「影片上架中」）。
+// 只串流、不提供下載；Stream 端 allowedOrigins 只允許 chihtengchen.github.io，
+// 所以影片無法嵌到其他網站播放。章頁本身需登入（AuthGuard）。
+import videos from '../data/videos.json';
+interface Props { code: string }
+const { code } = Astro.props;
+type V = { file: string; d: string; uid: string | null };
+const ch = (videos.chapters as Record<string, { main?: V; quiz?: V }>)[code] ?? {};
+const tabs = [
+  { id: 'main', label: '本章影音', sub: 'Allen 老師聲音分身重點解說', v: ch.main },
+  { id: 'quiz', label: '快問快答與重點提醒', sub: '課後自我檢核', v: ch.quiz },
+].filter((t) => t.v);
+const src = (uid: string) =>
+  `${videos.host}${uid}/iframe?preload=metadata&poster=${encodeURIComponent(`${videos.host}${uid}/thumbnails/thumbnail.jpg?time=8s`)}`;
+const first = tabs.find((t) => t.v!.uid);
+---
+{tabs.length > 0 && (
+  <div class="lm-video">
+    <div class="lm-video-tabs" role="tablist" aria-label={`${code} 影音`}>
+      {tabs.map((t) => (
+        <button type="button" role="tab" class="lm-video-tab"
+          aria-selected={t === first ? 'true' : 'false'}
+          data-uid={t.v!.uid ?? ''} disabled={!t.v!.uid}>
+          <b>{t.label}</b><span>{t.v!.d}　{t.v!.uid ? t.sub : '影片上架中'}</span>
+        </button>
+      ))}
+    </div>
+    {first ? (
+      <div class="lm-video-screen">
+        <iframe src={src(first.v!.uid!)} title={`${code} ${first.label}`} loading="lazy"
+          allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;" allowfullscreen></iframe>
+      </div>
+    ) : (
+      <p class="lm-video-pending">本章影片上架中；可先使用下方的自學版。</p>
+    )}
+  </div>
+)}
+
+<script define:vars={{ host: videos.host }}>
+  document.querySelectorAll('.lm-video').forEach((box) => {
+    const frame = box.querySelector('iframe');
+    box.querySelectorAll('.lm-video-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const uid = tab.dataset.uid;
+        if (!uid || !frame) return;
+        box.querySelectorAll('.lm-video-tab').forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+        frame.src = `${host}${uid}/iframe?autoplay=true&poster=${encodeURIComponent(`${host}${uid}/thumbnails/thumbnail.jpg?time=8s`)}`;
+        frame.title = tab.querySelector('b').textContent;
+      });
+    });
+  });
+</script>
+
+<style>
+  .lm-video-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .lm-video-tab { display: grid; text-align: left; gap: 2px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: inherit; cursor: pointer; }
+  .lm-video-tab span { font-size: .85rem; color: var(--muted); }
+  .lm-video-tab[aria-selected="true"] { border-color: var(--color-dx); box-shadow: inset 0 -3px 0 var(--color-dx); }
+  .lm-video-tab:disabled { cursor: default; opacity: .6; }
+  .lm-video-screen { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; border: 1px solid var(--line); }
+  .lm-video-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .lm-video-pending { padding: 18px; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); background: #fff; }
+</style>
