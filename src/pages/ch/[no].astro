@@ -17,6 +17,8 @@ const mode = import.meta.env.PUBLIC_APP_MODE || 'local';
 const teaching = protectedFor(c.code, 'teaching');
 const slides = protectedFor(c.code, 'slides');
 const selfstudy = protectedFor(c.code, 'selfstudy');
+// 自學版下載鈕：作者指示（2026-12-17）先隱藏，只提供線上開啟；要恢復改成 true
+const SELFSTUDY_DOWNLOAD = false;
 const figSrc = c.figure ? withBase(c.figure.file) : '';
 ---
 <BaseLayout title={`${c.code} ${c.title}｜物流運籌管理 第三版`}>
@@ -89,12 +91,14 @@ const figSrc = c.figure ? withBase(c.figure.file) : '';
         {selfstudy && (
           <div class="lm-selfstudy">
             <h3>自學版：Allen 老師聲音分身陪讀</h3>
-            <p>旁白自動播放、逐步動畫與字幕，最後以快問快答檢查吸收；可在課堂播放，也可下載後上傳 TronClass 供學生自學。</p>
+            <p>旁白自動播放、逐步動畫與字幕，最後以快問快答檢查吸收；可在課堂直接播放。</p>
             <TeachingViewer item={selfstudy} label="開啟本章自學版" title={`${c.code} 自學版`}
               tip="自學版約 11–16 MB（旁白已內嵌），開啟需稍候幾秒。操作：空白鍵 播放／暫停、← → 上一步／下一步、S 字幕、F 全螢幕。" />
-            <div class="lm-files" style="margin-top:16px">
-              <ProtectedFile item={selfstudy} note="單一 HTML 檔，雙擊即可離線開啟，可上傳 TronClass" />
-            </div>
+            {SELFSTUDY_DOWNLOAD && (
+              <div class="lm-files" style="margin-top:16px">
+                <ProtectedFile item={selfstudy} note="單一 HTML 檔，雙擊即可離線開啟，可上傳 TronClass" />
+              </div>
+            )}
           </div>
         )}
       </>
