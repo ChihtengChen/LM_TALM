@@ -47,22 +47,112 @@ const notes: Record<string, string> = {
           <p class="eyebrow">SETTINGS · <span class="zh">出題設定</span></p>
           <h2>填完按一下，拿到作答連結</h2>
           <QuizBuilder />
-
           <p class="callout note" style="margin-top:26px">
-            表單一律建立在教材擁有者的 Google 雲端硬碟，並自動把編輯權限共用給你填的 email。
-            <strong>作答連結是「知道網址就能填」</strong>——適合隨堂測驗，不適合有防弊需求的正式考試。
+            <strong>產生表單後，學生預設看不到分數與正確答案</strong>，需在表單上手動改一次設定，約 1 分鐘。
+            步驟與建議設定見下方<a href="#guide">「出題指引」</a>。
           </p>
 
-          <p class="callout note" style="margin-top:16px">
-            <strong>要讓作答者立刻看到分數，產生後需手動改一個設定。</strong>
-            Google 以程式建立的測驗，「發布成績」預設是<strong>稍後（手動批閱後）公布</strong>，
-            且「答錯的問題／正確答案／分數值」三個開關預設關閉；這幾項無法由程式代為設定。
-            請開啟表單 → 右上<strong>設定（齒輪）→ 測驗 → 發布成績</strong>，
-            改選「提交後立即公布成績」並打開上述三個開關。
-            不改也可以——成績照樣自動算好，由你批閱後再一次公布。
-          </p>
+        </div>
+      </section>
+
+      <section class="band" id="guide">
+        <div class="container qg">
+          <p class="eyebrow">GUIDE · <span class="zh">出題指引</span></p>
+          <h2>讓學生交卷後立即看到成績與正確答案</h2>
+          <p>表單已是測驗模式，送出後 Google 會自動批改；只要在每張新表單做一次約 1 分鐘的設定，
+             學生交卷後就能立刻看到分數與正確答案。</p>
+
+          <h3>解答會出現在三個地方</h3>
+          <p>題庫每章目前有單選 40 題、複選 8 題，每一題都有正解和解析；產生表單時，解析會一併寫進每一題的「回饋」。</p>
+          <div class="tbl-wrap">
+            <div class="tbl-body">
+              <table class="data">
+                <thead><tr><th scope="col">位置</th><th scope="col">內容</th><th scope="col">誰看得到</th></tr></thead>
+                <tbody>
+                  <tr><td><b>表單的答案設定</b></td><td>每題的正解與配分；複選題全對才給分</td><td>系統自動批改</td></tr>
+                  <tr><td><b>交卷後的成績頁</b></td><td>分數、答錯的問題、正確答案，以及每題回饋（「正解：X」＋解析，答對答錯都顯示）</td><td>學生（需依下方步驟開啟）</td></tr>
+                  <tr><td><b>教師答案卷</b></td><td>序、原題號、題型、配分、正解、題幹、解析</td><td>只有出題教師</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p><strong>教師答案卷的位置：</strong>按下「產生 Google 表單」後，結果下方的「本次答案卷」可展開，也可下載 CSV。
+             課堂講解時，可直接用答案卷裡的解析帶學生檢討。</p>
+
+          <details class="qg-fields">
+            <summary>出題頁面各欄位說明</summary>
+            <div class="tbl-wrap">
+              <div class="tbl-body">
+                <table class="data">
+                  <thead><tr><th scope="col">欄位</th><th scope="col">說明</th></tr></thead>
+                  <tbody>
+                    <tr><td><b>章別</b></td><td>第 1–11 章、第 13 章擇一</td></tr>
+                    <tr><td><b>單選／複選題數、每題分數</b></td><td>預設單選 10 題 × 2 分、複選 3 題 × 4 分，滿分 32 分；頁面會即時顯示滿分</td></tr>
+                    <tr><td><b>表單標題</b></td><td>學生在表單上方看到的名稱，建議寫明課程、章別與日期</td></tr>
+                    <tr><td><b>共用給師資（編輯權限）</b></td><td>填入的 email 會加為表單編輯者</td></tr>
+                    <tr><td><b>隨機打亂全部題序</b></td><td>不勾＝先單選、後複選</td></tr>
+                    <tr><td><b>需要登入 Google 帳號才能作答</b></td><td>勾選時自動記錄作答者 email；不勾時，表單會自動加一題必填的「姓名／學號」，成績才對得上人</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <h3>為什麼學生預設看不到成績</h3>
+          <p>Google 以程式建立的測驗，「發布成績」預設為<strong>稍後（手動審查之後）公布</strong>，
+             而「答錯的問題」「正確答案」「分數值」三個開關預設關閉。
+             這幾項 Google 沒有開放程式設定，只能由教師在每張表單上手動調整一次。</p>
+
+          <h3>設定步驟（每張新表單做一次，約 1 分鐘）</h3>
+          <ol class="qg-steps">
+            <li>開啟出題後拿到的「表單編輯連結」。</li>
+            <li>點表單上方的「設定」分頁，展開「測驗」。</li>
+            <li>「發布成績」改選<strong>「提交後立即公布」</strong>。</li>
+            <li>在「作答者可以查看」下，依需要打開「答錯的問題」「正確答案」「分數值」三個開關。</li>
+            <li>回到「問題」分頁，按右上「預覽」（眼睛圖示）自己作答一次，確認送出後看得到分數、正確答案與每題解析。</li>
+            <li>確認無誤後，再把「作答連結」發給學生。</li>
+          </ol>
+          <p class="callout note">設定只對這一張表單有效；下一次出題產生的新表單，要再做一次。
+             不改也可以：成績照樣自動算好，由你批閱後再一次公布。</p>
+
+          <h3>依用途的建議設定</h3>
+          <div class="tbl-wrap">
+            <div class="tbl-body">
+              <table class="data qg-matrix">
+                <thead><tr><th scope="col">用途</th><th scope="col">發布成績</th><th scope="col">答錯的問題</th><th scope="col">正確答案</th><th scope="col">分數值</th></tr></thead>
+                <tbody>
+                  <tr><td><b>隨堂小考、課後練習</b></td><td>提交後立即公布</td><td>開</td><td>開</td><td>開</td></tr>
+                  <tr><td><b>多班輪考（避免答案外流）</b></td><td>提交後立即公布</td><td>開</td><td>關</td><td>開</td></tr>
+                  <tr><td><b>全班考完再一起講解</b></td><td>稍後（手動審查之後）</td><td>開</td><td>開</td><td>開</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p>第三種做法：全班交卷後，到「回覆」分頁按「發布分數」，學生才會一起收到成績和正確答案，再搭配教師答案卷的解析講解。</p>
+
+          <h3>注意事項</h3>
+          <ul class="qg-notes">
+            <li><strong>複選題計分：</strong>要全部選對才給分，沒有部分給分。</li>
+            <li><strong>每題回饋：</strong>回饋內容以「正解：X」開頭，接著是解析；學生交卷後在成績頁可直接對照解析自我檢討。題庫中未附解析的題目不會有回饋。</li>
+            <li><strong>適用場合：</strong>作答連結是「知道網址就能填」，適合隨堂測驗與課後練習，不適合有防弊需求的正式考試。</li>
+            <li><strong>表單存放位置：</strong>表單一律建立在教材擁有者的 Google 雲端硬碟，並自動把編輯權限共用給你填的 email。</li>
+            <li><strong>收集作答者 email：</strong>開啟時，學生需登入 Google 帳號才能作答。</li>
+            <li><strong>共用師資：</strong>出題時填入的師資 email，會加為表單編輯者，對方也能修改上述設定。</li>
+            <li><strong>答案卷保密：</strong>教師答案卷與教師版題庫含全部正解與解析，請勿轉發給學生；學生練習請用「題庫（學生版，無解答）」。</li>
+          </ul>
         </div>
       </section>
     </>
   )}
 </BaseLayout>
+
+<style>
+  .qg h3 { margin: 28px 0 10px; }
+  .qg .tbl-wrap { margin: 12px 0; }
+  .qg-matrix td:not(:first-child), .qg-matrix th:not(:first-child) { text-align: center; }
+  .qg-steps, .qg-notes { padding-left: 1.4em; line-height: 1.8; }
+  .qg-steps li, .qg-notes li { margin: 4px 0; }
+  .qg-fields { margin: 16px 0; }
+  .qg-fields summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+  .qg-fields summary:focus-visible { outline: 2px solid var(--primary, currentColor); outline-offset: 2px; }
+</style>
