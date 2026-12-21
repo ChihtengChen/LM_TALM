@@ -50,6 +50,10 @@ export interface TeacherRow {
   /** 前端由矩陣算出 */
   chapters_opened?: number;
   attention?: Attention;
+  /** 前端由 lm_usage_paths 算出：開過題庫測驗頁（usageInsights.toolUsers） */
+  used_tool?: boolean;
+  /** 前端由 usageInsights.stageOf 算出的漏斗階段名稱 */
+  stage_label?: string;
 }
 
 export interface ChapterRow {
@@ -246,7 +250,7 @@ export function toCsv(header: string[], rows: unknown[][]): string {
 export function rosterCsv(rows: TeacherRow[]): string {
   return toCsv(
     ['狀態', '姓名', '單位', 'email', '授權起日', '授權迄日', '期間內', '可下載',
-      '首次上線', '最後上線', '上線天數', '頁面瀏覽', '看過章數', '主要裝置'],
+      '首次上線', '最後上線', '上線天數', '頁面瀏覽', '看過章數', '主要裝置', '使用階段'],
     rows.map((r) => [
       ATTENTION_LABELS[r.attention || 'never'],
       r.name || '',
@@ -262,6 +266,7 @@ export function rosterCsv(rows: TeacherRow[]): string {
       num(r.page_views),
       num(r.chapters_opened),
       r.main_device ? DEVICE_LABELS[r.main_device] : '',
+      r.stage_label || '',
     ]),
   );
 }

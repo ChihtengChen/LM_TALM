@@ -1,10 +1,11 @@
 ---
-// 使用狀況查詢（僅網頁管理老師）。資料層見 supabase/lm_usage_log.sql。
+// 使用狀況查詢（僅網頁管理老師）。資料層見 supabase/lm_usage_log.sql 與 supabase/lm_usage_insights.sql。
 // ★ 首部曲版：移植自二部曲 AI_WMS_TMS；讀 lm_usage_* view，沒有線上作答紀錄，名冊改列「可下載」。
+//   第二階段（2026-12-21）同步二部曲：續約提醒、採用漏斗；題目檢查不搬（沒有作答紀錄）。
 //
 // ⚠️ **這一頁本身不是門禁。** 它是一份靜態 HTML，GitHub Pages 會發給任何人。
 // 把關只有一處：lm_access_log 的 lm_al_read_admin 政策（`using (public.is_admin())`），
-// 非管理老師拿自己的 JWT 查那四個 view 一律 0 列。頁面骨架不含任何人的資料。
+// 非管理老師拿自己的 JWT 查那幾個 view 一律 0 列。頁面骨架不含任何人的資料。
 //
 // 規矩（沿用 NetZero_C 的學員動態頁）：
 //   · 門檻與中文標籤只有 src/lib/usageStats.ts 一份，這裡不寫第二份「7 天」
@@ -19,6 +20,22 @@
 
   <div id="u-body" hidden>
     <div class="usage-tiles" id="u-tiles"></div>
+
+    <div class="usage-sec">
+      <h3>續約提醒</h3>
+      <p class="usage-hint" id="u-renew-hint"></p>
+      <div id="u-renew"></div>
+    </div>
+
+    <div class="usage-sec">
+      <h3>採用漏斗</h3>
+      <p class="usage-hint">
+        每一階都必須先通過上一階，所以人數只會一路變少。少最多人的那一步，就是最需要協助的地方。
+        各人停在哪一階，見下方名冊總表的「使用階段」欄。
+      </p>
+      <p class="usage-hint usage-drop" id="u-drop" hidden></p>
+      <div class="usage-scroll"><table class="usage-table usage-funnel" id="u-funnel"></table></div>
+    </div>
 
     <div class="usage-sec">
       <h3>名冊總表</h3>
@@ -53,6 +70,7 @@
       只記「什麼時候開了哪一頁」，<strong>不含閱讀時間</strong>；同一頁 60 秒內重複載入只記一次。
       停用 JavaScript、或用未登入的瀏覽器看公開頁面，都不會留下紀錄，
       所以<strong>這是使用統計而不是稽核軌跡</strong>，不適合用來認定誰沒有讀書。
+      採用漏斗與續約提醒是用來<strong>決定先關心誰</strong>，不是評比。
       「授權期間」欄位到期後，該員仍可瀏覽教材頁面（靜態檔），
       但教學網頁、投影片、題庫與出題工具會取用不到。
     </p>
@@ -68,6 +86,10 @@
     attentionOf, sortTeachers, summarize, shortDay, taipeiDayOf,
     buildMatrix, rosterCsv,
   } from '../lib/usageStats';
+  import {
+    FUNNEL_STAGES, RENEW_WINDOW_DAYS, RENEW_IDLE_DAYS,
+    toolUsers, stageOf, funnel, biggestDrop, renewalList,
+  } from '../lib/usageInsights';
 
   const statusEl = document.getElementById('u-status');
   const bodyEl = document.getElementById('u-body');
@@ -112,7 +134,7 @@
       return;
     }
 
-    // 四支查詢平行送。任何一支失敗就整頁報錯——少一塊的頁面看起來像「那一塊沒資料」。
+    // 四支查詢平行送（lm_usage_paths 來自 lm_usage_insights.sql）。任何一支失敗就整頁報錯——少一塊的頁面看起來像「那一塊沒資料」。
     //
     // ⚠️ **每一支都經 fetchAllRows 分頁撈完，不可以直接 select() 了事。**
     // Supabase 的 Max rows（預設 1000）超過時不報錯，只安靜回前 1000 列：
@@ -131,16 +153,18 @@
     let teacherRows;
     let chapterRows;
     let dailyRows;
+    let pathRows;
     try {
-      [teacherRows, chapterRows, dailyRows] = await Promise.all([
+      [teacherRows, chapterRows, dailyRows, pathRows] = await Promise.all([
         fetchAllRows(page('lm_usage_teachers', '*', ['email']), { label: 'lm_usage_teachers' }),
         fetchAllRows(page('lm_usage_chapters', 'email,chapter,opens,first_at', ['email', 'chapter']), { label: 'lm_usage_chapters' }),
         fetchAllRows(page('lm_usage_daily', 'day,users', ['day']), { label: 'lm_usage_daily' }),
+        fetchAllRows(page('lm_usage_paths', 'email,path,opens', ['email', 'path']), { label: 'lm_usage_paths' }),
       ]);
     } catch (e) {
       const msg = (e && e.message) || String(e);
       fail(msg + (/does not exist|find the table|PGRST205|schema cache/i.test(msg)
-        ? '（請先在 Supabase 執行 supabase/lm_usage_log.sql）'
+        ? '（請先在 Supabase 依序執行 supabase/lm_usage_log.sql 與 supabase/lm_usage_insights.sql）'
         : ''));
       return;
     }
@@ -154,12 +178,19 @@
     const now = Date.now();
     const { matrix, opened } = buildMatrix(chapterRows);
 
-    // 併入「看過幾章」，再算 attention。
-    let rows = teacherRows.map((r) => ({
-      ...r,
-      chapters_opened: opened[String(r.email).toLowerCase()] || 0,
-      attention: attentionOf(r.last_at, now),
-    }));
+    const tools = toolUsers(pathRows);
+
+    // 併入「看過幾章」與「開過題庫測驗頁」，再算 attention 與漏斗階段。
+    let rows = teacherRows.map((r) => {
+      const email = String(r.email).toLowerCase();
+      const row = {
+        ...r,
+        chapters_opened: opened[email] || 0,
+        used_tool: tools.has(email),
+        attention: attentionOf(r.last_at, now),
+      };
+      return { ...row, stage_label: FUNNEL_STAGES[stageOf(row)].label };
+    });
 
     let mode = 'attention';
     let sorted = sortTeachers(rows, mode);
@@ -197,6 +228,7 @@
       ['看過章數', (r) => `${r.chapters_opened || 0} / ${CHAPTER_COUNT}`],
       ['可下載', (r) => (r.can_download === false ? '否（僅線上看）' : '是')],
       ['主要裝置', (r) => (r.main_device ? DEVICE_LABELS[r.main_device] : '—')],
+      ['使用階段', (r) => r.stage_label || '—'],
       ['授權期間', (r) => describeRowWindow(r)],
     ];
 
@@ -227,6 +259,88 @@
         tbody.append(tr);
       }
       rosterEl.replaceChildren(thead, tbody);
+    }
+
+    const pct = (v) => (v == null ? '—' : `${Math.round(v * 100)}%`);
+
+    // 表格的共用畫法：header 是字串陣列，body 是「每列一個字串陣列」。
+    function table(header, body, cls) {
+      const t = el('table', null, `usage-table${cls ? ` ${cls}` : ''}`);
+      const thead = el('thead');
+      const hr = el('tr');
+      for (const h of header) hr.append(el('th', h));
+      thead.append(hr);
+      const tbody = el('tbody');
+      for (const cells of body) {
+        const tr = el('tr');
+        for (const c of cells) tr.append(el('td', c));
+        tbody.append(tr);
+      }
+      t.replaceChildren(thead, tbody);
+      return t;
+    }
+
+    function scroll(node) {
+      const d = el('div', null, 'usage-scroll');
+      d.append(node);
+      return d;
+    }
+
+    // ---- 續約提醒 ----
+    function drawRenewal() {
+      document.getElementById('u-renew-hint').textContent =
+        `授權迄日落在今天起 ${RENEW_WINDOW_DAYS} 天內、名單仍啟用的人。`
+        + `${RENEW_IDLE_DAYS} 天以上沒上線（含從未登入）的排在前面——建議先了解原因，再談續約。`;
+      const host = document.getElementById('u-renew');
+      const list = renewalList(rows, today, now);
+      if (list.length === 0) {
+        host.replaceChildren(el('p', `未來 ${RENEW_WINDOW_DAYS} 天內沒有人授權到期。`, 'usage-hint'));
+        return;
+      }
+      host.replaceChildren(scroll(table(
+        ['姓名', '單位', '授權迄日', '剩餘天數', '最後上線', '使用階段', '建議'],
+        list.map(({ row, daysLeft, idle }) => [
+          row.name || row.email,
+          row.org || '',
+          String(row.access_until).replace(/-/g, '/'),
+          daysLeft === 0 ? '今天到期' : `${daysLeft} 天`,
+          taipeiDayOf(row.last_at) || '從未登入',
+          row.stage_label || '—',
+          idle ? '先關心使用狀況' : '近期仍在使用，寄續約通知即可',
+        ]),
+      )));
+    }
+
+    // ---- 採用漏斗 ----
+    function drawFunnel() {
+      const stages = funnel(rows);
+      const t = document.getElementById('u-funnel');
+      const thead = el('thead');
+      const hr = el('tr');
+      for (const h of ['階段', '人數', '占名單', '比上一階', '']) hr.append(el('th', h));
+      thead.append(hr);
+      const tbody = el('tbody');
+      for (const s of stages) {
+        const tr = el('tr');
+        const label = el('td', s.label);
+        label.title = s.hint;
+        tr.append(label, el('td', s.count), el('td', pct(s.ofListed)), el('td', pct(s.fromPrev)));
+        // 長條：純 CSS，寬度＝占名單比例。最小 2% 讓「1 人」也看得見。
+        const barTd = el('td', null, 'usage-funnel-cell');
+        const bar = el('div', null, 'usage-funnel-bar');
+        bar.style.width = s.count > 0 ? `${Math.max(2, (s.ofListed || 0) * 100)}%` : '0';
+        barTd.append(bar);
+        tr.append(barTd);
+        tbody.append(tr);
+      }
+      t.replaceChildren(thead, tbody);
+
+      const drop = biggestDrop(stages);
+      const dropEl = document.getElementById('u-drop');
+      dropEl.textContent = drop
+        ? `少最多人的一步：「${drop.from.label}」→「${drop.to.label}」，少了 ${drop.lost} 人。`
+        : '';
+      dropEl.hidden = !drop;
     }
 
     // ---- 章節 × 師資矩陣 ----
@@ -327,6 +441,8 @@
     });
 
     drawTiles();
+    drawRenewal();
+    drawFunnel();
     redraw();
     drawDaily();
     statusEl.hidden = true;

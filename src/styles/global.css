@@ -582,6 +582,12 @@ body:not(.teacher) .qitem .ans { display: none; }
 
 .usage-foot { margin-top: 32px; font-size: .88rem; }
 
+/* 採用漏斗：最後一欄是占名單比例的長條（純 CSS） */
+.usage-funnel td:nth-child(n+2):nth-child(-n+4) { text-align: right; font-variant-numeric: tabular-nums; }
+.usage-funnel-cell { width: 40%; min-width: 120px; }
+.usage-funnel-bar { height: 14px; background: var(--color-dx); border-radius: 3px; }
+.usage-drop { color: var(--color-dx-dark); font-weight: 700; }
+
 @media (max-width: 860px) {
   .usage-tile-value { font-size: 1.5rem; }
 }
