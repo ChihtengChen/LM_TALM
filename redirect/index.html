@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>網站已搬家｜物流運籌管理 第三版</title>
+<link rel="canonical" href="https://lm.ctone.com.tw/">
+<!--
+  舊網址 chihtengchen.github.io/LM_TALM/ 的轉址頁（2026-12-25 起，預計保留到 2028-12）。
+  建置時同一份內容會複製成 404.html：GitHub Pages 對任何不存在的路徑都送 404.html，
+  所以 /LM_TALM/ch/04/ 這類舊書籤也會轉到新站的同一頁。
+  # 後面的內容要一起帶過去：切換前寄出的登入信，登入資訊就在 # 後面。
+-->
+<script>
+(function () {
+  var base = '/LM_TALM';
+  var p = location.pathname;
+  p = p.indexOf(base) === 0 ? p.slice(base.length) : p;
+  if (p.charAt(0) !== '/') p = '/' + p;
+  p = p.replace(/^\/+/, '/').replace(/^\/404\.html$/, '/');
+  location.replace('https://lm.ctone.com.tw' + p + location.search.replace(/([?&]next=)%2FLM_TALM(?=%2F)/i, '$1') + location.hash);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://lm.ctone.com.tw/"></noscript>
+<style>
+body{margin:0;background:#f5f7fa;color:#1f2933;font:16px/1.8 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:64px 20px}a{color:#0b5cad}
+</style>
+</head>
+<body><main>
+<h1 style="font-size:1.4rem">網站已搬到新網址</h1>
+<p>《物流運籌管理》第三版授權網站的新網址是<br><a href="https://lm.ctone.com.tw/">https://lm.ctone.com.tw</a></p>
+<p>正在為你轉到新網站。若沒有自動前往，請點上方連結；第一次使用新網站時，請以原本授權的 email 重新登入一次。</p>
+</main></body>
+</html>

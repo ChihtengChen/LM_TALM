@@ -1,8 +1,13 @@
-name: Deploy to GitHub Pages
+name: Deploy redirect to GitHub Pages
+
+# 2026-12-25 起，正式網站在 https://lm.ctone.com.tw（deploy-cloudflare.yml）。
+# GitHub Pages 只放轉址頁（redirect/index.html），**不再放任何教材內容**：
+# GitHub Pages 沒有伺服器，無法在送出內容前檢查登入，內容會外流。
 
 on:
   push:
     branches: [main]
+    paths: ['redirect/**', '.github/workflows/deploy.yml']
   workflow_dispatch:
 
 permissions:
@@ -15,41 +20,20 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      # 與二部曲 AI_WMS_TMS 的差異：這裡「不」在建置前取回受保護素材。
-      # 首部曲的教學網頁內含課本原圖擷取（全華未同意上網），一旦拉進 dist
-      # 就會隨 GitHub Pages 公開。受保護素材只在瀏覽器端、登入後經 RLS 下載。
-      - run: npm run build:public
-        env:
-          PUBLIC_SITE: ${{ vars.PUBLIC_SITE }}
-          PUBLIC_SUPABASE_URL: ${{ secrets.PUBLIC_SUPABASE_URL }}
-          PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.PUBLIC_SUPABASE_ANON_KEY }}
-          # 出題工具的 Apps Script 網址；未設定時題庫測驗頁只顯示「將於題庫校對完成後開放」
-          PUBLIC_GAS_QUIZ_ENDPOINT: ${{ secrets.PUBLIC_GAS_QUIZ_ENDPOINT }}
-      # 保險：dist 裡出現任何 .pptx／.xlsx／.docx 或教學網頁檔名就讓佈署失敗
-      - name: 檢查沒有受保護素材混進 dist
-        run: |
-          if find dist -type f \( -name '*.pptx' -o -name '*.xlsx' -o -name '*.docx' -o -name '*教學網頁*' \) | grep -q .; then
-            echo "dist 內含受保護素材，停止佈署"; find dist -type f \( -name '*.pptx' -o -name '*.xlsx' -o -name '*.docx' -o -name '*教學網頁*' \); exit 1
-          fi
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
   deploy:
-    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+      - name: 準備轉址頁
+        run: |
+          mkdir out
+          cp redirect/index.html out/index.html
+          cp redirect/index.html out/404.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
       - id: deployment
         uses: actions/deploy-pages@v4
