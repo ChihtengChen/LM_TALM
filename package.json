@@ -9,6 +9,7 @@
     "dev:public": "cross-env PUBLIC_APP_MODE=public PUBLIC_BASE=/ astro dev",
     "build": "astro build",
     "build:public": "cross-env PUBLIC_APP_MODE=public PUBLIC_BASE=/LM_TALM/ astro build",
+    "build:cloudflare": "cross-env PUBLIC_APP_MODE=public PUBLIC_GATE=server PUBLIC_BASE=/ PUBLIC_SITE=https://lm.ctone.com.tw astro build",
     "build:local": "cross-env PUBLIC_APP_MODE=local PUBLIC_BASE=/ astro build",
     "preview": "astro preview",
     "test": "node --experimental-strip-types --test scripts/test_*.mjs",

@@ -7,8 +7,8 @@
  *   node scripts/stream_upload.mjs --only CH05   只處理某一章
  *
  * 每支影片上傳後設定：
- *   allowedOrigins = github.io＋ctone.com.tw＋*.ctone.com.tw   只能在本站（GitHub Pages）與日後的 ctone.com.tw 嵌入播放
- *   requireSignedURLs = false                     GitHub Pages 無後端可簽章；改以允許來源限制（同二部曲）
+ *   allowedOrigins = lm.ctone.com.tw                只能在本站嵌入播放
+ *   requireSignedURLs = true                      2026-12-25 起需通行證（functions/api/video-token.js）
  *   不開啟下載（Stream 預設即不產生下載檔）
  *
  * 機密（.dev.vars，不進版控）：
@@ -22,7 +22,7 @@ import { loadDevVars } from './devvars.mjs';
 
 loadDevVars();
 const DATA = new URL('../src/data/videos.json', import.meta.url);
-const ORIGINS = ['chihtengchen.github.io', 'ctone.com.tw', '*.ctone.com.tw'];
+const ORIGINS = ['lm.ctone.com.tw'];
 const args = process.argv.slice(2);
 const dry = args.includes('--dry-run');
 const oi = args.indexOf('--only');
@@ -69,7 +69,7 @@ for (const t of todo) {
     await api(`/${up.uid}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ allowedOrigins: ORIGINS, requireSignedURLs: false, meta: { name } }),
+      body: JSON.stringify({ allowedOrigins: ORIGINS, requireSignedURLs: true, meta: { name } }),
     });
     t.item.uid = up.uid;
     await writeFile(DATA, JSON.stringify(data, null, 2) + '\n');   // 每支成功就寫回，中斷可續傳

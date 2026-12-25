@@ -1,0 +1,46 @@
+name: Deploy to Cloudflare (lm.ctone.com.tw)
+
+# 收費版：同一份程式另外建置成 Cloudflare Pages 版，由 functions/ 在伺服器端檢查登入與授權期間。
+# 切換完成前，GitHub Pages 版（deploy.yml）照常佈署，兩邊互不影響。
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: 10a3b47ddb4895bd0591b204d3109956
+    steps:
+      - name: 確認已設定 Cloudflare 權杖
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::error::尚未設定 Secret：CLOUDFLARE_API_TOKEN"; exit 1; fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:cloudflare
+        env:
+          PUBLIC_SUPABASE_URL: ${{ secrets.PUBLIC_SUPABASE_URL }}
+          PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.PUBLIC_SUPABASE_ANON_KEY }}
+          PUBLIC_GAS_QUIZ_ENDPOINT: ${{ secrets.PUBLIC_GAS_QUIZ_ENDPOINT }}
+      - name: 佈署前檢查
+        run: |
+          leaked=$(find dist -type f \( -name '*.pptx' -o -name '*.xlsx' -o -name '*.docx' -o -name '*教學網頁*' \) -print)
+          if [ -n "$leaked" ]; then echo "dist 內有受保護素材，停止佈署："; echo "$leaked"; exit 1; fi
+          test -f dist/404.html || { echo "缺少 404.html（原因見 src/pages/404.astro）"; exit 1; }
+          test -f functions/_middleware.js || { echo "缺少登入閘門，停止佈署"; exit 1; }
+      - run: npx --yes wrangler@4 pages deploy dist --project-name=lm-talm --branch=main --commit-dirty=true

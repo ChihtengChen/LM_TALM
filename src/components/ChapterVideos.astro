@@ -1,8 +1,7 @@
 ---
 // 各章影音（Cloudflare Stream）：主影音＋快問快答與重點提醒，兩個分頁切換。
 // 資料：src/data/videos.json（uid 為 null 時顯示「影片上架中」）。
-// 只串流、不提供下載；Stream 端 allowedOrigins 只允許 chihtengchen.github.io，
-// 所以影片無法嵌到其他網站播放。章頁本身需登入（AuthGuard）。
+// 只串流、不提供下載；影片需要通行證才能播放，iframe 的網址由下方 script 換到通行證後才填入。
 import videos from '../data/videos.json';
 interface Props { code: string }
 const { code } = Astro.props;
@@ -12,12 +11,10 @@ const tabs = [
   { id: 'main', label: '本章影音', sub: 'Allen 老師聲音分身重點解說', v: ch.main },
   { id: 'quiz', label: '快問快答與重點提醒', sub: '課後自我檢核', v: ch.quiz },
 ].filter((t) => t.v);
-const src = (uid: string) =>
-  `${videos.host}${uid}/iframe?preload=metadata&poster=${encodeURIComponent(`${videos.host}${uid}/thumbnails/thumbnail.jpg?time=8s`)}`;
 const first = tabs.find((t) => t.v!.uid);
 ---
 {tabs.length > 0 && (
-  <div class="lm-video">
+  <div class="lm-video" data-host={videos.host}>
     <div class="lm-video-tabs" role="tablist" aria-label={`${code} 影音`}>
       {tabs.map((t) => (
         <button type="button" role="tab" class="lm-video-tab"
@@ -29,8 +26,9 @@ const first = tabs.find((t) => t.v!.uid);
     </div>
     {first ? (
       <div class="lm-video-screen">
-        <iframe src={src(first.v!.uid!)} title={`${code} ${first.label}`} loading="lazy"
+        <iframe title={`${code} ${first.label}`}
           allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;" allowfullscreen></iframe>
+        <p class="lm-video-err" role="status" hidden></p>
       </div>
     ) : (
       <p class="lm-video-pending">本章影片上架中；可先使用下方的自學版。</p>
@@ -38,18 +36,35 @@ const first = tabs.find((t) => t.v!.uid);
   </div>
 )}
 
-<script define:vars={{ host: videos.host }}>
-  document.querySelectorAll('.lm-video').forEach((box) => {
+<script>
+  import { videoKey, embedUrl } from '../lib/streamVideo';
+  document.querySelectorAll<HTMLElement>('.lm-video').forEach((box) => {
     const frame = box.querySelector('iframe');
-    box.querySelectorAll('.lm-video-tab').forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const uid = tab.dataset.uid;
-        if (!uid || !frame) return;
-        box.querySelectorAll('.lm-video-tab').forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
-        frame.src = `${host}${uid}/iframe?autoplay=true&poster=${encodeURIComponent(`${host}${uid}/thumbnails/thumbnail.jpg?time=8s`)}`;
-        frame.title = tab.querySelector('b').textContent;
-      });
-    });
+    if (!frame) return;
+    const err = box.querySelector<HTMLElement>('.lm-video-err')!;
+    const tabs = box.querySelectorAll<HTMLButtonElement>('.lm-video-tab');
+    let cur = '';
+    // 影片要先換到通行證才有網址。等待期間使用者可能又切了分頁，所以回來時要確認還是同一支。
+    const show = async (tab: HTMLButtonElement, opts: string) => {
+      const uid = tab.dataset.uid;
+      if (!uid || (uid === cur && err.hidden)) return;
+      cur = uid;
+      err.hidden = true;
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+      frame.title = tab.querySelector('b')!.textContent!;
+      try {
+        const key = await videoKey(uid);
+        if (cur === uid) frame.src = embedUrl(box.dataset.host!, key, '8s', opts);
+      } catch (e) {
+        if (cur !== uid) return;
+        frame.removeAttribute('src');
+        err.textContent = (e as Error).message;
+        err.hidden = false;
+      }
+    };
+    tabs.forEach((tab) => tab.addEventListener('click', () => show(tab, '&autoplay=true')));
+    const first = [...tabs].find((t) => t.getAttribute('aria-selected') === 'true');
+    if (first) show(first, '&preload=metadata');
   });
 </script>
 
@@ -61,5 +76,7 @@ const first = tabs.find((t) => t.v!.uid);
   .lm-video-tab:disabled { cursor: default; opacity: .6; }
   .lm-video-screen { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; border: 1px solid var(--line); }
   .lm-video-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .lm-video-err { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; padding: 20px; color: #fff; text-align: center; }
+  .lm-video-err[hidden] { display: none; }
   .lm-video-pending { padding: 18px; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); background: #fff; }
 </style>

@@ -1,11 +1,11 @@
 ---
 // 公開版路由守衛（改寫自二部曲 AI_WMS_TMS）
 //
-// - 公開頁（首頁、第五篇案例篇、勘誤與補充、登入）：不需登入；已登入時顯示帳號與登出
+// - 公開頁（第五篇案例篇、勘誤與補充、職能 KSA、登入）：不需登入；已登入時顯示帳號與登出
 // - 其餘頁面：未登入導向 /login/?next=原頁
 // - 授權期間外：頁面頂端插一條提示橫幅
 //
-// ⚠ 這些都是「體驗」不是防護：靜態頁面本身仍在 GitHub Pages 上。
+// ⚠ 這些都是「體驗」不是防護。正式站（Cloudflare）由 functions/_middleware.js 在伺服器端把關。
 //   真正的把關在 Supabase：受保護素材（bucket lm-protected）的 RLS 判斷 is_lm_teacher()。
 //   章頁上的文字（學習目標、大綱等）本來就公開在廣宣頁，不屬受保護內容。
 ---
@@ -13,12 +13,19 @@
   import { supabase, APP_MODE } from '../lib/supabase';
   import { windowStatus, windowNotice } from '../lib/accessWindow';
   import { PUBLIC_PATHS } from '../lib/paths';
+  import { SERVER_GATE, syncCookie } from '../lib/serverGate';
 
   (async () => {
     if (APP_MODE !== 'public' || !supabase) return;
     const BASE = import.meta.env.BASE_URL.replace(/\/$/, '/');
     const rel = location.pathname.startsWith(BASE) ? location.pathname.slice(BASE.length) : location.pathname.replace(/^\//, '');
-    const isPublic = PUBLIC_PATHS.some((p) => (p === '' ? rel === '' || rel === 'index.html' : rel.startsWith(p)));
+    const isPublic = PUBLIC_PATHS.some((p) => rel.startsWith(p));
+    // Cloudflare 版：token 約每小時換新一次，換新時同步更新 cookie，閱讀中才不會被登出。
+    if (SERVER_GATE) {
+      supabase.auth.onAuthStateChange((event, session) => {
+        if (event === 'TOKEN_REFRESHED' && session) syncCookie(session.access_token);
+      });
+    }
     const { data } = await supabase.auth.getSession();
 
     if (!data.session) {
@@ -40,7 +47,8 @@
       out.addEventListener('click', async (e) => {
         e.preventDefault();
         await supabase.auth.signOut();
-        location.href = BASE;
+        // Cloudflare 版要連 cookie 一起清掉，否則按上一頁還看得到內容
+        location.href = SERVER_GATE ? '/api/logout' : BASE;
       });
       el.append(who, ' · ', out);
     }

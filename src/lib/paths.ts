@@ -17,5 +17,5 @@ export function caseHref(id: string): string {
   return withBase(`cases/${id}/`);
 }
 
-/** 不需登入即可瀏覽的路徑前綴（AuthGuard 用；與規劃書第四節的權限表一致） */
-export const PUBLIC_PATHS = ['', 'login/', 'cases/', 'errata/', 'ksa/'];
+/** 不需登入即可瀏覽的路徑前綴（AuthGuard 用；2026-12-25 起首頁也要登入。與 functions/lib/paths.js 同一份規則） */
+export const PUBLIC_PATHS = ['login/', 'cases/', 'errata/', 'ksa/'];

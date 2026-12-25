@@ -36,6 +36,7 @@ import ErrataCard from '../components/ErrataCard.astro';
 
   <script>
     import { supabase, APP_MODE } from '../lib/supabase';
+    import { SERVER_GATE, syncCookie, gateMessage } from '../lib/serverGate';
     const msg = document.getElementById('msg')!;
     const btn = document.getElementById('send') as HTMLButtonElement;
     const emailEl = document.getElementById('email') as HTMLInputElement;
@@ -44,9 +45,32 @@ import ErrataCard from '../components/ErrataCard.astro';
       btn.disabled = true;
     } else {
       // 登入後回到原本要看的頁（AuthGuard 帶 ?next=）；只接受站內路徑
-      const next = new URLSearchParams(location.search).get('next') || '';
+      const params = new URLSearchParams(location.search);
+      const next = params.get('next') || '';
       const base = import.meta.env.BASE_URL;
       const back = next.startsWith(base) ? next : base;
+      // Cloudflare 版：cookie 過期但這台裝置還有登入狀態時，直接換新 cookie 回到原頁，不必重新收信。
+      if (SERVER_GATE) (async () => {
+        if (params.get('logout') === '1') {
+          await supabase.auth.signOut();
+          msg.textContent = '已登出。';
+          return;
+        }
+        const { data } = await supabase.auth.getSession();
+        if (!data.session) return;
+        // 瀏覽器不收 cookie 時會在登入頁與內容頁之間一直來回，10 秒內第二次就停下來說明。
+        try {
+          const last = Number(sessionStorage.getItem('gateRetry') || 0);
+          sessionStorage.setItem('gateRetry', String(Date.now()));
+          if (Date.now() - last < 10000) {
+            msg.textContent = '無法建立登入狀態。請確認瀏覽器允許本站使用 Cookie，再重新整理頁面。';
+            return;
+          }
+        } catch { /* 隱私模式讀不到 sessionStorage，照常往下 */ }
+        const r = await syncCookie(data.session.access_token, back);
+        if (r.ok) location.replace(r.redirect);
+        else msg.textContent = gateMessage(r.reason);
+      })();
       btn.addEventListener('click', async () => {
         const email = emailEl.value.trim();
         if (!email) { msg.textContent = '請輸入 email'; return; }
@@ -54,7 +78,7 @@ import ErrataCard from '../components/ErrataCard.astro';
         // shouldCreateUser:false → 只有事先建立的帳號（invite_teachers.mjs）收得到連結
         const { error } = await supabase.auth.signInWithOtp({
           email,
-          options: { emailRedirectTo: location.origin + back, shouldCreateUser: false },
+          options: { emailRedirectTo: location.origin + (SERVER_GATE ? `/auth/callback/?next=${encodeURIComponent(back)}` : back), shouldCreateUser: false },
         });
         msg.textContent = error
           ? '寄送失敗：' + error.message

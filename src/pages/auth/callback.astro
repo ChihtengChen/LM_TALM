@@ -1,0 +1,37 @@
+---
+// 登入信點進來的落點（僅 Cloudflare 版會用到）：建立 session → 換 cookie → 回到原本要看的頁面。
+// 刻意不套 BaseLayout：那裡的 AuthGuard 會在 session 建好之前就把人導回登入頁。
+---
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>登入中…｜物流運籌管理 第三版</title>
+  </head>
+  <body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f5f7fa;color:#1f2933;font:16px/1.8 'Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif">
+    <div style="max-width:420px;padding:32px;text-align:center">
+      <p id="msg" role="status">登入中，請稍候…</p>
+      <p><a id="retry" href="/login/" hidden>回登入頁重新索取連結</a></p>
+    </div>
+    <script>
+      import { supabase } from '../../lib/supabase';
+      import { syncCookie, gateMessage } from '../../lib/serverGate';
+      const fail = (text) => {
+        document.getElementById('msg').textContent = text;
+        document.getElementById('retry').hidden = false;
+      };
+      (async () => {
+        if (!supabase) return fail('本建置版本沒有登入功能。');
+        const next = new URLSearchParams(location.search).get('next') || '/';
+        // getSession() 會等網址裡的 token 處理完才回傳
+        const { data, error } = await supabase.auth.getSession();
+        if (error || !data.session) return fail('登入連結已失效或已被使用過，請重新索取一次。');
+        const r = await syncCookie(data.session.access_token, next);
+        if (r.ok) location.replace(r.redirect);
+        else fail(gateMessage(r.reason));
+      })();
+    </script>
+  </body>
+</html>
