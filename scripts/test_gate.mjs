@@ -128,3 +128,13 @@ test('影片通行證：只發本站影片，簽章可驗證，缺金鑰回 503'
   assert.equal((await get(uid, {})).status, 503);
   assert.ok(!isPublicPath('/api/video-token'));
 });
+test('不經過閘門的路徑（_routes.json）只能是公開檔案', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const r = JSON.parse(await readFile(new URL('../public/_routes.json', import.meta.url), 'utf8'));
+  assert.deepEqual(r.include, ['/*']);
+  assert.ok(r.exclude.length > 0);
+  for (const p of r.exclude) {
+    assert.notEqual(p, '/*');
+    assert.ok(isPublicPath(p.replace('*', 'x.js')), p);   // 加進來的每一條都必須本來就公開
+  }
+});

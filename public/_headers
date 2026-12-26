@@ -1,0 +1,4 @@
+# 打包後的 CSS／JS：檔名帶內容雜湊，改版就換檔名，可以長期快取。
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+  X-Content-Type-Options: nosniff
